@@ -1,3 +1,4 @@
+import { MiNominaConectada } from './NominaConectada'
 import { formatBs } from '../../../shared/money'
 import { MobileScreen, ROUTES, SPECIALIST_TABS } from '../../../shared/layout'
 import { Button, Panel, Stat } from '../../../shared/ui'
@@ -6,6 +7,11 @@ import { netPay } from '../domain/payroll'
 import { useSettlement } from '../settlement'
 
 export function MiLiquidacionPage() {
+  const token = useSession().session?.token
+  return token ? <MiNominaConectada key={token} token={token} /> : <MiLiquidacionPageDemo />
+}
+
+function MiLiquidacionPageDemo() {
   const settlement = useSettlement()
   const { session } = useSession()
   // Solo la propia: se filtra por quien inició sesión, nunca se listan las demás.

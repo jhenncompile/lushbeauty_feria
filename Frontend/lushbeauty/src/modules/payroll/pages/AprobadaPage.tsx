@@ -1,3 +1,4 @@
+import { useSession } from '../../identity'
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { formatBs } from '../../../shared/money'
@@ -7,6 +8,11 @@ import { totals } from '../domain/payroll'
 import { useSettlement } from '../settlement'
 
 export function AprobadaPage() {
+  const token = useSession().session?.token
+  return token ? <Navigate to={ROUTES.payroll} replace /> : <AprobadaPageDemo />
+}
+
+function AprobadaPageDemo() {
   const settlement = useSettlement()
   const [resent, setResent] = useState<string>()
   if (settlement.status !== 'aprobada') return <Navigate to={ROUTES.payroll} replace />

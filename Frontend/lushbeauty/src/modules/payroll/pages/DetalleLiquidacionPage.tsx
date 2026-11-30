@@ -1,3 +1,5 @@
+import { NominaConectada } from './NominaConectada'
+import { useSession } from '../../identity'
 import { Navigate, useParams } from 'react-router-dom'
 import { formatBs } from '../../../shared/money'
 import { ADMIN_TABS, MobileScreen, ROUTES } from '../../../shared/layout'
@@ -7,6 +9,12 @@ import { commissionOnCharged, commissionOnList, netPay } from '../domain/payroll
 import { useSettlement } from '../settlement'
 
 export function DetalleLiquidacionPage() {
+  const token = useSession().session?.token
+  const { id } = useParams()
+  return token ? <NominaConectada key={token} token={token} mobile initialId={id} /> : <DetalleLiquidacionPageDemo />
+}
+
+function DetalleLiquidacionPageDemo() {
   const { id } = useParams()
   const settlement = useSettlement()
   const policy = getPolicy()
