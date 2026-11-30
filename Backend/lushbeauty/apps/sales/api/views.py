@@ -17,7 +17,7 @@ class VentasView(APIView):
     permiso_requerido = "VENTA_REGISTRAR"
 
     def get(self, request):
-        ventas = consultas.listar_ventas(request.query_params.get("estado"))
+        ventas = consultas.listar_ventas(request.query_params.get("estado"), usuario=request.user)
         return Response([ser.venta_salida(v) for v in ventas])
 
     def post(self, request):
@@ -42,7 +42,7 @@ class VentaDetalleView(APIView):
     permiso_requerido = "VENTA_REGISTRAR"
 
     def get(self, request, venta_id):
-        venta = consultas.obtener_venta(venta_id)
+        venta = consultas.obtener_venta(venta_id, usuario=request.user)
         if venta is None:
             return Response({"detail": "No encontrada."}, status=404)
         return Response(ser.venta_salida(venta))

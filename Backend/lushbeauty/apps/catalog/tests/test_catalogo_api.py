@@ -73,6 +73,12 @@ class CatalogoApiTests(VentasTestCase):
         precios_b = {s["precio_lista"] for s in self.client.get("/api/v1/servicios/", **self.login("admin@b.test")).json()}
         self.assertEqual(precios_b, {"90.00"})
 
+    def test_ficha_propia_se_resuelve_por_usuario(self):
+        ruta = "/api/v1/especialistas/?propia=true"
+        respuesta = self.client.get(ruta, **self.login("esp@a.test"))
+        self.assertEqual(respuesta.json(), [{"id": str(self.paty.id), "nombre": "Paty", "activo": True}])
+        self.assertEqual(self.client.get(ruta, **self.login("admin@b.test")).json(), [])
+
     def test_clientes(self):
         auth = self.login("esp@a.test")
         r = self.post(auth, "/api/v1/clientes/", {"nombre": "Clienta Sintética"})

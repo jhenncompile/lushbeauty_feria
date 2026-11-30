@@ -1,5 +1,6 @@
 from django.db.models import Prefetch
 
+from apps.identity.contracts import permisos_de
 from apps.sales.persistence.models import LineaVenta, Pago, Venta
 
 
@@ -10,13 +11,20 @@ def _base():
     )
 
 
-def listar_ventas(estado: str | None = None):
-    qs = _base().order_by("-fecha_servicio")
+def _visibles(usuario):
+    qs = _base()
+    if usuario is not None and "CATALOGO_GESTIONAR" not in permisos_de(usuario):
+        qs = qs.filter(registrado_por=usuario.id)
+    return qs
+
+
+def listar_ventas(estado: str | None = None, *, usuario=None):
+    qs = _visibles(usuario).order_by("-fecha_servicio")
     return qs.filter(estado=estado) if estado else qs
 
 
-def obtener_venta(venta_id):
-    return _base().filter(id=venta_id).first()
+def obtener_venta(venta_id, *, usuario=None):
+    return _visibles(usuario).filter(id=venta_id).first()
 
 
 # --- Lectura agregada para caja (contrato con `cashier`) ---------------------------------------

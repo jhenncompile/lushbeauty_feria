@@ -142,6 +142,16 @@ class EspecialistaPropiaTests(VentasTestCase):
         r = self.post(self.login("esp@a.test"), self.cuerpo(lineas=[self.linea(especialista=self.kathe.id)]))
         self.assertEqual((r.status_code, r.json()["codigo"]), (403, "especialista_ajena"))
 
+    def test_lectura_y_reintento_no_exponen_ventas_de_otra_cuenta(self):
+        cuerpo = self.cuerpo(lineas=[self.linea(especialista=self.kathe.id)])
+        ajena = self.post(self.login("admin@a.test"), cuerpo).json()["id"]
+        auth = self.login("esp@a.test")
+        propia = self.post(auth, self.cuerpo()).json()["id"]
+        self.assertEqual([v["id"] for v in self.client.get("/api/v1/ventas/", **auth).json()], [propia])
+        self.assertEqual(self.client.get(f"/api/v1/ventas/{propia}/", **auth).status_code, 200)
+        self.assertEqual(self.client.get(f"/api/v1/ventas/{ajena}/", **auth).status_code, 404)
+        self.assertEqual(self.post(auth, cuerpo).status_code, 404)
+
 
 class AnulacionTests(VentasTestCase):
     def crear(self):

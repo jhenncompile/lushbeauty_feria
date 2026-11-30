@@ -10,5 +10,6 @@ Referencia a usuarios por `usuario_id` (valor, sin ForeignKey).
 
 **API:** `/api/v1/servicios/`, `/api/v1/especialistas/`, `/api/v1/clientes/`. Alta y cambios exigen `CATALOGO_GESTIONAR`
 (clientes: `VENTA_REGISTRAR`). `costo_materiales` y `sueldo_fijo` solo se muestran a quien gestiona el catálogo.
+`GET /api/v1/especialistas/?propia=true` devuelve la ficha activa vinculada a la cuenta autenticada.
 
 **Eventos:** ninguno todavía.
