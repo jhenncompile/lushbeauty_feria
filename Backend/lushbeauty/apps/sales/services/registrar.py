@@ -72,13 +72,19 @@ def registrar_venta(*, uuid_cliente, cliente_id, fecha_servicio, lineas: list[Li
                     pagos: list[PagoEntrada], usuario, origen: str = Venta.Origen.WEB) -> tuple[Venta, bool]:
     """Devuelve (venta, creada). Un reintento con el mismo `uuid_cliente` devuelve la original,
     con su origen y sus datos originales (aunque el reintento declare otro origen)."""
-    existente = Venta.objects.filter(uuid_cliente=uuid_cliente).first()
-    if existente is not None:
-        return existente, False
-
     permisos = identidad.permisos_de(usuario)
     if "VENTA_REGISTRAR" not in permisos:
         raise VentaRechazada("sin_permiso", "No tiene permiso para registrar ventas.", 403)
+
+    def reutilizar(venta):
+        if "CATALOGO_GESTIONAR" not in permisos and venta.registrado_por != usuario.id:
+            raise VentaRechazada("venta_no_encontrada", "Venta no encontrada.", 404)
+        return venta, False
+
+    existente = Venta.objects.filter(uuid_cliente=uuid_cliente).first()
+    if existente is not None:
+        return reutilizar(existente)
+
     if cliente_id is not None and not catalogo.cliente_existe(cliente_id):
         raise VentaRechazada("cliente_inexistente", "La clienta no existe.")
 
@@ -125,5 +131,5 @@ def registrar_venta(*, uuid_cliente, cliente_id, fecha_servicio, lineas: list[Li
         ganadora = Venta.objects.filter(uuid_cliente=uuid_cliente).first()
         if ganadora is None:
             raise
-        return ganadora, False
+        return reutilizar(ganadora)
     return venta, True

@@ -7,7 +7,7 @@ import { toSaleRow } from './ventas'
 
 const VENTA = {
   id: 'v1', estado: 'CONFIRMADA', fecha_servicio: '2026-11-23T15:00:00Z',
-  lineas: [{ servicio_id: 'sv', especialista_id: 'sp', precio_lista: '120.00', descuento: '8.00', motivo_descuento: 'Promoción' }],
+  lineas: [{ servicio_id: 'sv', especialista_id: 'sp', cantidad: 1, importe_cobrado: '112.00', comision: '33.60', precio_lista: '120.00', descuento: '8.00', motivo_descuento: 'Promoción' }],
   pagos: [{ metodo: 'EFECTIVO', monto: '112.00' }],
 }
 const json = (body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status: 200 }))

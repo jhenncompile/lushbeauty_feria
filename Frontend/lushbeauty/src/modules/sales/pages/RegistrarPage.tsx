@@ -6,8 +6,17 @@ import { useSession } from '../../identity'
 import { useRegistroServicio } from '../draft'
 import { formatPercent } from '../domain/sale'
 import { PAYMENT_METHODS } from '../types'
+import { RegistroVentaPage } from './RegistroVentaPage'
 
 export function RegistrarPage() {
+  const { session } = useSession()
+  if (session?.token) {
+    return <RegistroVentaPage key={session.token} token={session.token} own={session.role === 'especialista'} />
+  }
+  return <RegistrarDemo />
+}
+
+function RegistrarDemo() {
   const api = useRegistroServicio()
   const { session } = useSession()
   const navigate = useNavigate()

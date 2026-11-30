@@ -3,6 +3,8 @@ import { formatBs } from '../../../shared/money'
 import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Dialog, Field, Tag } from '../../../shared/ui'
 import { getPolicy } from '../../catalog'
+import { useSession } from '../../identity'
+import { DetalleVenta } from '../components/DetalleVenta'
 import { calculateSale, formatPercent } from '../domain/sale'
 import { useWebSales } from '../useWebSales'
 import type { SaleStatus } from '../types'
@@ -18,6 +20,7 @@ type StatusFilter = 'todos' | SaleStatus
 
 export function WebVentasPage() {
   const policy = getPolicy()
+  const real = Boolean(useSession().session?.token)
   const { rows, load, cancel } = useWebSales()
   const [filter, setFilter] = useState<StatusFilter>('todos')
   const [selectedId, setSelectedId] = useState<string>()
@@ -58,7 +61,10 @@ export function WebVentasPage() {
   if (load !== 'ready' || !selected) {
     return (
       <WebScreen>
-        <h1 className="display-lg">Ventas</h1>
+        <div className="row row--between">
+          <h1 className="display-lg">Ventas</h1>
+          <Button to={ROUTES.register}>Registrar servicio</Button>
+        </div>
         <p role={load === 'error' ? 'alert' : 'status'}>
           {load === 'loading'
             ? 'Cargando ventas…'
@@ -70,7 +76,8 @@ export function WebVentasPage() {
     )
   }
 
-  const calc = calculateSale({ listCents: selected.listCents, discountCents: selected.discountCents }, policy)
+  const demoCalc = selected.detail ? null : calculateSale(selected, policy)
+  const chargedCents = selected.detail?.chargedCents ?? demoCalc?.chargedCents ?? 0
 
   return (
     <WebScreen>
@@ -82,14 +89,14 @@ export function WebVentasPage() {
         <Button to={ROUTES.register}>Registrar servicio</Button>
       </div>
       <div className="toolbar">
-        <div>
+        {!real && <div>
           <label className="eyebrow" htmlFor="per">
             Período
           </label>
           <select className="sel" id="per" defaultValue="s17">
             <option value="s17">Semana 17 – 23 nov 2026</option>
           </select>
-        </div>
+        </div>}
         <div>
           <label className="eyebrow" htmlFor="est">
             Estado
@@ -120,7 +127,8 @@ export function WebVentasPage() {
             </thead>
             <tbody>
               {visible.map((row) => {
-                const result = calculateSale({ listCents: row.listCents, discountCents: row.discountCents }, policy)
+                const result = row.detail ?? calculateSale(row, policy)
+                const method = row.detail && row.detail.payments.length > 1 ? 'Dividido' : row.method
                 const status = STATUS_LABEL[row.status]
                 return (
                   <tr key={row.id}>
@@ -136,11 +144,11 @@ export function WebVentasPage() {
                       </button>
                     </td>
                     <td className="l">{row.specialistName}</td>
-                    <td className={row.method ? 'l' : 'l rouge'}>{row.method ?? 'Sin confirmar'}</td>
+                    <td className={method ? 'l' : 'l rouge'}>{method ?? 'Sin confirmar'}</td>
                     <td>{formatBs(row.listCents, { decimals: 0 })}</td>
                     <td>{formatBs(row.discountCents, { decimals: 0 })}</td>
                     <td>{formatBs(result.chargedCents, { decimals: 0 })}</td>
-                    <td>{formatBs(result.commissionCents)}</td>
+                    <td>{result.commissionCents === null ? 'Sin registro' : formatBs(result.commissionCents)}</td>
                     <td className="l">
                       <Tag tone={status.tone}>{status.text}</Tag>
                     </td>
@@ -150,7 +158,7 @@ export function WebVentasPage() {
             </tbody>
           </table>
           <p className="t-caption" style={{ marginTop: 'var(--space-3)' }}>
-            Cifras ilustrativas. Las ventas anuladas conservan su fila y generan un ajuste.
+            {!real && 'Cifras ilustrativas. '}Las ventas anuladas conservan su fila y generan un ajuste.
           </p>
         </div>
         <aside className="panel" aria-label="Venta seleccionada">
@@ -158,26 +166,27 @@ export function WebVentasPage() {
           <h2 className="t-headline">
             {selected.serviceName} · {selected.specialistName}
           </h2>
-          <div>
+          {selected.detail && <DetalleVenta detail={selected.detail} />}
+          {demoCalc && <div>
             <div className="line" style={{ paddingTop: 0 }}>
               <span className="line__label">Precio de lista</span>
-              <span className="line__value--md">{formatBs(calc.listCents)}</span>
+              <span className="line__value--md">{formatBs(demoCalc.listCents)}</span>
             </div>
-            {calc.discountCents > 0 ? (
+            {demoCalc.discountCents > 0 ? (
               <div className="line" style={{ paddingTop: 0 }}>
                 <span className="line__label">Descuento · {selected.discountReason}</span>
-                <span className="line__value--md rouge">{formatBs(-calc.discountCents)}</span>
+                <span className="line__value--md rouge">{formatBs(-demoCalc.discountCents)}</span>
               </div>
             ) : null}
             <div className="line" style={{ paddingTop: 0 }}>
               <span className="line__label">Cobrado · {selected.method ?? 'Sin confirmar'}</span>
-              <span className="line__value--md">{formatBs(calc.chargedCents)}</span>
+              <span className="line__value--md">{formatBs(chargedCents)}</span>
             </div>
             <div className="line" style={{ paddingTop: 0, borderBottom: 0 }}>
               <span className="line__label">Comisión {formatPercent(policy.commissionBps)} sobre lista</span>
-              <span className="line__value--md">{formatBs(calc.commissionCents)}</span>
+              <span className="line__value--md">{formatBs(demoCalc.commissionCents)}</span>
             </div>
-          </div>
+          </div>}
           <p className="t-caption">
             Copia inmutable de la venta: un cambio posterior del catálogo o de la comisión no la recalcula. Registrada
             el {selected.registeredAt}.
@@ -187,7 +196,7 @@ export function WebVentasPage() {
           ) : (
             <>
               <Button variant="danger" onClick={() => setCancelling(true)}>
-                Anular servicio de {formatBs(calc.chargedCents, { decimals: calc.chargedCents % 100 ? 2 : 0 })}
+                Anular servicio de {formatBs(chargedCents, { decimals: chargedCents % 100 ? 2 : 0 })}
               </Button>
               <Dialog
                 open={cancelling}
@@ -207,7 +216,7 @@ export function WebVentasPage() {
               >
                 <p>
                   La venta no se borra: queda como <strong>Anulada</strong> y se registra un ajuste por{' '}
-                  {formatBs(calc.chargedCents)}.
+                  {formatBs(chargedCents)}.
                 </p>
                 <Field
                   label="Motivo de la anulación"

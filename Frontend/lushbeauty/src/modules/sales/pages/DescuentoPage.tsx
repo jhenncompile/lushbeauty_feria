@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { formatBs, parseAmountToCents } from '../../../shared/money'
 import { MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button, Choice, Field, Panel } from '../../../shared/ui'
 import { getPolicy } from '../../catalog'
+import { useSession } from '../../identity'
 import { useRegistroServicio } from '../draft'
 import { calculateSale, formatPercent } from '../domain/sale'
 import { DISCOUNT_REASONS } from '../types'
@@ -16,6 +17,10 @@ function centsToText(cents: number): string {
 }
 
 export function DescuentoPage() {
+  return useSession().session?.token ? <Navigate to={ROUTES.register} replace /> : <DescuentoDemo />
+}
+
+function DescuentoDemo() {
   const api = useRegistroServicio()
   const navigate = useNavigate()
   const policy = getPolicy()

@@ -20,7 +20,7 @@ Las líneas anteriores a F02 tienen el snapshot en nulo (todo o nada, `ck_linea_
 
 **Reglas:** dinero con `Decimal` y a lo sumo 2 decimales; el precio de lista lo pone el servidor desde el catálogo;
 un descuento sobre el umbral exige `DESCUENTO_APROBAR`; sobre el máximo del salón se rechaza;
-una especialista solo registra sus propios servicios.
+una especialista solo registra sus propios servicios. El listado, el detalle y los reintentos por UUID se limitan a las ventas registradas por la propia cuenta, salvo para quien gestiona el catálogo en el salón.
 
 **Lectura para caja:** `cobros_confirmados`, `descuentos_confirmados` y `resumen_de_lineas` (agregados por día, método y especialista, solo ventas CONFIRMADAS) están en el contrato; `cashier` y `analytics` no tocan estas tablas.
 

@@ -64,7 +64,10 @@ class EspecialistasView(APIView):
 
     def get(self, request):
         gestor = _gestor(request)
-        return Response([ser.especialista_salida(e, gestor=gestor) for e in Especialista.objects.order_by("nombre")])
+        qs = Especialista.objects.order_by("nombre")
+        if request.query_params.get("propia") == "true":
+            qs = qs.filter(usuario_id=request.user.id, activo=True)
+        return Response([ser.especialista_salida(e, gestor=gestor) for e in qs])
 
     def post(self, request):
         datos = ser.EspecialistaEntrada(data=request.data)
