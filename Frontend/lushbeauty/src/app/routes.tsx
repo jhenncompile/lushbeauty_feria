@@ -50,7 +50,7 @@ export function AppRoutes() {
       <Route
         path={ROUTES.register}
         element={
-          <RequireRole allow={ANYONE_WHO_REGISTERS}>
+          <RequireRole allow={ANYONE_WHO_REGISTERS} allowLocal>
             <RegistrarPage />
           </RequireRole>
         }
@@ -138,7 +138,7 @@ export function AppRoutes() {
       <Route
         path={ROUTES.sync}
         element={
-          <RequireRole allow={ANYONE_WHO_REGISTERS}>
+          <RequireRole allow={ANYONE_WHO_REGISTERS} allowLocal>
             <SincronizacionPage />
           </RequireRole>
         }

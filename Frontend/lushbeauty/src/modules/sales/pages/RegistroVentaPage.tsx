@@ -3,6 +3,7 @@ import type { FormEvent, ReactNode } from 'react'
 import { useConnection } from '../../../shared/connection'
 import { MobileScreen, ROUTES, SPECIALIST_TABS, WebScreen } from '../../../shared/layout'
 import { formatBs, toCents } from '../../../shared/money'
+import { readCatalog, useOfflineQueue, writeCatalog } from '../../offline'
 import { Button, Choice, Field } from '../../../shared/ui'
 import {
   listClientes, listServiceNames, listSpecialistNames, PAYMENT_LABELS, registrarVenta, toSaleRow, VentasError,
@@ -44,8 +45,9 @@ function newPayment(): PagoBorrador {
   return { id: crypto.randomUUID(), method: '', amount: '' }
 }
 
-function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; own: boolean }) {
+function SaleForm({ catalog, token, own }: { catalog: Catalogo; token?: string; own: boolean }) {
   const { online } = useConnection()
+  const offline = useOfflineQueue()
   const [lines, setLines] = useState(() => [newLine(catalog)])
   const [payments, setPayments] = useState(() => [newPayment()])
   const [clientId, setClientId] = useState('')
@@ -53,6 +55,7 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [receipt, setReceipt] = useState<SaleRow>()
+  const [queuedId, setQueuedId] = useState<string>()
   const submitting = useRef(false)
   const { lineas, pagos, total, paid, validLines, balanced } = calcularRegistro(lines, payments, catalog.services)
   const split = payments.length > 1
@@ -68,13 +71,28 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!online || submitting.current || (!pending && (!validLines || !balanced))) return
+    if ((!offline.durable && !online) || submitting.current || (!pending && (!validLines || !balanced))) return
     const body = pending ?? { uuid_cliente: crypto.randomUUID(), cliente_id: clientId || null, lineas, pagos }
 
     submitting.current = true
     setSaving(true)
     setError('')
     try {
+      if (offline.durable) {
+        const label = catalog.services.find((item) => item.id === lines[0].serviceId)?.nombre ?? 'Servicio'
+        await offline.persist({ id: body.uuid_cliente, label, amountCents: total }, {
+          ...body,
+          origen: online && token ? 'WEB' : 'PWA_OFFLINE',
+          fecha_servicio: new Date().toISOString(),
+          lineas: body.lineas.map((line) => ({
+            ...line,
+            precio_lista_esperado: catalog.services.find((item) => item.id === line.servicio_id)?.precio_lista,
+          })),
+        })
+        setQueuedId(body.uuid_cliente)
+        return
+      }
+      if (!token) return
       const venta = await registrarVenta(token, body)
       setReceipt(toSaleRow(venta, {
         service: (id) => catalog.services.find((item) => item.id === id)?.nombre,
@@ -82,6 +100,10 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
       }))
       setPending(undefined)
     } catch (failure) {
+      if (offline.durable) {
+        setError('No se pudo guardar la venta en este dispositivo. Revise el almacenamiento y vuelva a intentar.')
+        return
+      }
       const uncertain = pending || !(failure instanceof VentasError) ||
         failure.status === 0 || failure.status === 408 || failure.status >= 500
       const message = failure instanceof VentasError ? failure.message : 'No se recibió una confirmación del servidor.'
@@ -93,18 +115,43 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
     }
   }
 
+  function nextSale() {
+    setReceipt(undefined)
+    setQueuedId(undefined)
+    setLines([newLine(catalog)])
+    setPayments([newPayment()])
+    setClientId('')
+  }
+
+  if (queuedId) {
+    const item = offline.queue.find((row) => row.id === queuedId)
+    const venta = item?.response as Parameters<typeof toSaleRow>[0] | undefined
+    const confirmed = item?.status === 'confirmada'
+    const detail = confirmed && venta ? toSaleRow(venta, {
+      service: (id) => catalog.services.find((service) => service.id === id)?.nombre,
+      specialist: (id) => catalog.specialists.find((person) => person.id === id)?.nombre,
+    }).detail : undefined
+    return (
+      <section className="panel stack">
+        <h2 className="t-headline" role="status">
+          {confirmed ? 'Venta confirmada' : item?.status === 'revision' ? 'Venta pendiente de revisión' : 'Venta guardada en este dispositivo'}
+        </h2>
+        {!confirmed && <p>Sin confirmación del servidor. Consulte el estado en la cola de envío.</p>}
+        {item?.error && <p className="t-caption">{item.error}</p>}
+        {detail && <DetalleVenta detail={detail} />}
+        <Button onClick={nextSale}>Registrar otra venta</Button>
+        <Button variant="secondary" to={ROUTES.sync}>Ver cola de envío</Button>
+      </section>
+    )
+  }
+
   if (receipt?.detail) {
     return (
       <section className="panel stack" aria-label="Comprobante de venta">
         <h2 className="t-headline" role="status">{saleState[receipt.status]}</h2>
         <DetalleVenta detail={receipt.detail} />
         <div className="row">
-          <Button onClick={() => {
-            setReceipt(undefined)
-            setLines([newLine(catalog)])
-            setPayments([newPayment()])
-            setClientId('')
-          }}>Registrar otra venta</Button>
+          <Button onClick={nextSale}>Registrar otra venta</Button>
           {!own && <Button variant="secondary" to={ROUTES.webSales}>Ver ventas</Button>}
         </div>
       </section>
@@ -213,9 +260,9 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
           {split && <p className="t-caption">Pagos ingresados {formatBs(paid)}. La suma debe igualar el total de la venta.</p>}
         </fieldset>
         {!validLines && <p className="t-caption">Revise las cantidades, el motivo del descuento y el método de la propina.</p>}
-        {!online && <p role="status">Conéctese a internet para enviar la venta.</p>}
+        {!online && <p role="status">{offline.durable ? 'La venta se guardará en este dispositivo.' : 'Conéctese a internet para enviar la venta.'}</p>}
         {error && <p role="alert" className="rouge">{error}</p>}
-        <Button type="submit" block={own} disabled={!online || saving || (!pending && (!validLines || !balanced))}>
+        <Button type="submit" block={own} disabled={(!offline.durable && !online) || saving || (!pending && (!validLines || !balanced))}>
           {saving ? 'Enviando…' : pending ? 'Reintentar envío' : own ? 'Guardar servicio' : 'Guardar venta'}
         </Button>
       </div>
@@ -223,30 +270,43 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
   )
 }
 
-export function RegistroVentaPage({ token, own }: { token: string; own: boolean }) {
+export function RegistroVentaPage({ token, own, scope }: { token?: string; own: boolean; scope?: string }) {
+  const { online } = useConnection()
   const [catalog, setCatalog] = useState<Catalogo>()
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let active = true
-    Promise.all([listServiceNames(token), listSpecialistNames(token, own), own ? [] : listClientes(token)])
-      .then(([services, specialists, clients]) => {
-        if (active) setCatalog({
-          services: services.filter((item) => item.activo),
-          specialists: specialists.filter((item) => item.activo),
-          clients,
-        })
-      })
-      .catch(() => { if (active) setError(true) })
+    async function load() {
+      if (scope) {
+        const stored = await readCatalog<Catalogo>(scope).catch(() => undefined)
+        if (active && stored) setCatalog(stored)
+        if (!online || !token) {
+          if (active) setError(!stored)
+          return
+        }
+      }
+      if (!token) return
+      const [services, specialists, clients] = await Promise.all([
+        listServiceNames(token), listSpecialistNames(token, own), own ? [] : listClientes(token),
+      ])
+      const next = { services: services.filter((item) => item.activo), specialists: specialists.filter((item) => item.activo), clients }
+      if (scope) await writeCatalog(scope, next).catch(() => undefined)
+      if (active) {
+        setCatalog(next)
+        setError(false)
+      }
+    }
+    void load().catch(() => { if (active) setError(true) })
     return () => { active = false }
-  }, [token, own, attempt])
+  }, [token, own, scope, online, attempt])
 
   let content: ReactNode
-  if (error) {
+  if (error && !catalog) {
     content = (
       <>
-        <p role="alert">No se pudo cargar el catálogo.</p>
+        <p role="alert">{scope ? 'Conéctese e inicie sesión para cargar el catálogo de esta cuenta.' : 'No se pudo cargar el catálogo.'}</p>
         <Button onClick={() => { setError(false); setAttempt(attempt + 1) }}>Reintentar carga</Button>
       </>
     )
@@ -260,6 +320,7 @@ export function RegistroVentaPage({ token, own }: { token: string; own: boolean 
 
   return own ? (
     <MobileScreen title="Registrar servicio" backTo={ROUTES.myPayroll} tabs={SPECIALIST_TABS}>
+      {!token && <Button to={ROUTES.login}>Iniciar sesión para sincronizar</Button>}
       {content}
     </MobileScreen>
   ) : (

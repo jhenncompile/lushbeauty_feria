@@ -2,7 +2,7 @@ import type { Role, Session } from '../types'
 
 interface LoginResponse {
   token: string
-  usuario: { nombre: string; roles: string[] }
+  usuario: { id?: string; salon_id?: string; nombre: string; roles: string[] }
 }
 
 export class LoginError extends Error {
@@ -43,5 +43,7 @@ export async function login(email: string, password: string): Promise<Session> {
   const data = (await response.json()) as LoginResponse
   const role = roleFromCodes(data.usuario.roles)
   if (!role) throw new LoginError('credentials', 'Su cuenta no tiene un rol asignado. Consulte a la administradora.')
-  return { userName: data.usuario.nombre, role, token: data.token }
+  const { id, salon_id: salonId } = data.usuario
+  const offlineScope = role === 'especialista' && id && salonId ? `${salonId}:${id}` : undefined
+  return { userName: data.usuario.nombre, role, token: data.token, ...(offlineScope && { offlineScope }) }
 }

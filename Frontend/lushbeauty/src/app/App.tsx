@@ -3,14 +3,14 @@ import { SessionProvider } from '../modules/identity'
 import { CashProvider } from '../modules/cashier'
 import { DevConnectionToggle, OfflineProvider } from '../modules/offline'
 import { PayrollProvider } from '../modules/payroll'
-import { SalesProvider } from '../modules/sales'
+import { enviarVentaLocal, SalesProvider } from '../modules/sales'
 import { AppRoutes } from './routes'
 
 export default function App() {
   return (
     <BrowserRouter>
       <SessionProvider>
-        <OfflineProvider>
+        <OfflineProvider useAccount send={enviarVentaLocal}>
         <SalesProvider>
           <PayrollProvider>
             <CashProvider>

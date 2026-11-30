@@ -27,10 +27,13 @@ export type PaymentCode = keyof typeof PAYMENT_LABELS
 export interface VentaEntrada {
   uuid_cliente: string
   cliente_id: string | null
+  origen?: 'WEB' | 'PWA_OFFLINE'
+  fecha_servicio?: string
   lineas: Array<{
     servicio_id: string
     especialista_id: string
     cantidad: number
+    precio_lista_esperado?: string
     descuento: string
     motivo_descuento: string | null
     propina?: string
@@ -41,9 +44,11 @@ export interface VentaEntrada {
 
 export class VentasError extends Error {
   readonly status: number
-  constructor(status: number, message: string) {
+  readonly code?: string
+  constructor(status: number, message: string, readonlyCode?: string) {
     super(message)
     this.status = status
+    this.code = readonlyCode
   }
 }
 
@@ -109,22 +114,23 @@ async function request<T>(path: string, token: string, init?: RequestInit): Prom
   try {
     response = await fetch(path, {
       ...init,
+      cache: 'no-store',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...init?.headers },
     })
   } catch {
     throw new VentasError(0, 'No hay conexión con el servidor.')
   }
   if (!response.ok) {
-    const body = (await response.json().catch(() => ({}))) as { detail?: string }
-    throw new VentasError(response.status, body.detail ?? 'El servidor no pudo atender la solicitud.')
+    const body = (await response.json().catch(() => ({}))) as { detail?: string; codigo?: string }
+    throw new VentasError(response.status, body.detail ?? 'El servidor no pudo atender la solicitud.', body.codigo)
   }
   return (await response.json()) as T
 }
 
 export const listVentas = (token: string) => request<VentaApi[]>('/api/v1/ventas/', token)
 
-export const registrarVenta = (token: string, venta: VentaEntrada) =>
-  request<VentaApi>('/api/v1/ventas/', token, { method: 'POST', body: JSON.stringify(venta) })
+export const registrarVenta = (token: string, venta: VentaEntrada, signal?: AbortSignal) =>
+  request<VentaApi>('/api/v1/ventas/', token, { method: 'POST', body: JSON.stringify(venta), signal })
 
 export const anularVenta = (token: string, id: string, motivo: string) =>
   request<VentaApi>(`/api/v1/ventas/${id}/anular/`, token, { method: 'POST', body: JSON.stringify({ motivo }) })
