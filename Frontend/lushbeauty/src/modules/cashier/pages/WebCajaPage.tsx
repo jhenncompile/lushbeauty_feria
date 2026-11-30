@@ -1,3 +1,5 @@
+import { useSession } from '../../identity'
+import { CajaConectada } from './CajaConectada'
 import { formatBs } from '../../../shared/money'
 import { WebScreen } from '../../../shared/layout'
 import { Button, Field, Stat, Tag } from '../../../shared/ui'
@@ -6,6 +8,11 @@ import { useCloseCashFlow } from '../components/useCloseCashFlow'
 import { DiffText } from './DiffText'
 
 export function WebCajaPage() {
+  const token = useSession().session?.token
+  return token ? <CajaConectada key={token} token={token} /> : <WebCajaPageDemo />
+}
+
+function WebCajaPageDemo() {
   const cash = useCashClose()
   const flow = useCloseCashFlow()
   const result = cash.reconciliation
@@ -15,7 +22,6 @@ export function WebCajaPage() {
         <p className="eyebrow">{cash.date}</p>
         <h1 className="display-lg">Cierre de caja</h1>
       </div>
-      {cash.loadError || cash.closeError ? <p role="alert">{cash.loadError ?? cash.closeError}</p> : null}
       <div className="cols cols--21">
         <section className="stack--lg stack">
           <div className="scroll">

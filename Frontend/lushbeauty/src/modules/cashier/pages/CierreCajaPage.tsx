@@ -1,3 +1,5 @@
+import { useSession } from '../../identity'
+import { CajaConectada } from './CajaConectada'
 import { formatBs } from '../../../shared/money'
 import { ADMIN_TABS, MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button, Field, Stat, Tag } from '../../../shared/ui'
@@ -5,6 +7,11 @@ import { useCashClose } from '../cash'
 import { useCloseCashFlow } from '../components/useCloseCashFlow'
 
 export function CierreCajaPage() {
+  const token = useSession().session?.token
+  return token ? <CajaConectada key={token} token={token} mobile /> : <CierreCajaPageDemo />
+}
+
+function CierreCajaPageDemo() {
   const cash = useCashClose()
   const flow = useCloseCashFlow()
   const result = cash.reconciliation
@@ -38,7 +45,6 @@ export function CierreCajaPage() {
           Cierre de caja
         </h2>
       </div>
-      {cash.loadError || cash.closeError ? <p role="alert">{cash.loadError ?? cash.closeError}</p> : null}
       <table className="tbl">
         <thead>
           <tr>

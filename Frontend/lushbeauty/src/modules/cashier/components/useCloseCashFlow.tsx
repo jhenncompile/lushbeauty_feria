@@ -17,9 +17,7 @@ export function useCloseCashFlow() {
   }
 
   function confirm() {
-    const result = cash.close()
-    if (typeof result === 'boolean') setStep(result ? 'done' : 'idle')
-    else void result.then((ok) => setStep(ok ? 'done' : 'idle'))
+    setStep(cash.close() ? 'done' : 'idle')
   }
 
   const dialogs = (
