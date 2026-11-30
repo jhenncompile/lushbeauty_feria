@@ -1,6 +1,6 @@
 # F05 · pwa-offline-sync
 
-**Plataformas:** MOB · BE  **Semana:** 3  **Estado:** T1 hecho (backend); T2 bloqueada por la decisión 10; UI T5 en maqueta; sin cola persistente
+**Plataformas:** MOB · BE  **Semana:** 3  **Estado:** T1 y T3–T5 implementadas; detección de conflictos operativa, almacenamiento en el servidor pendiente de la decisión 10; campo físico pendiente
 
 ## Resultado esperado
 Registrar servicios sin internet y sincronizarlos sin crear duplicados.
@@ -14,12 +14,12 @@ Registrar servicios sin internet y sincronizarlos sin crear duplicados.
 RF-10, RF-11 · RN-01 · HU-02 · CP-03, CP-04
 
 ## Tareas
-- [x] **F05-T1 [BE]** Endpoint idempotente: misma clave devuelve el resultado original; validación de permisos, catálogo y descuento. *RED:* CP-03, UUID idéntico dos veces. *Acept.:* una sola venta confirmada. **Esquema DB:** reusa el `UNIQUE (salon_id, uuid_cliente)` de F01-T4; origen `PWA_OFFLINE`. **Hecho** (`feat/f05-t1-origen-offline`): el API acepta `origen = PWA_OFFLINE` (rechaza `IMPORTACION` y valores desconocidos); mismas validaciones que la venta web; CP-03: el mismo UUID dos veces deja una sola venta confirmada y el reintento devuelve la original aunque cambie el cuerpo o el origen; una venta de ayer conserva su fecha y la regla de comisión de ese día. **Falta:** que el cliente (T3/T4) envíe el origen y la clave.
-- [ ] **F05-T2 [BE]** Registro de conflictos de sincronización (precio o descuento). *RED:* venta offline con precio vencido. *Acept.:* queda «requiere revisión», no se confirma sola. **Esquema DB (hueco):** existe el estado `REQUIERE_REVISION`, pero no dónde guardar la causa (precio vencido, descuento). Propuesta: nuevo valor `CONFLICTO_SINCRONIZACION` en `tipo_alerta`, con la causa en `detalle`, o una columna en `venta` (decisión 10). **Auditoría 2026-11-26:** Existe: Existe el estado `REQUIERE_REVISION` en `venta`. Falta: Detectar precio vencido o descuento fuera de política al sincronizar y guardar la causa. Bloquea: Decisión 10 (dónde guardar la causa).
-- [ ] **F05-T3 [MOB]** Cola local en IndexedDB con UUID y estado. *RED:* CP-04, cortar internet antes de registrar. *Acept.:* HU-02, registro local pendiente y luego confirmado. **Auditoría 2026-11-26:** Existe: Cola en memoria dentro de `offline/queue.ts` (se pierde al recargar). Falta: IndexedDB con UUID y estado; probar CP-04. Bloquea: Nada técnico.
-- [ ] **F05-T4 [MOB]** Sincronizador con reintentos y *backoff*. *RED:* la red falla tras persistir pero antes de la respuesta. *Acept.:* el reintento devuelve el resultado original. **Auditoría 2026-11-26:** Existe: Simulación de sincronización sin red real. Falta: Sincronizador con reintentos y *backoff* contra `POST /api/v1/ventas/`. Bloquea: F05-T1 (origen), F05-T3.
-- [~] **F05-T5 [MOB]** UI de estado: banner «no confirmada por el servidor», lista de pendientes y conflictos. *Acept.:* la usuaria sabe qué ventas faltan por confirmar. **UI parcial (`feat/f05-ui-offline-estados`):** barra de estado que enlaza a la cola, pantalla «Sincronización» (pendiente / confirmada / requiere revisión con causa y «Confirmar importe»), atajo en Hoy y aviso al guardar sin conexión. La cola vive en memoria y se pierde al recargar: falta IndexedDB (T3), sincronizador con backoff (T4) y el banner «no confirmada por el servidor» sobre cada venta. **Auditoría 2026-11-26:** Existe: Barra de estado y pantalla «Sincronización» con datos simulados (web y Flutter). Falta: Banner «no confirmada por el servidor» sobre cada venta; usar la cola real. Bloquea: F05-T3/T4.
-- [ ] **F05-T6 [TRANS]** Pruebas de campo: reinicio del teléfono, modo avión, dos intentos seguidos. *Acept.:* checklist ejecutado con evidencia. **Auditoría 2026-11-26:** Existe: Nada. Falta: Checklist de campo: reinicio del teléfono, modo avión, doble intento. Bloquea: F05-T3/T4.
+- [x] **F05-T1 [BE]** El API acepta `PWA_OFFLINE`, mantiene la fecha del servicio, valida las mismas reglas de la venta en línea y reusa la restricción `UNIQUE (salon_id, uuid_cliente)`. La PWA conserva el UUID y el cuerpo en cada reintento.
+- [~] **F05-T2 [BE]** El API detecta cambios de precio, incluso cuando coinciden los totales, y devuelve 409 sin confirmar la venta. También conserva las validaciones de descuentos. La PWA muestra la causa en «Requiere revisión». Queda pendiente guardar la incidencia en el servidor según la decisión 10.
+- [x] **F05-T3 [MOB]** IndexedDB conserva la cola y el catálogo mínimo por salón y cuenta. El Service Worker carga la aplicación sin red después de la primera visita en línea. CP-04 verificado en Chromium.
+- [x] **F05-T4 [MOB]** Sincronizador con reintentos espaciados y envío automático al recuperar conexión con sesión válida. Tras revocar o perder la sesión, se continúa al ingresar con la misma cuenta. Si se pierde la respuesta, el API devuelve la venta original.
+- [x] **F05-T5 [MOB]** La PWA indica pendiente, envío en curso, confirmada o requiere revisión. Los estados y el aviso de falta de confirmación reflejan el resultado real. La revisión vuelve a enviar el cuerpo original tras intervención de la usuaria.
+- [~] **F05-T6 [TRANS]** Ejecutado en Chromium con emulación móvil: guardar sin red, recargar sin red, reconectar, perder la respuesta y repetir con el mismo UUID. Pendiente comprobar modo avión y reinicio en teléfono físico.
 
 ## Dependencias
 F01. Comparte el endpoint de ventas.
@@ -31,5 +31,7 @@ Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 p
 
 Origen offline (`feat/f05-t1-origen-offline`): 8 pruebas nuevas en `sales/tests/test_offline.py` (origen por defecto, `PWA_OFFLINE`, rechazo de `IMPORTACION`, CP-03, reintento con cuerpo distinto, fecha de ayer, mismas validaciones, listado); suite del backend 216 pruebas OK. No verificado: con un cliente real (no existe todavía) ni con red cortada de verdad.
 
+**Integración (2026-11-30).** Pasaron 137 pruebas web, lint y compilación, más 84 pruebas de ventas e identidad contra PostgreSQL 17. Chromium con la compilación de producción guardó una venta sin red, la recuperó tras recargar y bloqueó las rutas financieras con la sesión local. Al volver a ingresar, se perdió la primera respuesta (201) y el reintento entregó 200 con el mismo cuerpo, fecha y UUID. Una segunda venta con precio cambiado recibió 409, permaneció en revisión local y no apareció como confirmada. La caché del Service Worker solo contenía archivos de la aplicación. Una prueba con perfil persistente cerró Chromium sin red, lo reabrió y recuperó el envío al iniciar sesión.
+
 ## Siguiente paso
-Resolver la decisión 10 para F05-T2; luego la cola en IndexedDB (T3) y el sincronizador con *backoff* (T4), que ya pueden enviar `origen = PWA_OFFLINE`.
+Confirmar la decisión 10 y completar el almacenamiento de conflictos del lado del servidor. Repetir CP-03/CP-04 en un teléfono físico, con modo avión y reinicio. La especialista debe ingresar en línea al menos una vez para cargar el catálogo y volver a iniciar sesión con la misma cuenta tras un cierre completo del navegador.

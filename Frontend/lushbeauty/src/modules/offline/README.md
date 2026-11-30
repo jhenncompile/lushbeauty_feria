@@ -1,13 +1,11 @@
 # offline
 
-**Responsabilidad:** estado de conexión y cola de envío de registros; pantalla «Sincronización».
+**Responsabilidad:** guardar ventas de especialista en IndexedDB, enviar pendientes y mostrar el estado de la cola en la PWA.
 
-**Contrato público (`index.ts`):** `OfflineProvider`, `useOfflineQueue` (`enqueue`, `retry`, `confirmReview`), `SincronizacionPage`, `DevConnectionToggle` (solo desarrollo), `SAMPLE_QUEUE`.
+**Contrato público (`index.ts`):** `OfflineProvider`, `useOfflineQueue`, `readCatalog`, `writeCatalog`, `SincronizacionPage` y el contrato `SendSale`. La composición de la aplicación conecta el envío al API de ventas.
 
-**Cómo alimenta a los demás:** publica el estado en `shared/connection` (`online`, `pending`); los shells lo muestran en la barra de estado y `payroll`/`cashier` lo leen para exigir conexión. `sales` llama a `enqueue` al guardar.
+**Persistencia y envío:** cada venta se guarda antes del primer envío con su UUID, fecha de servicio e importe esperado. La cola y el catálogo de registro se aíslan por salón y cuenta. Los reintentos conservan el cuerpo y el UUID. Una confirmación elimina el cuerpo de la copia local y conserva el estado. Los conflictos se muestran en revisión local a la espera de la decisión 10 del ODD.
 
-**Reglas:** cada registro lleva una clave única (el mismo id no se encola dos veces); sin conexión queda «pendiente», con conexión «confirmada»; un registro en revisión espera a que la usuaria confirme el importe; aprobar liquidación y cerrar caja no se encolan: requieren conexión.
+**Sesión local:** la pestaña puede recuperar la cola y registrar con el catálogo ya cargado. El token vive en memoria. Si el navegador se cierra por completo, la sincronización se reanuda al ingresar con la misma cuenta. Las rutas financieras requieren una sesión de servidor.
 
-**Eventos:** no emite ni consume todavía.
-
-**Estado:** simulación en memoria. Pendientes: Service Worker con caché, IndexedDB, sincronizador real y pruebas de campo (F05-T1/T2/T4/T6).
+**Service Worker:** precarga la aplicación compilada. Las respuestas del API quedan fuera de su caché. Los cierres, las aprobaciones y los cambios de políticas se hacen en línea.
