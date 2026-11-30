@@ -1,3 +1,5 @@
+import { NominaConectada } from './NominaConectada'
+import { useSession } from '../../identity'
 import { formatBs } from '../../../shared/money'
 import { WebScreen } from '../../../shared/layout'
 import { Button, Panel, Stat, Steps, Tag } from '../../../shared/ui'
@@ -8,6 +10,11 @@ import { useApproveFlow } from '../components/useApproveFlow'
 import { STEP_INDEX, STEP_NAMES } from '../steps'
 
 export function WebNominaPage() {
+  const token = useSession().session?.token
+  return token ? <NominaConectada key={token} token={token} /> : <WebNominaPageDemo />
+}
+
+function WebNominaPageDemo() {
   const settlement = useSettlement()
   const flow = useApproveFlow({ notify: true })
   const policy = getPolicy()

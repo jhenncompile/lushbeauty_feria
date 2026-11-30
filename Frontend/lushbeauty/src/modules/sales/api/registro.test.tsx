@@ -50,6 +50,9 @@ it('registra dos servicios con descuento, clienta y pagos divididos desde Ventas
   await user.selectOptions(screen.getByLabelText('Clienta (opcional)'), 'clienta')
   await user.type(within(first).getByLabelText('Descuento (Bs)'), '8')
   await user.type(within(first).getByLabelText('Motivo del descuento'), 'Promoción')
+  await user.click(within(first).getByText('Propina', { exact: true }))
+  await user.type(within(first).getByLabelText('Propina (Bs)'), '5')
+  await user.selectOptions(within(first).getByLabelText('Método de la propina'), 'EFECTIVO')
   await user.click(screen.getByRole('button', { name: 'Agregar servicio' }))
   const second = screen.getByRole('group', { name: 'Servicio 2' })
   await user.selectOptions(within(second).getByLabelText('Servicio'), 'pedicura')
@@ -66,11 +69,13 @@ it('registra dos servicios con descuento, clienta y pagos divididos desde Ventas
 
   expect(await screen.findByText('Venta confirmada')).toBeInTheDocument()
   expect(screen.getByText('Bs 33,60')).toBeInTheDocument()
+  expect(screen.getByText(/Propina Bs 5,00/)).toBeInTheDocument()
   expect(post).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
     uuid_cliente: expect.any(String),
     cliente_id: 'clienta',
     lineas: [
-      { servicio_id: 'manicura', especialista_id: 'paty', cantidad: 1, descuento: '8.00', motivo_descuento: 'Promoción' },
+      { servicio_id: 'manicura', especialista_id: 'paty', cantidad: 1, descuento: '8.00', motivo_descuento: 'Promoción',
+        propina: '5.00', metodo_propina: 'EFECTIVO' },
       { servicio_id: 'pedicura', especialista_id: 'paty', cantidad: 1, descuento: '0.00', motivo_descuento: null },
     ],
     pagos: [{ metodo: 'EFECTIVO', monto: '62.00' }, { metodo: 'QR', monto: '100.00' }],

@@ -15,6 +15,7 @@ export function DetalleVenta({ detail }: { detail: SaleDetail }) {
             <p className="t-caption">
               Comisión {line.commissionCents === null ? 'sin registro' : <span>{formatBs(line.commissionCents)}</span>}
             </p>
+            {line.tipCents > 0 && <p className="t-caption">Propina {formatBs(line.tipCents)} · {line.tipMethod}</p>}
           </div>
           <span className="line__value--md">{formatBs(line.chargedCents)}</span>
         </section>

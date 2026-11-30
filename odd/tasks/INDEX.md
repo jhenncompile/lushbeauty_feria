@@ -11,7 +11,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 1-2 | [F00 foundation](F00-foundation.md) | Hecho salvo T1/T6 parciales (CI y PWA en Docker sin verificar); login conectado | Protegida |
 | 2 | [F01 caja-ventas-pagos](F01-caja-ventas-pagos.md) | T1–T7 implementadas; alta, listado y anulación web, y registro rápido PWA en línea verificados contra el API | Protegida |
 | 2 | [F02 comisiones-versionadas](F02-comisiones-versionadas.md) | T1–T4 implementadas; historial y publicación de versiones verificados contra el API | Protegida |
-| 2 | [F03 liquidacion-semanal](F03-liquidacion-semanal.md) | Backend T1–T4 y T6 hecho (decisión 6 adoptada como valor inicial); UI T5/T6 maqueta | Protegida |
+| 2 | [F03 liquidacion-semanal](F03-liquidacion-semanal.md) | T1–T7 implementadas; administración y PWA conectadas, fichas C.1/C.2 disponibles; pendiente el piloto | Protegida |
 | 2 | [F04 cierre-caja](F04-cierre-caja.md) | Backend T1–T3 hecho; UI T4 web conectada (resumen, historial y cierre); falta aprobar | Protegida |
 | 3 | [F05 pwa-offline-sync](F05-pwa-offline-sync.md) | T1 hecho (backend); T2 bloqueada por decisión 10; UI T5 maqueta | Alta |
 | 3 | [F06 importador-excel](F06-importador-excel.md) | Backend sin empezar; UI T6 maqueta; decisiones 11 y 12 abiertas | Alta |
@@ -38,11 +38,11 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 **Backend parcial**: F08-T1 (falta vigencia del costo).
 **Backend pendiente**: F05-T2 · F06-T1..T5 · F08-T2..T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3, T5 · F13-T3, T5.
 
-**Transversal**: hecho F00-T1/T6 parciales, F14-T1/T2 parciales (RLS, triggers y `seed_demo`). Pendiente F03-T7 · F05-T6 · F06-T7 · F10-T7 · F11-T6 · F13-T4 · F14-T3..T6.
+**Transversal**: hecho F00-T1/T6 parciales, F14-T1/T2 parciales (RLS, triggers y `seed_demo`). Hecha la instrumentación F03-T7. Pendiente F05-T6 · F06-T7 · F10-T7 · F11-T6 · F13-T4 · F14-T3..T6.
 
-**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, resumen e historial de caja y registro de cierres. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
+**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja y registro de cierres. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
 
-**Integraciones web pendientes:** `/api/auth/me`, `/api/identity/usuarios`, `/api/identity/historial`, gestión de catálogo, nómina (administración y «Mi liquidación»), aprobación de cierres y `/api/v1/analytics/panel/`.
+**Integraciones web pendientes:** `/api/auth/me`, `/api/identity/usuarios`, `/api/identity/historial`, gestión de catálogo, aprobación de cierres y `/api/v1/analytics/panel/`.
 
 ## Revisión contra el esquema de BD (`db/LushBeauty_feria_postgresql.sql`)
 

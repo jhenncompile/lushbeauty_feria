@@ -35,6 +35,8 @@ function newLine(catalog: Catalogo): LineaBorrador {
     quantity: '1',
     discount: '',
     reason: '',
+    tip: '',
+    tipMethod: '',
   }
 }
 
@@ -150,6 +152,22 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
                 <Field label="Motivo del descuento" maxLength={200} value={line.reason} onChange={(event) => updateLine(line.id, { reason: event.target.value })} />
               </div>
             </details>
+            <details>
+              <summary>Propina</summary>
+              <div className="stack">
+                <Field label="Propina (Bs)" inputMode="decimal" value={line.tip}
+                  onChange={(event) => updateLine(line.id, { tip: event.target.value })} />
+                <label className="lb-field">
+                  <span className="lb-field__label">Método de la propina</span>
+                  <select className="sel" value={line.tipMethod}
+                    onChange={(event) => updateLine(line.id, { tipMethod: event.target.value as LineaBorrador['tipMethod'] })}>
+                    <option value="">Seleccione un método</option>
+                    {METHODS.map((method) => <option key={method} value={method}>{PAYMENT_LABELS[method]}</option>)}
+                  </select>
+                </label>
+                <p className="t-caption">La propina se registra por separado del pago del servicio.</p>
+              </div>
+            </details>
             {lines.length > 1 && <Button variant="link" onClick={() => setLines(lines.filter((item) => item.id !== line.id))}>Quitar servicio</Button>}
           </fieldset>
         ))}
@@ -194,7 +212,7 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token: string; o
           </div>
           {split && <p className="t-caption">Pagos ingresados {formatBs(paid)}. La suma debe igualar el total de la venta.</p>}
         </fieldset>
-        {!validLines && <p className="t-caption">Revise cantidades, importes y motivos de descuento.</p>}
+        {!validLines && <p className="t-caption">Revise las cantidades, el motivo del descuento y el método de la propina.</p>}
         {!online && <p role="status">Conéctese a internet para enviar la venta.</p>}
         {error && <p role="alert" className="rouge">{error}</p>}
         <Button type="submit" block={own} disabled={!online || saving || (!pending && (!validLines || !balanced))}>

@@ -1,3 +1,5 @@
+import { NominaConectada } from './NominaConectada'
+import { useSession } from '../../identity'
 import { Link, useNavigate } from 'react-router-dom'
 import { formatBs } from '../../../shared/money'
 import { ADMIN_TABS, MobileScreen, payrollDetailRoute, ROUTES } from '../../../shared/layout'
@@ -8,6 +10,11 @@ import { useSettlement } from '../settlement'
 import { useApproveFlow } from '../components/useApproveFlow'
 
 export function LiquidacionPage() {
+  const token = useSession().session?.token
+  return token ? <NominaConectada key={token} token={token} mobile /> : <LiquidacionPageDemo />
+}
+
+function LiquidacionPageDemo() {
   const settlement = useSettlement()
   const navigate = useNavigate()
   const sum = totals(settlement.statements)
