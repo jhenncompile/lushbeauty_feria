@@ -1,13 +1,13 @@
 # sales
 
-**Responsabilidad:** registrar un servicio (servicio, especialista, método de pago, descuento con motivo), mostrar el resumen del día y el listado de ventas con anulación.
+**Responsabilidad:** registrar ventas y pagos, mostrar el resumen del día y listar y anular ventas.
 
 **Contrato público (`index.ts`):** `SalesProvider` y las pantallas `HoyPage`, `RegistrarPage`, `DescuentoPage`, `GuardadoPage`, `WebVentasPage`.
 
-**Dependencias (solo por contrato):** `catalog` (`listServices`, `getPolicy`), `identity` (`listSpecialists`, `useSession`).
+**Registro con sesión real:** la administradora elige servicios, especialistas y clienta en el catálogo del salón. Puede agregar líneas y dividir pagos. La especialista usa su ficha activa y registra una línea con un método desde la PWA. Ambas envían a `POST /api/v1/ventas/` y muestran los importes y la comisión guardados por el servidor. Mientras se reintenta una respuesta incierta se conserva el cuerpo original, incluido `uuid_cliente`.
 
-**Reglas puras (`domain/sale.ts`):** importes en centavos enteros; lista se conserva, cobrado = lista − descuento, comisión sobre lista, límite de descuento comparado sin redondeos. El redondeo de la comisión es provisional (decisión abierta 1).
+**Validación:** el borrador suma centavos enteros, exige motivo para descuentos y valida el cuadre de los pagos. El servidor valida las reglas de descuento y calcula el importe y el snapshot de comisión. El listado muestra los importes históricos y conserva las ventas anuladas.
 
-**Eventos:** no emite ni consume todavía. Con backend emitirá la venta con su `clientUuid` (idempotencia, RN-01).
+**Dependencias:** contratos HTTP de ventas y catálogo y API pública de `identity`. `HoyPage` y las vistas de ejemplo sin sesión real conservan datos sintéticos. El registro sin conexión corresponde a F05.
 
-**Estado:** la pantalla web de ventas con sesión real lee `/api/v1/ventas/` y anula contra el servidor (`api/ventas.ts`, `useWebSales.ts`); el registro y el resto siguen con datos sintéticos en memoria. Anular una venta la deja con estado «Anulada»; nada se borra.
+**Eventos:** ninguno.
