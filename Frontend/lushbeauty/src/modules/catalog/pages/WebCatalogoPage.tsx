@@ -1,6 +1,8 @@
 import { formatBs } from '../../../shared/money'
 import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Panel, ServiceRow, Tag } from '../../../shared/ui'
+import { PoliticasComision } from '../../commissions'
+import { useSession } from '../../identity'
 import { COMBOS, ILLUSTRATIVE_POLICY, SERVICES } from '../fixtures'
 
 function percent(bps: number): string {
@@ -9,6 +11,7 @@ function percent(bps: number): string {
 
 export function WebCatalogoPage() {
   const policy = ILLUSTRATIVE_POLICY
+  const token = useSession().session?.token
   return (
     <WebScreen>
       <div className="stack" style={{ gap: 'var(--space-2)' }}>
@@ -18,6 +21,7 @@ export function WebCatalogoPage() {
         <p className="eyebrow">Configuración del salón</p>
         <h1 className="display-lg">Catálogo y reglas</h1>
       </div>
+      {token && <PoliticasComision key={token} token={token} />}
       <div className="cols cols--21">
         <section aria-label="Servicios">
           <div style={{ borderTop: '1px solid var(--ink)' }}>
@@ -38,7 +42,7 @@ export function WebCatalogoPage() {
           </p>
         </section>
         <aside className="stack--lg stack">
-          <Panel>
+          {!token && <Panel>
             <p className="eyebrow">Comisión vigente</p>
             <p className="t-headline">
               {percent(policy.commissionBps)} sobre {policy.commissionBase}
@@ -47,7 +51,7 @@ export function WebCatalogoPage() {
               Se aplica el porcentaje vigente en el momento de registrar la venta. Cada cambio guarda su motivo. Valor
               ilustrativo: la base de comisión está por definir con la administradora.
             </p>
-          </Panel>
+          </Panel>}
           <Panel>
             <p className="eyebrow">Descuento máximo autorizado</p>
             <p className="t-headline">{percent(policy.maxDiscountBps)}</p>
