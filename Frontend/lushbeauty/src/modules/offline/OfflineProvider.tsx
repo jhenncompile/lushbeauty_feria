@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ConnectionContext } from '../../shared/connection'
+import { useSession } from '../identity'
+import { useDurableQueue } from './useDurableQueue'
 import { OfflineContext } from './queue'
 import type { OfflineApi } from './queue'
-import type { QueueItem } from './types'
+import type { QueueItem, SendSale } from './types'
 
 interface OfflineProviderProps {
   children: ReactNode
@@ -11,6 +13,8 @@ interface OfflineProviderProps {
   initialQueue?: QueueItem[]
   /** Fuerza la conexión (pruebas); si no se indica, se sigue al navegador. */
   online?: boolean
+  send?: SendSale
+  useAccount?: boolean
 }
 
 const hhmm = new Intl.DateTimeFormat('es-BO', { hour: '2-digit', minute: '2-digit', hour12: false })
@@ -21,13 +25,23 @@ function flush(queue: QueueItem[]): QueueItem[] {
 }
 
 /**
- * Cola de envío y estado de conexión. Es una simulación: no hay servidor, así que «enviar» solo
- * cambia el estado. La cola no se persiste (IndexedDB llega con F05-T1/T2).
+ * Cola de envío de la cuenta autenticada, con datos sintéticos para las sesiones de prueba.
  */
-export function OfflineProvider({ children, initialQueue = [], online: forced }: OfflineProviderProps) {
+export function OfflineProvider(props: OfflineProviderProps) {
+  return props.useAccount ? <AccountQueue {...props} /> : <OfflineState {...props} />
+}
+
+function AccountQueue(props: OfflineProviderProps) {
+  const { session } = useSession()
+  return <OfflineState {...props} key={session?.offlineScope} scope={session?.offlineScope} token={session?.token} />
+}
+
+function OfflineState({ children, initialQueue = [], online: forced, send, scope, token }:
+  OfflineProviderProps & { scope?: string; token?: string }) {
   const [browserOnline, setBrowserOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
   const [queue, setQueue] = useState<QueueItem[]>(initialQueue)
   const online = forced ?? browserOnline
+  const durable = useDurableQueue(scope, token, online, send)
 
   function goOnline(next: boolean) {
     setBrowserOnline(next)
@@ -50,7 +64,10 @@ export function OfflineProvider({ children, initialQueue = [], online: forced }:
 
   const api: OfflineApi = {
     online,
-    queue,
+    queue: scope ? durable.queue : queue,
+    durable: Boolean(scope),
+    storageError: durable.error,
+    persist: durable.persist,
     enqueue: (item) =>
       setQueue((current) =>
         current.some((existing) => existing.id === item.id)
@@ -64,21 +81,28 @@ export function OfflineProvider({ children, initialQueue = [], online: forced }:
               ...current,
             ],
       ),
-    confirmReview: (id) =>
+    confirmReview: (id) => {
+      if (scope) { void durable.retry(id); return }
       setQueue((current) =>
         current.map((item) =>
           item.id === id ? { id: item.id, label: item.label, timeLabel: item.timeLabel, amountCents: item.amountCents, status: online ? 'confirmada' : 'pendiente' } : item,
         ),
-      ),
+      )
+    },
     retry: () => {
       if (!online) return 'offline'
+      if (scope) {
+        if (!token) return 'login'
+        void durable.retry()
+        return 'queued'
+      }
       setQueue(flush)
       return 'sent'
     },
     simulateOnline: goOnline,
   }
 
-  const pending = queue.filter((item) => item.status === 'pendiente').length
+  const pending = api.queue.filter((item) => scope ? item.status !== 'confirmada' : item.status === 'pendiente').length
   return (
     <OfflineContext value={api}>
       <ConnectionContext value={{ online, pending }}>{children}</ConnectionContext>
