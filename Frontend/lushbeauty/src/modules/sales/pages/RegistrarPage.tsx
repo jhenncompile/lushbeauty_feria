@@ -10,8 +10,8 @@ import { RegistroVentaPage } from './RegistroVentaPage'
 
 export function RegistrarPage() {
   const { session } = useSession()
-  if (session?.token) {
-    return <RegistroVentaPage key={session.token} token={session.token} own={session.role === 'especialista'} />
+  if (session?.token || session?.offlineScope) {
+    return <RegistroVentaPage key={session.offlineScope ?? session.token} token={session.token} scope={session.offlineScope} own={session.role === 'especialista'} />
   }
   return <RegistrarDemo />
 }

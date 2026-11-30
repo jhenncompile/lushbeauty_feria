@@ -9,6 +9,7 @@ class LineaSerializer(serializers.Serializer):
     servicio_id = serializers.UUIDField()
     especialista_id = serializers.UUIDField()
     cantidad = serializers.IntegerField(min_value=1, default=1)
+    precio_lista_esperado = serializers.DecimalField(**_DINERO, min_value=0, required=False)
     descuento = serializers.DecimalField(**_DINERO, min_value=0, default=0)
     motivo_descuento = serializers.CharField(max_length=200, required=False, allow_null=True, allow_blank=True)
     propina = serializers.DecimalField(**_DINERO, min_value=0, default=0)

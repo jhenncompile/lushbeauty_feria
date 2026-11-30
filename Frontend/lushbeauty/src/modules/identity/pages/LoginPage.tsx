@@ -9,7 +9,7 @@ import { useSession } from '../session'
 
 export function LoginPage() {
   useDocumentTitle('Ingresar · Lush Beauty Smart')
-  const { signIn } = useSession()
+  const { signIn, session } = useSession()
   const navigate = useNavigate()
   const [user, setUser] = useState('')
   const [secret, setSecret] = useState('')
@@ -85,6 +85,7 @@ export function LoginPage() {
               {busy ? 'Ingresando…' : 'Ingresar'}
             </Button>
           </div>
+          {session?.localOnly && <Button variant="secondary" to={ROUTES.register}>Abrir registro local</Button>}
           <Link className="lb-btn lb-btn--link" style={{ alignSelf: 'flex-start' }} to={ROUTES.landing}>
             Volver al inicio
           </Link>

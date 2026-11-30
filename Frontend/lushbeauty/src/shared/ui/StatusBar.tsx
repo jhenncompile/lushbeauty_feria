@@ -8,7 +8,9 @@ interface StatusBarProps {
 }
 
 export function StatusBar({ online, pending = 0, to }: StatusBarProps) {
-  const text = online ? 'En línea · todo sincronizado' : `Sin conexión · ${pending} pendientes`
+  const text = online && pending === 0
+    ? 'En línea · todo sincronizado'
+    : `${online ? 'En línea' : 'Sin conexión'} · ${pending} pendientes`
   const content = to ? (
     <Link to={to} style={{ color: 'inherit' }}>
       {text}
