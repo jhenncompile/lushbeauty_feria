@@ -18,6 +18,8 @@ Las líneas anteriores a F02 tienen el snapshot en nulo (todo o nada, `ck_linea_
 
 **Ventas sin conexión (F05-T1):** una venta `PWA_OFFLINE` pasa las mismas validaciones que una web (permisos, catálogo, descuento, regla de comisión del día del servicio). Un reintento con el mismo `uuid_cliente` devuelve **la venta original** (200, mismo `id`, origen y pagos), aunque el cuerpo o el origen del reintento sean distintos; así un corte de red tras guardar pero antes de responder no duplica nada (CP-03).
 
+Las líneas de la PWA pueden enviar `precio_lista_esperado`. Si difiere del catálogo actual, el API devuelve 409 `precio_cambiado` sin confirmar la venta. Un UUID ya confirmado sigue devolviendo la venta original.
+
 **Reglas:** dinero con `Decimal` y a lo sumo 2 decimales; el precio de lista lo pone el servidor desde el catálogo;
 un descuento sobre el umbral exige `DESCUENTO_APROBAR`; sobre el máximo del salón se rechaza;
 una especialista solo registra sus propios servicios. El listado, el detalle y los reintentos por UUID se limitan a las ventas registradas por la propia cuenta, salvo para quien gestiona el catálogo en el salón.

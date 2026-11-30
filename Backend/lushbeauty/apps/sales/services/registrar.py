@@ -28,6 +28,7 @@ class LineaEntrada:
     motivo_descuento: str | None = None
     propina: Decimal = Decimal("0")
     metodo_propina: str | None = None
+    precio_lista_esperado: Decimal | None = None
 
 
 @dataclass
@@ -49,6 +50,12 @@ def _calcular(lineas: list[LineaEntrada], *, permisos: frozenset[str], usuario_i
             raise VentaRechazada("especialista_inexistente", "La especialista no existe o está inactiva.")
         if "CATALOGO_GESTIONAR" not in permisos and entrada.especialista_id != propia:
             raise VentaRechazada("especialista_ajena", "Solo puede registrar sus propios servicios.", 403)
+        if entrada.precio_lista_esperado is not None and entrada.precio_lista_esperado != servicio.precio_lista:
+            raise VentaRechazada(
+                "precio_cambiado",
+                f"El precio de {servicio.nombre} cambió. Revise el importe con la administradora.",
+                409,
+            )
         if entrada.propina < 0 or (entrada.propina > 0 and not entrada.metodo_propina):
             raise VentaRechazada("propina", "La propina no puede ser negativa y necesita su método de pago.")
         try:
