@@ -1,4 +1,4 @@
-export const PAYMENT_METHODS = ['Efectivo', 'QR', 'Transferencia'] as const
+export const PAYMENT_METHODS = ['Efectivo', 'QR', 'Transferencia', 'Tarjeta'] as const
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number]
 
 export const DISCOUNT_REASONS = ['Clienta frecuente', 'Promoción', 'Corrección', 'Otro'] as const
@@ -35,6 +35,24 @@ export interface SavedSale {
 
 export type SaleStatus = 'confirmada' | 'revision' | 'alerta' | 'anulada'
 
+export interface SaleLine {
+  serviceName: string
+  specialistName: string
+  quantity: number
+  unitCents: number
+  discountCents: number
+  discountReason: string | null
+  chargedCents: number
+  commissionCents: number | null
+}
+
+export interface SaleDetail {
+  lines: SaleLine[]
+  payments: Array<{ method: string; cents: number }>
+  chargedCents: number
+  commissionCents: number | null
+}
+
 export interface SaleRow {
   id: string
   date: string
@@ -47,4 +65,5 @@ export interface SaleRow {
   discountReason: string | null
   status: SaleStatus
   registeredAt: string
+  detail?: SaleDetail
 }
