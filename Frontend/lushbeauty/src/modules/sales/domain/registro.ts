@@ -8,6 +8,8 @@ export interface LineaBorrador {
   quantity: string
   discount: string
   reason: string
+  tip: string
+  tipMethod: PaymentCode | ''
 }
 
 export interface PagoBorrador {
@@ -38,10 +40,12 @@ export function calcularRegistro(
     const quantity = Number(line.quantity)
     const discount = parseAmountToCents(line.discount || '0')
     const reason = line.reason.trim()
+    const tip = parseAmountToCents(line.tip || '0')
     const gross = service ? toCents(service.precio_lista) * quantity : 0
     const validQuantity = Number.isInteger(quantity) && quantity >= 1 && quantity <= 2_147_483_647
     if (!service || !line.specialistId || !validQuantity || gross > MAX_CENTS ||
-        discount === null || discount > gross || (discount > 0 && !reason)) {
+        discount === null || discount > gross || (discount > 0 && !reason) ||
+        tip === null || tip > MAX_CENTS || (tip > 0 && !line.tipMethod)) {
       validLines = false
     } else {
       total += gross - discount
@@ -52,6 +56,7 @@ export function calcularRegistro(
       cantidad: quantity,
       descuento: decimal(discount ?? 0),
       motivo_descuento: discount ? reason : null,
+      ...(tip && line.tipMethod && { propina: decimal(tip), metodo_propina: line.tipMethod }),
     }
   })
 

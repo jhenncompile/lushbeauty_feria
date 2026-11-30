@@ -15,6 +15,8 @@ interface VentaApi {
     motivo_descuento: string | null
     importe_cobrado: string
     comision: string | null
+    propina?: string
+    metodo_propina?: string | null
   }>
   pagos: Array<{ metodo: string; monto: string }>
 }
@@ -31,6 +33,8 @@ export interface VentaEntrada {
     cantidad: number
     descuento: string
     motivo_descuento: string | null
+    propina?: string
+    metodo_propina?: PaymentCode
   }>
   pagos: Array<{ metodo: PaymentCode; monto: string }>
 }
@@ -75,6 +79,8 @@ export function toSaleRow(
     discountReason: line.motivo_descuento,
     chargedCents: toCents(line.importe_cobrado),
     commissionCents: line.comision === null ? null : toCents(line.comision),
+    tipCents: line.propina ? toCents(line.propina) : 0,
+    tipMethod: line.metodo_propina ? METHOD_BY_CODE[line.metodo_propina] : undefined,
   }))
   return {
     id: venta.id,

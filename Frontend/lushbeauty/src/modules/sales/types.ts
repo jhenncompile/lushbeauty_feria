@@ -44,6 +44,8 @@ export interface SaleLine {
   discountReason: string | null
   chargedCents: number
   commissionCents: number | null
+  tipCents: number
+  tipMethod?: PaymentMethod
 }
 
 export interface SaleDetail {
