@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.commissions",
     "apps.cashier",
     "apps.analytics",
+    "apps.imports",
     "apps.notifications",
     "apps.payroll",
     "apps.sales",
