@@ -16,7 +16,7 @@ from apps.identity import contracts as identidad
 from apps.payroll.domain import nomina as dominio
 from apps.notifications import contracts as notificaciones
 from apps.payroll.persistence.models import Liquidacion, MovimientoNomina
-from apps.payroll.services import documentos
+from apps.payroll.services import documentos, enlaces
 from apps.sales import contracts as ventas
 from shared import tenancy
 
@@ -138,7 +138,7 @@ def aprobar(liquidacion_id, *, usuario) -> Detalle:
     """Aprueba y congela la liquidación (RN-05): recalcula con lo último, liga las líneas y los movimientos a ella,
     la marca APROBADA y deja el evento `liquidacion.aprobada` en el outbox, todo en una transacción.
 
-    El evento no lleva importes ni datos personales: solo el id de la liquidación y su período.
+    El evento no lleva importes: período, correo de la destinataria y un enlace temporal al comprobante.
     """
     if "LIQUIDACION_APROBAR" not in identidad.permisos_de(usuario):
         raise NominaRechazada("sin_permiso", "No tiene permiso para aprobar liquidaciones.", 403)
@@ -161,9 +161,19 @@ def aprobar(liquidacion_id, *, usuario) -> Detalle:
         liquidacion.save(update_fields=["estado", "aprobada_por", "aprobada_en"])  # el trigger audita antes/después
         registrar_evento("APROBAR", "liquidacion", entidad_id=liquidacion.id, valor_nuevo={
             "periodo_inicio": liquidacion.periodo_inicio.isoformat(), "periodo_fin": liquidacion.periodo_fin.isoformat()})
-        notificaciones.publicar_evento(EVENTO_LIQUIDACION_APROBADA, liquidacion.id, {
-            "periodo_inicio": liquidacion.periodo_inicio.isoformat(), "periodo_fin": liquidacion.periodo_fin.isoformat()})
+        notificaciones.publicar_evento(EVENTO_LIQUIDACION_APROBADA, liquidacion.id, _aviso(liquidacion))
     return detalle_de(liquidacion)
+
+
+def _aviso(liquidacion: Liquidacion) -> dict:
+    """Contenido del aviso: período, destinataria y enlace temporal. Nunca importes."""
+    usuario_id = catalogo.usuario_de_especialista(liquidacion.especialista_id)
+    usuario = None if usuario_id is None else identidad.obtener_usuario(usuario_id)
+    return {
+        "periodo_inicio": liquidacion.periodo_inicio.isoformat(), "periodo_fin": liquidacion.periodo_fin.isoformat(),
+        "enlace": f"/comprobante/{enlaces.crear(liquidacion.id)}",
+        "destinatario_email": usuario.email if usuario else None,
+    }
 
 
 def marcar_pagada(liquidacion_id, *, comprobante_url: str | None = None) -> Liquidacion:

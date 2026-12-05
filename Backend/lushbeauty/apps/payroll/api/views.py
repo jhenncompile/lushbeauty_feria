@@ -6,7 +6,7 @@ from rest_framework.views import APIView
 from apps.audit.contracts import registrar_acceso_denegado
 from apps.identity.contracts import TienePermiso
 from apps.payroll.api import serializers as ser
-from apps.payroll.services import nomina
+from apps.payroll.services import enlaces, nomina
 from apps.payroll.services.nomina import NominaRechazada
 
 PERMISO = "LIQUIDACION_APROBAR"  # hoy la gestiona solo la administradora; la vista propia llega con F03-T6
@@ -110,6 +110,16 @@ class MiComprobanteView(APIView):
         if liquidacion is None:
             return _denegar(request, "LIQUIDACION_VER_PROPIA")
         return _pdf(nomina.comprobante(liquidacion), liquidacion)
+
+
+class ComprobantePorEnlaceView(MiComprobanteView):
+    """El enlace del aviso: exige además sesión de la destinataria; vencido o alterado se rechaza igual (403)."""
+
+    def get(self, request, token):
+        liquidacion_id = enlaces.leer(token)
+        if liquidacion_id is None:
+            return _denegar(request, "LIQUIDACION_VER_PROPIA")
+        return super().get(request, liquidacion_id)
 
 
 class ExportarView(APIView):
