@@ -7,15 +7,15 @@ Pruebas: `scripts/informe_casos.py` e [informe de casos](informe-casos.md).
 | Función | UI web | Validación | Permisos | Pruebas | Doc. | Falta | Firma |
 |---|---|---|---|---|---|---|---|
 | F00 Base y acceso | Sí | Sí | Sí | Sí | Sí | — | |
-| F01 Caja, ventas y pagos | Sí | Sí | Sí | Sí | Sí | Redondeo y umbral sin confirmar (decisiones 1 y 8) | |
+| F01 Caja, ventas y pagos | Sí | Sí | Sí | Sí | Sí | Confirmación escrita de la administradora | |
 | F02 Comisiones | Sí | Sí | Sí | Sí | Sí | Porcentaje real sin confirmar | |
 | F03 Nómina | Sí | Sí | Sí | Sí | Sí | Decisiones abiertas del módulo | |
 | F04 Cierre de caja | Sí | Sí | Sí | Sí | Sí | Datos reales del piloto (decisión 5) | |
-| F05 Sin conexión | Parcial | Sí | Sí | Sí | Sí | Causa del conflicto (T2) y teléfono real (T6) | |
-| F06 Importador | Sí | Sí | Sí | Sí | Sí | Reglas de combos (T3); ventas a precio antiguo | |
+| F05 Sin conexión | Sí | Sí | Sí | Sí | Sí | Publicar con HTTPS y repetir en el teléfono | |
+| F06 Importador | Sí | Sí | Sí | Sí | Sí | Probar con una planilla y combos reales | |
 | F07 Panel | Parcial | Sí | Sí | Sí | Sí | Filtro por servicio | |
-| F08 Contribución y What-If | Sí | Sí | Sí | Sí | Sí | Vigencia y fuente de costos (decisiones 3 y 13) | |
-| F09 Matriz | Sí | Sí | Sí | Sí | Sí | Pesos definitivos (decisión 4) | |
+| F08 Contribución y What-If | Sí | Sí | Sí | Sí | Sí | Cargar los costos reales (decisión 3) | |
+| F09 Matriz | Sí | Sí | Sí | Sí | Sí | — | |
 | F10 Recomendación | Sí | Sí | Sí | Sí | Sí | Rúbrica del Anexo Q | |
 | F11 Insight | Sí | Sí | Sí | Sí | Sí | Preguntas reales de la usuaria | |
 | F12 Guard | Sí | Sí | Sí | Sí | Sí | T5 opcional (necesita datos etiquetados) | |
@@ -25,7 +25,7 @@ Pruebas: `scripts/informe_casos.py` e [informe de casos](informe-casos.md).
 ## Anexo N (preparación para la feria)
 
 - [x] Datos ficticios separados del piloto (`LUSH_ENTORNO`, `seed_demo`) — depende de configurar el equipo del piloto.
-- [ ] Teléfono con PWA instalada y cola verificada.
+- [ ] Teléfono con PWA instalada y cola verificada. (Cola verificada el 2026-12-05 por USB; falta verificar la instalación y el acceso sin cable.)
 - [x] Planilla de prueba con nombres inconsistentes (`planilla_demo`).
 - [ ] Reglas financieras aprobadas por la administradora.
 - [x] Cuenta de demostración sin datos reales de nómina.

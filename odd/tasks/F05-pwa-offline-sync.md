@@ -1,6 +1,6 @@
 # F05 · pwa-offline-sync
 
-**Plataformas:** MOB · BE  **Semana:** 3  **Estado:** T1–T5 implementadas; falta la prueba en teléfono físico (T6)
+**Plataformas:** MOB · BE  **Semana:** 3  **Estado:** T1–T6 hechas; probado en un teléfono real conectado por USB
 
 ## Resultado esperado
 Registrar servicios sin internet y sincronizarlos sin crear duplicados.
@@ -19,7 +19,7 @@ RF-10, RF-11 · RN-01 · HU-02 · CP-03, CP-04
 - [x] **F05-T3 [MOB]** IndexedDB conserva la cola y el catálogo mínimo por salón y cuenta. El Service Worker carga la aplicación sin red después de la primera visita en línea. CP-04 verificado en Chromium.
 - [x] **F05-T4 [MOB]** Sincronizador con reintentos espaciados y envío automático al recuperar conexión con sesión válida. Tras revocar o perder la sesión, se continúa al ingresar con la misma cuenta. Si se pierde la respuesta, el API devuelve la venta original.
 - [x] **F05-T5 [MOB]** La PWA indica pendiente, envío en curso, confirmada o requiere revisión. Los estados y el aviso de falta de confirmación reflejan el resultado real. La revisión vuelve a enviar el cuerpo original tras intervención de la usuaria.
-- [~] **F05-T6 [TRANS]** Ejecutado en Chromium con emulación móvil: guardar sin red, recargar sin red, reconectar, perder la respuesta y repetir con el mismo UUID. Pendiente comprobar modo avión y reinicio en teléfono físico.
+- [x] **F05-T6 [TRANS]** Ejecutado en Chromium con emulación móvil: guardar sin red, recargar sin red, reconectar, perder la respuesta y repetir con el mismo UUID. **Teléfono físico (2026-12-05):** modo avión y reinicio comprobados.
 
 ## Dependencias
 F01. Comparte el endpoint de ventas.
@@ -35,5 +35,7 @@ Origen offline (`feat/f05-t1-origen-offline`): 8 pruebas nuevas en `sales/tests/
 
 2026-12-05 (`feat/f05-conflictos-servidor`): RED y GREEN en API y web; la sección no se vio en el navegador (la demo no tiene rechazos).
 
+Teléfono físico (2026-12-05): Samsung SM-S906E, Android 16, Chrome 158, compilación de producción. En modo avión y sin el puente USB: se guardó una venta, sobrevivió a recargar y a cerrar Chrome; otra sobrevivió al reinicio del teléfono y la app abrió sin red. Al volver la conexión e ingresar, ambas quedaron confirmadas: 2 ventas `PWA_OFFLINE` con 2 UUID distintos en el servidor. Límites: el teléfono llegaba al servidor por `adb reverse` (localhost), no por red inalámbrica ni HTTPS; tras un cierre completo se necesita conexión para ingresar antes de registrar; no se verificó la app instalada como aplicación independiente.
+
 ## Siguiente paso
-Repetir CP-03/CP-04 en un teléfono físico, con modo avión y reinicio. La especialista debe ingresar en línea al menos una vez para cargar el catálogo y volver a iniciar sesión con la misma cuenta tras un cierre completo del navegador.
+Publicar la web con HTTPS (o definir cómo llegará el teléfono al servidor en la feria) y repetir la prueba así.
