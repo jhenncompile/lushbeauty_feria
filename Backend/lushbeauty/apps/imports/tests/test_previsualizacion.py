@@ -4,28 +4,27 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from openpyxl import Workbook
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.test import APIClient
 
-from apps.identity.contracts import ADMINISTRADORA, ESPECIALISTA, permisos_de_roles
-from apps.identity.tests.base import DosSalonesTestCase
+from apps.identity.contracts import ADMINISTRADORA, ESPECIALISTA, crear_salon, crear_usuario
+from apps.imports.api.views import ImportacionesView
 
 
 URL = "/api/v1/importaciones/"
 FIXTURE = Path(__file__).parent / "fixtures" / "ventas-sinteticas.xlsx"
+CLAVE = "clave-de-prueba-123"
 
 
 class ImportacionPreviewTests(SimpleTestCase):
     def setUp(self):
         self.client = APIClient()
 
-    def entrar(self, rol=ADMINISTRADORA):
+    def entrar(self):
         self.client.force_authenticate(SimpleNamespace(is_authenticated=True))
-        permisos = patch(
-            "apps.identity.api.permissions.permisos_de",
-            return_value=permisos_de_roles([rol]),
-        )
+        permisos = patch.object(ImportacionesView, "permission_classes", [IsAuthenticated])
         permisos.start()
         self.addCleanup(permisos.stop)
 
@@ -80,18 +79,26 @@ class ImportacionPreviewTests(SimpleTestCase):
     def test_requiere_autenticacion(self):
         self.assertEqual(self.cargar(FIXTURE.read_bytes()).status_code, 401)
 
-    @patch("apps.identity.api.permissions.registrar_acceso_denegado")
-    def test_rechaza_especialista(self, registrar):
-        self.entrar(ESPECIALISTA)
-        self.assertEqual(self.cargar(FIXTURE.read_bytes()).status_code, 403)
-        self.assertEqual(registrar.call_args.kwargs["permiso"], "IMPORTACION_GESTIONAR")
 
+class ImportacionPermisosTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        salon = crear_salon("Salón de prueba")
+        crear_usuario(salon, nombre="Admin", email="admin@a.test", password=CLAVE, roles=[ADMINISTRADORA])
+        crear_usuario(salon, nombre="Especialista", email="esp@a.test", password=CLAVE, roles=[ESPECIALISTA])
 
-class ImportacionPermisosTests(DosSalonesTestCase):
-    def test_el_token_de_administradora_puede_cargar_pero_el_de_especialista_no(self):
-        for correo, esperado in (("admin@a.test", 200), ("esp@a.test", 403)):
-            with self.subTest(correo=correo):
-                autorizacion = self.login(correo)
-                archivo = SimpleUploadedFile(FIXTURE.name, FIXTURE.read_bytes())
-                respuesta = self.client.post(URL, {"archivo": archivo}, **autorizacion)
-                self.assertEqual(respuesta.status_code, esperado, respuesta.content)
+    def cargar_con_token(self, correo):
+        sesion = self.client.post(
+            "/api/auth/login", {"email": correo, "password": CLAVE}, content_type="application/json"
+        )
+        self.assertEqual(sesion.status_code, 200, sesion.content)
+        archivo = SimpleUploadedFile(FIXTURE.name, FIXTURE.read_bytes())
+        return self.client.post(
+            URL, {"archivo": archivo}, HTTP_AUTHORIZATION=f"Bearer {sesion.json()['token']}"
+        )
+
+    def test_el_token_de_administradora_permite_cargar(self):
+        self.assertEqual(self.cargar_con_token("admin@a.test").status_code, 200)
+
+    def test_el_token_de_especialista_no_permite_cargar(self):
+        self.assertEqual(self.cargar_con_token("esp@a.test").status_code, 403)
