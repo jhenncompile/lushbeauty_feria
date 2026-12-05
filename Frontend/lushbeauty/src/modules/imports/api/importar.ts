@@ -79,5 +79,5 @@ export const revisar = (
 export const confirmar = (
   token: string,
   id: string,
-  body: { metodo_pago?: string; especialistas?: Record<string, string> },
+  body: { metodo_pago?: string; especialistas?: Record<string, string>; especialista_sin_nombre?: string },
 ) => request<Revision & { ventas_creadas: number }>(token, `${una(id)}confirmar/`, body)

@@ -1,4 +1,5 @@
 import json
+import uuid
 from datetime import date
 from decimal import Decimal
 
@@ -151,7 +152,16 @@ class ConfirmacionTests(TestCase):
         r = self.cargar(["05/01/2026", "Pedicura", None, 80, "QR"])
         self.aceptar(r)
         c = self.post(f"{r['id']}/confirmar/", {}).json()
-        self.assertEqual(c["filas"][0]["observacion"], "La fila no indica especialista.")
+        self.assertEqual(c["filas"][0]["observacion"], "La fila no indica especialista: elíjala al confirmar.")
+
+    def test_la_especialista_que_falta_se_elige_al_confirmar_y_queda_registrada(self):
+        r = self.cargar(["05/01/2026", "Pedicura", None, 80, "QR"], ["05/01/2026", "Pedicura", "Desconocida", 80, "QR"])
+        self.aceptar(r)
+        ajena = {"especialista_sin_nombre": str(uuid.uuid4())}
+        self.assertEqual(self.post(f"{r['id']}/confirmar/", ajena).status_code, 400)
+        c = self.post(f"{r['id']}/confirmar/", {"especialista_sin_nombre": str(self.marta)}).json()
+        self.assertEqual(c["ventas_creadas"], 1, c)  # un nombre no reconocido no se rellena con ella
+        self.assertIn("Especialista elegida al confirmar: Marta", c["filas"][0]["observacion"])
 
     def test_la_especialista_se_puede_asignar_al_confirmar(self):
         r = self.cargar(["05/01/2026", "Pedicura", "Martita", 80, "QR"])

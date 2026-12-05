@@ -19,7 +19,7 @@ Admite 2000 filas por carga y rechaza el archivo completo si las supera. El mism
 ## Revisión y confirmación
 
 - `POST /api/v1/importaciones/{id}/filas/` `{filas, estado, servicio_id?, motivo?}`: aceptar exige servicio activo y rechazar exige motivo.
-- `POST /api/v1/importaciones/{id}/confirmar/` `{metodo_pago?, especialistas?: {texto: id}}`: crea una venta (`IMPORTACION`) por fila aceptada, en una transacción; el id de la fila es la clave de idempotencia. La comisión la calcula la regla vigente (la columna de comisión de la planilla se ignora). La clienta no se importa.
+- `POST /api/v1/importaciones/{id}/confirmar/` `{metodo_pago?, especialistas?: {texto: id}, especialista_sin_nombre?: id}` (la última se aplica solo a filas sin especialista y queda anotada en la fila y la bitácora): crea una venta (`IMPORTACION`) por fila aceptada, en una transacción; el id de la fila es la clave de idempotencia. La comisión la calcula la regla vigente (la columna de comisión de la planilla se ignora). La clienta no se importa.
 - Una fila vuelve a `PENDIENTE` con su causa si: no se reconoce la especialista, la fecha falta o es futura, un importe no se entiende, **el monto no es el precio actual del catálogo menos el descuento**, falta el método de pago, o `sales` rechaza la venta (p. ej. sin regla de comisión en esa fecha).
 - `GET /api/v1/importaciones/` lista las 50 cargas más recientes para retomarlas.
 - La importación pasa a `CONFIRMADA` cuando no quedan filas pendientes.

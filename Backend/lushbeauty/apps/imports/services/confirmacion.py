@@ -58,14 +58,14 @@ def revisar_filas(importacion_id, fila_ids, *, estado, servicio_id=None, motivo=
     return obtener_revision(importacion.id)
 
 
-def _venta_de(fila, columnas, *, metodo_elegido, especialistas):
+def _venta_de(fila, columnas, *, metodo_elegido, especialistas, sin_nombre):
     """Traduce una fila a los datos de una venta, o explica por qué no se puede."""
     celda = lambda campo: fila.datos_originales.get(columnas.get(campo, ""), "").strip()
     servicio = catalogo.obtener_servicio(fila.servicio_id)
     nombre = celda("especialista")
-    especialista = especialistas.get(normalizar_encabezado(nombre))
-    if not nombre:
-        raise FilaNoConvertible("La fila no indica especialista.")
+    especialista = especialistas.get(normalizar_encabezado(nombre)) if nombre else sin_nombre
+    if not nombre and especialista is None:
+        raise FilaNoConvertible("La fila no indica especialista: elíjala al confirmar.")
     if especialista is None:
         raise FilaNoConvertible(f"No se reconoce la especialista «{nombre}»: asígnela al confirmar.")
     fecha = leer_fecha(celda("fecha"))
@@ -90,11 +90,11 @@ def _venta_de(fila, columnas, *, metodo_elegido, especialistas):
         metodo_propina=metodo if propina else None,
     )
     momento = timezone.make_aware(datetime.combine(fecha, time(12)))
-    return linea, ventas.PagoEntrada(metodo, monto), momento, None if escrito else metodo
+    return linea, ventas.PagoEntrada(metodo, monto), momento, None if escrito else metodo, not nombre
 
 
 @transaction.atomic
-def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None):
+def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None, especialista_sin_nombre=None):
     """Convierte en ventas las filas aceptadas. Las que no se pueden convertir vuelven a pendiente
     con su causa. Un error inesperado deshace todo."""
     importacion = _importacion_bloqueada(importacion_id)
@@ -106,12 +106,20 @@ def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None):
             raise RevisionRechazada("especialista", "La especialista asignada no existe o está inactiva.")
         conocidas[normalizar_encabezado(texto)] = especialista_id
 
-    creadas, con_metodo_elegido = 0, []
+    nombre_elegida = None
+    if especialista_sin_nombre:
+        elegida = catalogo.obtener_especialista(especialista_sin_nombre)
+        if elegida is None or not elegida.activo:
+            raise RevisionRechazada("especialista", "La especialista elegida no existe o está inactiva.")
+        nombre_elegida = elegida.nombre
+
+    creadas, con_metodo_elegido, con_especialista_elegida = 0, [], []
     pendientes = importacion.filas.filter(estado="ACEPTADA", venta_id__isnull=True).order_by("hoja", "numero_fila")
     for fila in pendientes:
         try:
-            linea, pago, momento, elegido = _venta_de(
-                fila, importacion.mapeo.get(fila.hoja, {}), metodo_elegido=metodo_pago, especialistas=conocidas
+            linea, pago, momento, elegido, sin_nombre = _venta_de(
+                fila, importacion.mapeo.get(fila.hoja, {}), metodo_elegido=metodo_pago, especialistas=conocidas,
+                sin_nombre=especialista_sin_nombre,
             )
             venta, _ = ventas.registrar_venta(
                 uuid_cliente=fila.id, cliente_id=None, fecha_servicio=momento, lineas=[linea], pagos=[pago],
@@ -121,9 +129,15 @@ def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None):
             fila.estado, fila.servicio_id, fila.observacion = "PENDIENTE", None, str(error)[:250]
         else:
             fila.venta_id, creadas = venta.id, creadas + 1
+            notas = []
+            if sin_nombre:
+                notas.append(f"Especialista elegida al confirmar: {nombre_elegida}.")
+                con_especialista_elegida.append(fila.numero_fila)
             if elegido:
-                fila.observacion = f"Método de pago elegido al confirmar: {elegido}."
+                notas.append(f"Método de pago elegido al confirmar: {elegido}.")
                 con_metodo_elegido.append(fila.numero_fila)
+            if notas:
+                fila.observacion = " ".join(notas)[:250]
         fila.save(update_fields=["estado", "servicio_id", "venta_id", "observacion"])
 
     if not importacion.filas.filter(estado="PENDIENTE").exists():
@@ -131,5 +145,7 @@ def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None):
         importacion.save(update_fields=["estado"])
     registrar_evento("APROBAR", "importacion", entidad_id=importacion.id, valor_nuevo={
         "ventas_creadas": creadas, "metodo_elegido": metodo_pago, "filas_con_metodo_elegido": con_metodo_elegido,
+        "especialista_elegida": str(especialista_sin_nombre) if especialista_sin_nombre else None,
+        "filas_con_especialista_elegida": con_especialista_elegida,
     })
     return {**obtener_revision(importacion.id), "ventas_creadas": creadas}
