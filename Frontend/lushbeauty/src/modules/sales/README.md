@@ -11,3 +11,5 @@
 **Dependencias:** contratos HTTP de ventas y catálogo y API pública de `identity`. `HoyPage` y las vistas de ejemplo sin sesión real conservan datos sintéticos. El registro sin conexión corresponde a F05.
 
 **Eventos:** ninguno.
+
+**Rechazos de sincronización:** `components/ConflictosSync.tsx` los lista en `/web/ventas` (F05-T2).

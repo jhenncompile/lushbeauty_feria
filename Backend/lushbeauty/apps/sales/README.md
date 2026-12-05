@@ -31,3 +31,7 @@ una especialista solo registra sus propios servicios. El listado, el detalle y l
 **Anular una venta ya liquidada** se permite: la línea conserva su `liquidacion_id` y `payroll` la descuenta como `AJUSTE` en una semana posterior (antes respondía 409 `venta_liquidada`).
 
 **Eventos:** ninguno todavía (F13 los publicará por outbox).
+
+## Rechazos de sincronización (F05-T2, decisión 10)
+
+Si una venta `PWA_OFFLINE` es rechazada, queda una fila por `uuid_cliente` en `incidencia_sync` (causa y quién; sin el cuerpo). `GET /api/v1/ventas/conflictos/` (permiso `VENTA_ANULAR`) la lista, marcada resuelta si la venta llegó a confirmarse. No se anotan los errores de formato (400).
