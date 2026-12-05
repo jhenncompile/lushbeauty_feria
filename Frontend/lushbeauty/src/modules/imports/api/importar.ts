@@ -3,6 +3,8 @@ export interface HojaPropuesta { nombre: string; fila_encabezado: number | null;
 export interface HojaMapeada { hoja: string; fila_encabezado: number; columnas: Record<string, string> }
 export type EstadoFila = 'PENDIENTE' | 'ACEPTADA' | 'RECHAZADA'
 
+export interface Parte { servicio_id: string; monto: string }
+
 export interface Fila {
   id: string
   hoja: string
@@ -14,6 +16,9 @@ export interface Fila {
   servicio_id: string | null
   venta_id: string | null
   precio_distinto: { planilla: string; catalogo: string } | null
+  monto: string | null
+  division: Array<Parte & { nombre: string }> | null
+  division_sugerida: Array<Parte & { nombre: string }> | null
   sugerencia: { servicio_id: string; nombre: string; origen: 'CATALOGO' | 'ALIAS' | 'APROXIMADA' } | null
 }
 
@@ -82,3 +87,6 @@ export const confirmar = (
   id: string,
   body: { metodo_pago?: string; especialistas?: Record<string, string>; especialista_sin_nombre?: string; precio_de_planilla?: string[] },
 ) => request<Revision & { ventas_creadas: number }>(token, `${una(id)}confirmar/`, body)
+
+export const dividir = (token: string, id: string, fila: string, partes: Parte[]) =>
+  request<Revision>(token, `${una(id)}filas/${encodeURIComponent(fila)}/division/`, { partes })

@@ -15,3 +15,5 @@
 **Eventos:** no emite ni consume.
 
 **Precios anteriores:** las filas aceptadas con otro precio se pueden marcar para usar el de la planilla.
+
+**Combos:** «Dividir fila» (`components/DividirFila.tsx`) reparte lo cobrado entre varios servicios; una división conocida llega propuesta.
