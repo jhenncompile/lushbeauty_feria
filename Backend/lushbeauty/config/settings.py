@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.financial_models",
     "apps.guard",
     "apps.imports",
+    "apps.insight",
     "apps.recommendations",
     "apps.notifications",
     "apps.payroll",
