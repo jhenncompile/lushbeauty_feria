@@ -46,12 +46,20 @@ def _en_analisis(decision_id) -> Decision:
     return decision
 
 
+def _anular_recomendacion(decision: Decision) -> None:
+    """Si cambian escenarios o pesos, la recomendación emitida deja de valer (queda en la bitácora)."""
+    if decision.recomendacion is not None:
+        decision.recomendacion = None
+        decision.save(update_fields=["recomendacion"])
+
+
 def agregar_escenario(decision_id, datos: dict):
     with transaction.atomic():
         decision = _en_analisis(decision_id)
         nombres = list(decision.escenarios.values_list("nombre", flat=True))
         validar_conjunto([*nombres, datos["nombre"]])
         _nuevo(decision, datos).save(force_insert=True)
+        _anular_recomendacion(decision)
     return comparar(decision_id)
 
 
@@ -66,6 +74,7 @@ def editar_escenario(decision_id, escenario_id, datos: dict):
         for campo in CAMPOS:
             setattr(escenario, campo, datos[campo])
         escenario.save(update_fields=CAMPOS)
+        _anular_recomendacion(decision)
     return comparar(decision_id)
 
 
@@ -76,6 +85,7 @@ def fijar_pesos(decision_id, pesos: dict):
         for campo in PESOS:
             setattr(decision, campo, pesos[campo.removeprefix("peso_")])
         decision.save(update_fields=PESOS)
+        _anular_recomendacion(decision)
     return comparar(decision_id)
 
 
