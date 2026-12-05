@@ -13,3 +13,5 @@
 **Estado:** con sesión, `/web/panel` consume `GET /api/v1/analytics/panel/` (`api/panel.ts`, `pages/PanelConectado.tsx`) con filtros de período y especialista, estados de carga y «sin datos», y enlaces a ventas, nómina y caja para la administradora. Los enlaces abren la pantalla, sin trasladar el período. Sin sesión se muestra la maqueta rotulada «Ilustrativo».
 
 **Pendiente:** filtro por servicio (el API no lo ofrece) y el bloque «Requiere atención» con datos reales.
+
+El panel filtra también por servicio (`servicio_id`); con ese filtro no hay desglose por método de pago.
