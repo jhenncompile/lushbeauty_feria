@@ -13,6 +13,7 @@ from apps.imports.contracts import (
     PlanillaInvalida,
     RevisionRechazada,
     confirmar,
+    dividir_fila,
     listar_importaciones,
     obtener_revision,
     revisar_filas,
@@ -103,6 +104,15 @@ class FilasEntrada(serializers.Serializer):
     motivo = serializers.CharField(required=False, allow_blank=True, max_length=250)
 
 
+class ParteEntrada(serializers.Serializer):
+    servicio_id = serializers.UUIDField()
+    monto = serializers.DecimalField(max_digits=11, decimal_places=2)
+
+
+class DivisionEntrada(serializers.Serializer):
+    partes = ParteEntrada(many=True)
+
+
 class ConfirmacionEntrada(serializers.Serializer):
     metodo_pago = serializers.ChoiceField(choices=sorted(METODOS_PAGO), required=False, allow_null=True)
     especialistas = serializers.DictField(child=serializers.UUIDField(), required=False)
@@ -126,6 +136,16 @@ class FilasView(APIView):
         entrada.is_valid(raise_exception=True)
         datos = dict(entrada.validated_data)
         return _responder(lambda: revisar_filas(importacion_id, datos.pop("filas"), **datos))
+
+
+class DivisionView(APIView):
+    permission_classes = [IsAuthenticated, TienePermiso]
+    permiso_requerido = "IMPORTACION_GESTIONAR"
+
+    def post(self, request, importacion_id, fila_id):
+        entrada = DivisionEntrada(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        return _responder(lambda: dividir_fila(importacion_id, fila_id, entrada.validated_data["partes"]))
 
 
 class ConfirmacionView(APIView):

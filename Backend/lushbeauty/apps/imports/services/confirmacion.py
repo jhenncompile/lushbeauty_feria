@@ -8,6 +8,7 @@ from django.utils import timezone
 
 from apps.audit.contracts import registrar_evento
 from apps.catalog import contracts as catalogo
+from apps.imports.domain.combo import validar_division
 from apps.imports.domain.conversion import leer_fecha, leer_metodo, leer_monto
 from apps.imports.domain.mapeo import normalizar_encabezado
 from apps.imports.persistence.models import FilaImportacion, Importacion
@@ -16,6 +17,7 @@ from apps.sales import contracts as ventas
 
 
 MOTIVO_DESCUENTO = "Descuento registrado en la planilla importada"
+MOTIVO_COMBO = "Combo importado"
 
 
 class RevisionRechazada(Exception):
@@ -44,7 +46,7 @@ def revisar_filas(importacion_id, fila_ids, *, estado, servicio_id=None, motivo=
         raise RevisionRechazada("fila_ajena", "Alguna fila no pertenece a esta importación.", 404)
     if filas.filter(venta_id__isnull=False).exists():
         raise RevisionRechazada("fila_importada", "Una fila ya importada como venta no se puede cambiar.", 409)
-    cambios = {"estado": estado, "servicio_id": None, "observacion": None}
+    cambios = {"estado": estado, "servicio_id": None, "observacion": None, "division": None}
     if estado == "ACEPTADA":
         servicio = catalogo.obtener_servicio(servicio_id) if servicio_id else None
         if servicio is None or not servicio.activo:
@@ -55,6 +57,40 @@ def revisar_filas(importacion_id, fila_ids, *, estado, servicio_id=None, motivo=
             raise RevisionRechazada("motivo", "Escriba el motivo del rechazo.")
         cambios["observacion"] = motivo.strip()[:250]
     filas.update(**cambios)
+    return obtener_revision(importacion.id)
+
+
+def _partes_validas(partes, total):
+    """[(ServicioDTO, monto)] de una división que cumple la regla, o ValueError."""
+    resueltas = []
+    for parte in partes:
+        servicio = catalogo.obtener_servicio(parte["servicio_id"])
+        if servicio is None or not servicio.activo:
+            raise ValueError("Cada parte necesita un servicio activo del catálogo.")
+        resueltas.append((servicio, Decimal(parte["monto"])))
+    validar_division([(monto, servicio.precio_lista) for servicio, monto in resueltas], total)
+    return resueltas
+
+
+@transaction.atomic
+def dividir_fila(importacion_id, fila_id, partes):
+    """Acepta una fila como combo: varios servicios cuya suma es lo cobrado en la fila."""
+    importacion = _importacion_bloqueada(importacion_id)
+    fila = importacion.filas.filter(id=fila_id).first()
+    if fila is None:
+        raise RevisionRechazada("fila_ajena", "La fila no pertenece a esta importación.", 404)
+    if fila.venta_id:
+        raise RevisionRechazada("fila_importada", "Una fila ya importada como venta no se puede cambiar.", 409)
+    total = leer_monto(fila.datos_originales.get(importacion.mapeo.get(fila.hoja, {}).get("monto", ""), ""))
+    if total is None:
+        raise RevisionRechazada("monto", "La fila no tiene un monto que se entienda: no se puede dividir.")
+    try:
+        resueltas = _partes_validas(partes, total)
+    except ValueError as error:
+        raise RevisionRechazada("division", str(error)) from error
+    fila.estado, fila.observacion, fila.servicio_id = "ACEPTADA", None, resueltas[0][0].id
+    fila.division = [{"servicio_id": str(s.id), "monto": f"{monto:.2f}"} for s, monto in resueltas]
+    fila.save(update_fields=["estado", "observacion", "servicio_id", "division"])
     return obtener_revision(importacion.id)
 
 
@@ -76,24 +112,36 @@ def _venta_de(fila, columnas, *, metodo_elegido, especialistas, sin_nombre, con_
     propina = leer_monto(celda("propina")) if celda("propina") else Decimal("0.00")
     if monto is None or descuento is None or propina is None:
         raise FilaNoConvertible("Un importe falta o no se entiende.")
-    historico = None
-    if monto != servicio.precio_lista - descuento:
-        if not con_precio_de_planilla:
-            raise FilaNoConvertible(
-                f"El monto no coincide con el precio del catálogo ({servicio.precio_lista}) menos el descuento."
-            )
-        historico = monto + descuento
     escrito = celda("metodo_pago")
     metodo = leer_metodo(escrito) if escrito else metodo_elegido
     if metodo is None:
         raise FilaNoConvertible("Falta el método de pago o no se reconoce: elíjalo al confirmar.")
-    linea = ventas.LineaEntrada(
-        servicio_id=servicio.id, especialista_id=especialista, descuento=descuento,
-        motivo_descuento=MOTIVO_DESCUENTO if descuento else None, propina=propina,
-        metodo_propina=metodo if propina else None, precio_historico=historico,
-    )
+    historico = None
+    if fila.division:  # en un combo la columna de descuento ya está contenida en lo cobrado
+        try:
+            partes = _partes_validas(fila.division, monto)
+        except ValueError as error:
+            raise FilaNoConvertible(str(error)) from error
+        detalle = [(s.id, s.precio_lista - cobrado, MOTIVO_COMBO) for s, cobrado in partes]
+    else:
+        if monto != servicio.precio_lista - descuento:
+            if not con_precio_de_planilla:
+                raise FilaNoConvertible(
+                    f"El monto no coincide con el precio del catálogo ({servicio.precio_lista}) menos el descuento."
+                )
+            historico = monto + descuento
+        detalle = [(servicio.id, descuento, MOTIVO_DESCUENTO)]
+    lineas = [
+        ventas.LineaEntrada(
+            servicio_id=servicio_id, especialista_id=especialista, descuento=rebaja,
+            motivo_descuento=motivo if rebaja else None, precio_historico=historico,
+            propina=propina if indice == 0 else Decimal("0.00"),  # la propina de la fila va una sola vez
+            metodo_propina=metodo if propina and indice == 0 else None,
+        )
+        for indice, (servicio_id, rebaja, motivo) in enumerate(detalle)
+    ]
     momento = timezone.make_aware(datetime.combine(fecha, time(12)))
-    return linea, ventas.PagoEntrada(metodo, monto), momento, None if escrito else metodo, not nombre, historico
+    return lineas, ventas.PagoEntrada(metodo, monto), momento, None if escrito else metodo, not nombre, historico
 
 
 @transaction.atomic
@@ -122,15 +170,16 @@ def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None, 
     pendientes = importacion.filas.filter(estado="ACEPTADA", venta_id__isnull=True).order_by("hoja", "numero_fila")
     for fila in pendientes:
         try:
-            linea, pago, momento, elegido, sin_nombre, historico = _venta_de(
+            lineas, pago, momento, elegido, sin_nombre, historico = _venta_de(
                 fila, importacion.mapeo.get(fila.hoja, {}), metodo_elegido=metodo_pago, especialistas=conocidas,
                 sin_nombre=especialista_sin_nombre, con_precio_de_planilla=fila.id in marcadas,
             )
             venta, _ = ventas.registrar_venta(
-                uuid_cliente=fila.id, cliente_id=None, fecha_servicio=momento, lineas=[linea], pagos=[pago],
+                uuid_cliente=fila.id, cliente_id=None, fecha_servicio=momento, lineas=lineas, pagos=[pago],
                 usuario=usuario, origen="IMPORTACION",
             )
         except (FilaNoConvertible, ventas.VentaRechazada) as error:
+            # La división se conserva para no volver a escribirla.
             fila.estado, fila.servicio_id, fila.observacion = "PENDIENTE", None, str(error)[:250]
         else:
             fila.venta_id, creadas = venta.id, creadas + 1

@@ -48,6 +48,8 @@ class FilaImportacion(models.Model):
     texto_servicio = models.CharField(max_length=160, blank=True)
     estado = models.CharField(max_length=10, default="PENDIENTE")
     observacion = models.CharField(max_length=250, null=True, blank=True)
+    # Combo dividido a mano: [{servicio_id, monto}]. `servicio_id` guarda el primero.
+    division = models.JSONField(null=True, blank=True)
 
     objects = SalonScopedManager()
 

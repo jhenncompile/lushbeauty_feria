@@ -18,7 +18,7 @@ def filas(hoy):
         [dia(ayer), "PEDI", "Especialista Dos", 100, "Efectivo"],
         [dia(hoy), "Pedicura", None, 100, "QR"],  # falta la especialista: se elige al confirmar
         [dia(hoy), "Corte de cabello", "Especialista Demo", 80, None],  # falta el método
-        [dia(hoy), "LIFTING+HENNA+CEJAS", "Especialista Dos", 150, "QR"],  # combo sin regla: se rechaza a mano
+        [dia(hoy), "LIFTING+HENNA+CEJAS", "Especialista Dos", 150, "QR"],  # combo: se divide o se rechaza a mano
     ]
 
 
