@@ -1,7 +1,7 @@
 """El dominio y la vista `v_ranking_escenario` del esquema deben dar la misma contribución.
 
-La vista todavía no existe en las migraciones (F08-T4): aquí se evalúa una copia de su expresión
-(`db/LushBeauty_feria_postgresql.sql`). Al crear `escenario`, esta prueba debe consultar la vista.
+La vista no se crea en las migraciones porque lee la tabla `salon`, de otro módulo: aquí se evalúa
+una copia de su expresión (`db/LushBeauty_feria_postgresql.sql`).
 """
 
 from decimal import Decimal as D
