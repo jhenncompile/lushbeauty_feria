@@ -13,3 +13,7 @@ Referencia a usuarios por `usuario_id` (valor, sin ForeignKey).
 `GET /api/v1/especialistas/?propia=true` devuelve la ficha activa vinculada a la cuenta autenticada.
 
 **Eventos:** ninguno todavía.
+
+## Costos de materiales (F08-T1, decisión 13)
+
+`costo_material` (solo inserción): costo, `vigente_desde`, fuente y quién. `GET/POST /api/v1/servicios/{id}/costos/` (`CATALOGO_GESTIONAR`). Contrato `costo_materiales_en(servicio_id, dia)`; antes del primer registro vale `servicio.costo_materiales`. `sales` copia en cada línea el costo de la fecha del servicio.

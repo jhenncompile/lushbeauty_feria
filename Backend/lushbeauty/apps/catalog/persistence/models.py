@@ -2,6 +2,7 @@ import uuid
 
 from django.db import models
 from django.db.models import F, Q
+from django.utils import timezone
 
 from shared.tenancy import SalonScopedManager
 
@@ -61,3 +62,23 @@ class Especialista(models.Model):
             models.UniqueConstraint(fields=["salon_id", "usuario_id"], name="uq_especialista_usuario_id"),
             models.CheckConstraint(condition=Q(sueldo_fijo__gte=0), name="ck_especialista_01"),
         ]
+
+
+class CostoMaterial(models.Model):
+    """Costo de materiales de un servicio desde una fecha, con su fuente (F08-T1). Solo se agregan filas."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    salon_id = models.UUIDField()
+    servicio = models.ForeignKey(Servicio, on_delete=models.PROTECT, related_name="costos")
+    costo = models.DecimalField(max_digits=12, decimal_places=2)
+    vigente_desde = models.DateField()
+    fuente = models.CharField(max_length=200)
+    registrado_por = models.UUIDField()
+    registrado_en = models.DateTimeField(default=timezone.now)
+
+    objects = SalonScopedManager()
+
+    class Meta:
+        db_table = "costo_material"
+        constraints = [models.CheckConstraint(condition=Q(costo__gte=0), name="ck_costo_material")]
+        indexes = [models.Index(fields=["servicio", "vigente_desde"], name="ix_costo_material")]

@@ -1,4 +1,9 @@
+from decimal import Decimal
+
+from django.utils import timezone
 from rest_framework import serializers
+
+from apps.catalog.services import costos
 
 _DINERO = {"max_digits": 12, "decimal_places": 2}
 
@@ -13,6 +18,12 @@ class ServicioEntrada(serializers.Serializer):
 class ServicioCambio(serializers.Serializer):
     precio_lista = serializers.DecimalField(**_DINERO, required=False)
     activo = serializers.BooleanField(required=False)
+
+
+class CostoEntrada(serializers.Serializer):
+    costo = serializers.DecimalField(**_DINERO, min_value=Decimal("0"))
+    vigente_desde = serializers.DateField()
+    fuente = serializers.CharField(max_length=200)  # DRF recorta: vacío o solo espacios no vale
 
 
 class EspecialistaEntrada(serializers.Serializer):
@@ -31,7 +42,8 @@ def servicio_salida(s, *, gestor: bool) -> dict:
     datos = {"id": str(s.id), "categoria": s.categoria, "nombre": s.nombre,
              "precio_lista": str(s.precio_lista), "activo": s.activo}
     if gestor:  # el costo de materiales es sensible: solo quien gestiona el catálogo
-        datos["costo_materiales"] = None if s.costo_materiales is None else str(s.costo_materiales)
+        costo = costos.costo_en(s, timezone.localdate())
+        datos["costo_materiales"] = None if costo is None else str(costo)
     return datos
 
 

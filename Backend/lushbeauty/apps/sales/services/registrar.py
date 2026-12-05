@@ -125,7 +125,8 @@ def registrar_venta(*, uuid_cliente, cliente_id, fecha_servicio, lineas: list[Li
                     salon_id=venta.salon_id, venta=venta, servicio_id=servicio.id,
                     especialista_id=entrada.especialista_id, cantidad=c.cantidad, precio_lista=c.precio_lista,
                     descuento=c.descuento, motivo_descuento=c.motivo_descuento, importe_cobrado=c.importe_cobrado,
-                    costo_materiales=servicio.costo_materiales, propina=entrada.propina,
+                    costo_materiales=catalogo.costo_materiales_en(servicio.id, timezone.localdate(fecha_servicio)),
+                    propina=entrada.propina,
                     metodo_propina=entrada.metodo_propina, regla_comision_id=com.regla_id,
                     base_comision=com.base, tasa_comision=com.tasa, comision=com.comision,
                 )

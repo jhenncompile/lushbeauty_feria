@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from uuid import UUID
 
 from apps.catalog.persistence.models import Cliente, Especialista, Servicio
-from apps.catalog.services import gestion
+from django.utils import timezone
+
+from apps.catalog.services import costos, gestion
 
 
 @dataclass(frozen=True)
@@ -21,7 +24,15 @@ class ServicioDTO:
 
 def obtener_servicio(servicio_id) -> ServicioDTO | None:
     s = Servicio.objects.filter(id=servicio_id).first()
-    return None if s is None else ServicioDTO(s.id, s.nombre, s.precio_lista, s.costo_materiales, s.activo)
+    if s is None:
+        return None
+    return ServicioDTO(s.id, s.nombre, s.precio_lista, costos.costo_en(s, timezone.localdate()), s.activo)
+
+
+def costo_materiales_en(servicio_id, dia: date) -> Decimal | None:
+    """Costo vigente ese día, o None si no se conoce."""
+    s = Servicio.objects.filter(id=servicio_id).first()
+    return None if s is None else costos.costo_en(s, dia)
 
 
 def especialista_activa_existe(especialista_id) -> bool:
