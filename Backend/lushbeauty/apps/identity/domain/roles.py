@@ -18,6 +18,7 @@ PERMISOS: dict[str, tuple[str, str]] = {
     "LIQUIDACION_VER_PROPIA": ("payroll", "Ver la propia liquidación"),
     "LIQUIDACION_APROBAR": ("payroll", "Aprobar una liquidación semanal"),
     "CAJA_CERRAR": ("cashier", "Aprobar el cierre de caja"),
+    "DECISION_ANALIZAR": ("decision_scenarios", "Crear escenarios y comparar"),
     "DECISION_APROBAR": ("recommendations", "Aprobar una decisión del DSS"),
     "REPORTES_VER": ("analytics", "Ver reportes agregados"),
     "DESCUENTO_APROBAR": ("sales", "Aprobar descuentos sobre el umbral"),
