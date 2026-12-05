@@ -1,5 +1,9 @@
 import io
+import json
+import tempfile
+from pathlib import Path
 
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
@@ -20,6 +24,40 @@ class SeedDemoTests(TestCase):
     def login(self, email):
         return self.client.post("/api/auth/login", {"email": email, "password": CLAVE_DEMO},
                                 content_type="application/json")
+
+    @override_settings(ENTORNO="piloto")
+    def test_en_el_piloto_se_niega_aunque_este_en_modo_depuracion(self):
+        with self.assertRaisesMessage(CommandError, "piloto"):
+            sembrar()
+        self.assertEqual(self.login("admin@lush.test").status_code, 401)
+
+    def test_la_planilla_de_demostracion_se_importa_y_llega_al_panel(self):
+        sembrar()
+        tenancy.limpiar()
+        auth = {"HTTP_AUTHORIZATION": f"Bearer {self.login('admin@lush.test').json()['token']}"}
+        tenancy.limpiar()
+        especialista = self.client.get("/api/v1/especialistas/", **auth).json()[0]["id"]
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta = Path(carpeta) / "demo.xlsx"
+            call_command("planilla_demo", str(ruta), stdout=io.StringIO())
+            contenido = ruta.read_bytes()
+        archivo = lambda: SimpleUploadedFile("demo.xlsx", contenido)
+        hoja = self.client.post("/api/v1/importaciones/", {"archivo": archivo()}, **auth).json()["hojas"][0]
+        columnas = {c["campo_sugerido"]: c["columna"] for c in hoja["columnas"] if c["campo_sugerido"]}
+        columnas["especialista"] = next(c["columna"] for c in hoja["columnas"] if c["encabezado"] == "Especialista")
+        mapeo = [{"hoja": hoja["nombre"], "fila_encabezado": hoja["fila_encabezado"], "columnas": columnas}]
+        revision = self.client.post("/api/v1/importaciones/revision/",
+                                    {"archivo": archivo(), "mapeo": json.dumps(mapeo)}, **auth).json()
+        url = f"/api/v1/importaciones/{revision['id']}/"
+        sugeridas = [f for f in revision["filas"] if f["sugerencia"]]
+        self.assertEqual((len(revision["filas"]), len(sugeridas)), (5, 4))  # una fila es un combo sin regla
+        for fila in sugeridas:
+            self.client.post(url + "filas/", {"filas": [fila["id"]], "estado": "ACEPTADA",
+                                              "servicio_id": fila["sugerencia"]["servicio_id"]},
+                             content_type="application/json", **auth)
+        r = self.client.post(url + "confirmar/", {"metodo_pago": "QR", "especialista_sin_nombre": especialista},
+                             content_type="application/json", **auth).json()
+        self.assertEqual(r["ventas_creadas"], 4, [f["observacion"] for f in r["filas"]])
 
     def test_crea_usuarios_que_pueden_iniciar_sesion_con_cada_rol(self):
         sembrar()
