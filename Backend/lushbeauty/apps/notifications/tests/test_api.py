@@ -31,7 +31,7 @@ class EventosApiTests(TestCase):
         return {"HTTP_AUTHORIZATION": f"Bearer {r.json()['token']}"}
 
     def evento(self, salon="a", **cambios):
-        with tenancy.en_salon(self.salones[salon].id), transaction.atomic():
+        with tenancy.en_salon(self.salones[salon]), transaction.atomic():
             dto, _ = publicar_evento("liquidacion.aprobada", uuid.uuid4(), {"periodo_inicio": "2026-03-02"})
             if cambios:
                 EventoOutbox.objects.filter(id=dto.id).update(**cambios)
