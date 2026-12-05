@@ -1,5 +1,7 @@
 # payroll
 
+**Enlace del aviso (F13-T3):** `GET /api/v1/nomina/mis-liquidaciones/enlace/{token}/pdf/` exige sesión de la destinataria; el token vence tras `ENLACE_COMPROBANTE_HORAS` (72). El evento `liquidacion.aprobada` lleva período, `destinatario_email` (null si no tiene usuaria) y `enlace`, nunca importes.
+
 **Responsabilidad:** deducciones y liquidación semanal por especialista (F03). Hoy: deducciones (T1), borrador (T2), aprobación, pago y ajustes (T3), PDF y XLSX (T4) y vista propia (T6).
 
 **Contrato público** (`contracts.py`): `registrar_deduccion`, `generar_borrador`, `aprobar`, `marcar_pagada`, `listar`, `periodo_de`, `NominaRechazada`.

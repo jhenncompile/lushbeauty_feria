@@ -103,7 +103,7 @@ class AprobarTests(AprobarTestCase):
             self.assertTrue(Auditoria.objects.filter(accion="APROBAR", entidad="liquidacion", entidad_id=lid).exists())
             (evento,) = EventoOutbox.objects.filter(tipo="liquidacion.aprobada")
         self.assertEqual(str(evento.entidad_id), lid)
-        self.assertEqual(set(evento.payload), {"periodo_inicio", "periodo_fin"})  # sin importes ni especialista
+        self.assertNotIn("neto", evento.payload)  # sin importes; las claves exactas se comprueban en test_enlace
 
     def test_si_falla_el_evento_la_aprobacion_se_deshace_completa(self):
         admin = self.login("admin@a.test")

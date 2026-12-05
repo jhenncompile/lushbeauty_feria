@@ -97,6 +97,8 @@ REST_FRAMEWORK = {
 # --- Outbox / n8n: sin URL o secreto el publicador no corre; los eventos quedan pendientes ---
 N8N_WEBHOOK_URL = os.environ.get("N8N_WEBHOOK_URL", "")
 N8N_WEBHOOK_SECRET = os.environ.get("N8N_WEBHOOK_SECRET", "")
+# Vigencia del enlace al comprobante que viaja en el aviso de liquidación (F13-T3).
+ENLACE_COMPROBANTE_HORAS = int(os.environ.get("ENLACE_COMPROBANTE_HORAS", "72"))
 OUTBOX_MAX_INTENTOS = int(os.environ.get("OUTBOX_MAX_INTENTOS", "5"))
 
 VENTAS_UMBRAL_DESCUENTO_SIN_APROBACION = os.environ.get("VENTAS_UMBRAL_DESCUENTO", "0.10")

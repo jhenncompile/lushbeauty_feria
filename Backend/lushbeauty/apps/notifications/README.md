@@ -20,4 +20,4 @@ la segunda llamada devuelve el evento original. El `id` del evento es el `event_
 
 **API (solo `ADMIN_USUARIOS`):** `GET /api/v1/notificaciones/eventos/` (estado de envío, sin el contenido) y `POST .../{id}/reintentar/` (solo `FALLIDO`).
 
-**Pendiente:** enlace temporal para el PDF (F13-T3) y flujos de n8n (T4).
+**Flujo n8n:** `n8n/` (exportado, sin probar en una instancia).

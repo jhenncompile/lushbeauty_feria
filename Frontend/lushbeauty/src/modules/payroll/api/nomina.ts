@@ -79,6 +79,10 @@ export async function pdf(token: string, id: string, propia: boolean) {
   return (await request(token, path(id, propia) + 'pdf/')).blob()
 }
 
+export async function pdfPorEnlace(token: string, enlace: string) {
+  return (await request(token, own + 'enlace/' + encodeURIComponent(enlace) + '/pdf/')).blob()
+}
+
 export async function xlsx(token: string, periodo?: Liquidacion) {
   const query = periodo ? '?' + new URLSearchParams({ desde: periodo.periodo_inicio, hasta: periodo.periodo_fin }) : ''
   return (await request(token, admin + 'exportar/' + query)).blob()

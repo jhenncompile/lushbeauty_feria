@@ -32,6 +32,10 @@ def especialista_de_usuario(usuario_id) -> UUID | None:
     return Especialista.objects.filter(usuario_id=usuario_id).values_list("id", flat=True).first()
 
 
+def usuario_de_especialista(especialista_id) -> UUID | None:
+    return Especialista.objects.filter(id=especialista_id).values_list("usuario_id", flat=True).first()
+
+
 def cliente_existe(cliente_id) -> bool:
     return Cliente.objects.filter(id=cliente_id).exists()
 

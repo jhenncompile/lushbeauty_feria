@@ -1,0 +1,468 @@
+{
+  "name": "Lush Beauty - avisos E1 E2 E3",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lush-eventos",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "verificar-firma",
+      "name": "Verificar firma",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Verifica la firma HMAC del publicador sobre \"<marca>.<cuerpo crudo>\", descarta duplicados y elige la rama.\nconst crypto = require('crypto');\n\nconst RUTAS = { 'cierre_caja.aprobado': 'cierre', 'liquidacion.aprobada': 'liquidacion', 'alerta.creada': 'alerta' };\nconst cabeceras = $input.first().json.headers;\nconst crudo = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst marca = String(cabeceras['x-lush-timestamp'] || '');\nconst firma = Buffer.from(String(cabeceras['x-lush-signature'] || ''));\nconst secreto = $env.LUSH_WEBHOOK_SECRET;\n\nconst esperada = Buffer.from('sha256=' + crypto.createHmac('sha256', secreto || '').update(marca + '.').update(crudo).digest('hex'));\nconst reciente = Math.abs(Date.now() / 1000 - Number(marca)) <= 300;\nif (!secreto || !reciente || firma.length !== esperada.length || !crypto.timingSafeEqual(firma, esperada)) {\n  return [{ json: { ruta: 'rechazado' } }];\n}\n\nconst aviso = JSON.parse(crudo.toString('utf8'));\nconst enviados = $getWorkflowStaticData('global').enviados || [];\nlet ruta = RUTAS[aviso.tipo] || 'no_enviable';\nif (ruta === 'liquidacion' && !aviso.payload.destinatario_email) ruta = 'no_enviable';\nif (enviados.includes(aviso.event_id)) ruta = 'duplicado';\nreturn [{ json: { ruta, event_id: aviso.event_id, tipo: aviso.tipo, payload: aviso.payload } }];\n"
+      }
+    },
+    {
+      "id": "elegir-ruta",
+      "name": "Elegir ruta",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.ruta }}",
+                    "rightValue": "cierre",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "cierre"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.ruta }}",
+                    "rightValue": "liquidacion",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "liquidacion"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.ruta }}",
+                    "rightValue": "alerta",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "alerta"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.ruta }}",
+                    "rightValue": "duplicado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "duplicado"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.ruta }}",
+                    "rightValue": "rechazado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "rechazado"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.ruta }}",
+                    "rightValue": "no_enviable",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "no_enviable"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e1-cierre",
+      "name": "E1 Cierre",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        -300
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.LUSH_REMITENTE }}",
+        "toEmail": "={{ $env.LUSH_ADMIN_EMAIL }}",
+        "subject": "Cierre de caja aprobado",
+        "emailFormat": "text",
+        "text": "=Se aprobó el cierre de {{ $json.payload.metodo }} del {{ $json.payload.fecha }} ({{ $json.payload.estado }}).",
+        "options": {}
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "e2-liquidacion",
+      "name": "E2 Liquidacion",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        -150
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.LUSH_REMITENTE }}",
+        "toEmail": "={{ $json.payload.destinatario_email }}",
+        "subject": "Su liquidación está aprobada",
+        "emailFormat": "text",
+        "text": "=Su liquidación del {{ $json.payload.periodo_inicio }} al {{ $json.payload.periodo_fin }} está aprobada. Descargue su comprobante ingresando con su cuenta: {{ $env.LUSH_WEB_URL }}{{ $json.payload.enlace }}",
+        "options": {}
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "e3-alerta",
+      "name": "E3 Alerta",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.LUSH_REMITENTE }}",
+        "toEmail": "={{ $env.LUSH_ADMIN_EMAIL }}",
+        "subject": "Hay una alerta por revisar",
+        "emailFormat": "text",
+        "text": "=Lush Guard generó una alerta ({{ $json.payload.tipo }}). Revísela en la aplicación.",
+        "options": {}
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "registrar-acuse",
+      "name": "Registrar acuse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -150
+      ],
+      "parameters": {
+        "jsCode": "const datos = $getWorkflowStaticData('global');\ndatos.enviados = [...(datos.enviados || []), $('Verificar firma').item.json.event_id].slice(-1000);\nreturn $input.all();"
+      }
+    },
+    {
+      "id": "responder-enviado",
+      "name": "Responder enviado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        -150
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "responder-fallo-de-correo",
+      "name": "Responder fallo de correo",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        60
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "responder-duplicado",
+      "name": "Responder duplicado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        160
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "responder-firma-invalida",
+      "name": "Responder firma invalida",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "responder-no-enviable",
+      "name": "Responder no enviable",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        440
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Verificar firma",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar firma": {
+      "main": [
+        [
+          {
+            "node": "Elegir ruta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Elegir ruta": {
+      "main": [
+        [
+          {
+            "node": "E1 Cierre",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "E2 Liquidacion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "E3 Alerta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder firma invalida",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder no enviable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E1 Cierre": {
+      "main": [
+        [
+          {
+            "node": "Registrar acuse",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder fallo de correo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E2 Liquidacion": {
+      "main": [
+        [
+          {
+            "node": "Registrar acuse",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder fallo de correo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E3 Alerta": {
+      "main": [
+        [
+          {
+            "node": "Registrar acuse",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder fallo de correo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar acuse": {
+      "main": [
+        [
+          {
+            "node": "Responder enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

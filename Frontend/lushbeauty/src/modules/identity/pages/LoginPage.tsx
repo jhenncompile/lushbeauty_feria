@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES, useDocumentTitle } from '../../../shared/layout'
 import { ART, Button, Field, Wordmark } from '../../../shared/ui'
 import { login, LoginError } from '../api/auth'
@@ -11,6 +11,8 @@ export function LoginPage() {
   useDocumentTitle('Ingresar · Lush Beauty Smart')
   const { signIn, session } = useSession()
   const navigate = useNavigate()
+  // Solo se vuelve a un enlace de comprobante propio de la app, nunca a una dirección arbitraria.
+  const volver = (useLocation().state as { volver?: string } | null)?.volver
   const [user, setUser] = useState('')
   const [secret, setSecret] = useState('')
   const [errors, setErrors] = useState<{ user?: string; secret?: string }>({})
@@ -31,7 +33,7 @@ export function LoginPage() {
       const session = await login(user.trim(), secret)
       signIn(session)
       const wide = typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1000px)').matches
-      navigate(homeRouteFor(session.role, wide), { replace: true })
+      navigate(volver?.startsWith('/comprobante/') ? volver : homeRouteFor(session.role, wide), { replace: true })
     } catch (error) {
       setFormError(error instanceof LoginError ? error.message : 'No se pudo ingresar. Intente de nuevo.')
     } finally {

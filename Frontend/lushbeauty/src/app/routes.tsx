@@ -12,6 +12,7 @@ import { WebAuditoriaPage } from '../modules/audit'
 import { BannerFeriaPage, LandingPage } from '../modules/site'
 import {
   AprobadaPage,
+  ComprobantePage,
   DetalleLiquidacionPage,
   LiquidacionPage,
   MiLiquidacionPage,
@@ -31,6 +32,7 @@ export function AppRoutes() {
       <Route path={ROUTES.landing} element={<LandingPage />} />
       <Route path={ROUTES.fair} element={<BannerFeriaPage />} />
       <Route path={ROUTES.login} element={<LoginPage />} />
+      <Route path="/comprobante/:enlace" element={<ComprobantePage />} />
       <Route
         path={ROUTES.home}
         element={
