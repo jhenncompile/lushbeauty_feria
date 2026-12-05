@@ -3,8 +3,10 @@ import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button } from '../../../shared/ui'
 import { AutomationsSection } from '../../notifications'
 import { PERMISSION_COLUMNS, USERS } from '../permissions'
+import { useSession } from '../session'
 
 export function WebAjustesPage() {
+  const token = useSession().session?.token
   return (
     <WebScreen>
       <div className="stack" style={{ gap: 'var(--space-9)' }}>
@@ -47,7 +49,7 @@ export function WebAjustesPage() {
           </div>
         </section>
 
-        <AutomationsSection />
+        <AutomationsSection token={token} />
 
         <section className="stack--lg stack" aria-label="Seguridad y datos">
           <div className="stack" style={{ gap: 'var(--space-2)' }}>

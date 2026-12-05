@@ -8,7 +8,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 
 | Sem | Feature | Estado | Prioridad |
 |---|---|---|---|
-| 1-2 | [F00 foundation](F00-foundation.md) | Hecho salvo T1/T6 parciales (CI y PWA en Docker sin verificar); login conectado | Protegida |
+| 1-2 | [F00 foundation](F00-foundation.md) | Hecho (CI y Docker verificados el 2026-12-05) | Protegida |
 | 2 | [F01 caja-ventas-pagos](F01-caja-ventas-pagos.md) | T1–T7 implementadas; alta, listado y anulación web, y registro rápido PWA en línea verificados contra el API | Protegida |
 | 2 | [F02 comisiones-versionadas](F02-comisiones-versionadas.md) | T1–T4 implementadas; historial y publicación de versiones verificados contra el API | Protegida |
 | 2 | [F03 liquidacion-semanal](F03-liquidacion-semanal.md) | T1–T7 implementadas; administración y PWA conectadas, fichas C.1/C.2 disponibles; pendiente el piloto | Protegida |
@@ -21,7 +21,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 6 | [F10 dss-recomendacion-decisiones](F10-dss-recomendacion-decisiones.md) | T1–T7 implementadas (API, web y casos demo) | Protegida (ciclo DSS) |
 | 6-7 | [F11 lush-insight](F11-lush-insight.md) | T1–T5 implementadas sin IA externa (reglas); T6 no aplica | Recortable |
 | 7 | [F12 lush-guard](F12-lush-guard.md) | T1–T4 implementadas (reglas, estados y web); T5 opcional pendiente | Recortable |
-| 7 | [F13 n8n-outbox](F13-n8n-outbox.md) | T1 y T2 hechos (cierre y liquidación); faltan flujos n8n | Recortable (un flujo mínimo) |
+| 7 | [F13 n8n-outbox](F13-n8n-outbox.md) | T1, T2, T5 y T6 hechas; faltan enlace temporal y flujos n8n | Recortable (un flujo mínimo) |
 | 7-8 | [F14 seguridad-demo-feria](F14-seguridad-demo-feria.md) | T1/T2 parciales; resto pendiente | Protegida |
 
 Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10 y un flujo de F13; se aplazan IA generativa avanzada, ML y optimización.
@@ -34,13 +34,13 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 
 **Mobile Flutter (réplica de las vistas de especialista, decisión «ambas»)**: implementadas con datos sintéticos en `Mobile/lushbeauty`: ingreso, Hoy, registrar/descuento/guardado, sincronización, Mi liquidación y cierre de caja. Ver `Mobile/lushbeauty/DESIGN.md`.
 
-**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1 · F06-T1, T2, T4–T6 · F07-T1/T2 · F08-T2..T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3 · F13-T1, T2.
+**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1 · F06-T1, T2, T4–T6 · F07-T1/T2 · F08-T2..T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3 · F13-T1, T2, T5.
 **Backend parcial**: F05-T2 (detecta conflictos; pendiente persistir la causa en el servidor) · F06-T3 (duplicados; faltan combos) · F08-T1 (falta vigencia del costo).
-**Backend pendiente**: F12-T5 · F13-T3, T5.
+**Backend pendiente**: F12-T5 · F13-T3.
 
-**Transversal**: hecho F00-T1/T6 parciales, F14-T1/T2 parciales (RLS, triggers y `seed_demo`), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F05-T6 · F11-T6 · F13-T4 · F14-T3..T6.
+**Transversal**: hecho F00-T1/T6, F14-T1/T2 parciales (RLS, triggers y `seed_demo`), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F05-T6 · F11-T6 · F13-T4 · F14-T3..T6.
 
-**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres, ciclo de decisiones (escenarios, matriz, recomendación, aprobación y seguimiento), importación de planillas, panel financiero, alertas y consultas de Insight. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
+**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres, ciclo de decisiones (escenarios, matriz, recomendación, aprobación y seguimiento), importación de planillas, panel financiero, alertas y consultas de Insight y estado de los avisos. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
 
 **Integraciones web pendientes:** `/api/auth/me`, `/api/identity/usuarios`, `/api/identity/historial`, gestión de catálogo.
 

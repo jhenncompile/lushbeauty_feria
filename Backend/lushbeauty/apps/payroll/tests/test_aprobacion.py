@@ -26,6 +26,24 @@ class AprobarTestCase(NominaTestCase):
 
 
 class AprobarTests(AprobarTestCase):
+    def test_cp10_un_fallo_de_correo_no_toca_la_nomina_y_el_aviso_se_reintenta(self):
+        admin = self.login("admin@a.test")
+        self.vender(admin)
+        lid = self.borrador(admin)["id"]
+        aprobada = self.aprobar(admin, lid).json()
+
+        def sin_correo(evento):
+            raise RuntimeError("No se pudo enviar el correo.")
+
+        tenancy.limpiar()
+        self.assertEqual(publicador.publicar_pendientes(sin_correo)["reintentables"], 1)
+        leida = self.client.get(f"{LIST}{lid}/", **admin).json()
+        self.assertEqual((leida["estado"], leida["neto"]), ("APROBADA", aprobada["neto"]))
+        enviados = []
+        tenancy.limpiar()
+        self.assertEqual(publicador.publicar_pendientes(enviados.append)["enviados"], 1)
+        self.assertEqual([(e.tipo, e.intentos) for e in enviados], [("liquidacion.aprobada", 1)])
+
     def test_aprobar_congela_totales_lineas_y_movimientos(self):
         admin = self.login("admin@a.test")
         venta = self.vender(admin, propina="10.00")
