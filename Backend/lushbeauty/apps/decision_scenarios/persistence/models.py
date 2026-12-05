@@ -18,7 +18,7 @@ def _peso(valor: str):
 
 
 class Decision(models.Model):
-    """Contenedor de escenarios. Recomendación, aprobación y seguimiento se añaden en F10.
+    """Contenedor de escenarios, recomendación, aprobación y seguimiento. Decidida, es inmutable (trigger).
 
     `servicio_id` y `creada_por` referencian a otros módulos por ID.
     """
@@ -35,6 +35,17 @@ class Decision(models.Model):
     peso_riesgo = _peso("0.20")
     peso_facilidad = _peso("0.15")
     supuestos = models.TextField()
+    recomendacion = models.JSONField(null=True, blank=True)  # decisión 14: estructurada, no texto
+    escenario_elegido = models.ForeignKey(
+        "Escenario", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    aprobada_por = models.UUIDField(null=True, blank=True)
+    aprobada_en = models.DateTimeField(null=True, blank=True)
+    motivo = models.TextField(null=True, blank=True)
+    valor_esperado = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    fecha_revision = models.DateField(null=True, blank=True)
+    valor_observado = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    comentario_revision = models.TextField(null=True, blank=True)
 
     objects = SalonScopedManager()
 
@@ -49,6 +60,12 @@ class Decision(models.Model):
             ),
             models.CheckConstraint(
                 condition=Q(**{f"{campo}__gte": 0 for campo in PESOS}), name="ck_decision_02"
+            ),
+            models.CheckConstraint(
+                condition=~Q(estado__in=["APROBADA", "REVISADA"]) | Q(
+                    escenario_elegido__isnull=False, aprobada_por__isnull=False, fecha_revision__isnull=False
+                ),
+                name="ck_decision_03",
             ),
         ]
 
