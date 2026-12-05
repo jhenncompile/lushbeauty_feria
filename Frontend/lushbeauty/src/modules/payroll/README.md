@@ -9,3 +9,5 @@
 **Piloto:** el cronómetro dura mientras se mantenga abierta la vista. C.1 exporta inicio, fin y duración. C.2 exporta el identificador de cada línea y la comisión guardada, con columnas para que la persona observadora registre su referencia y la diferencia.
 
 **Eventos:** la aprobación crea `liquidacion.aprobada` en el outbox del servidor. La entrega queda en F13.
+
+**Enlace del aviso:** `/comprobante/:enlace` (`ComprobantePage`) pide ingresar y descarga el PDF si el servidor lo autoriza.

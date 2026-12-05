@@ -1,4 +1,5 @@
 export { PayrollProvider } from './PayrollProvider'
+export { ComprobantePage } from './pages/ComprobantePage'
 export { AprobadaPage } from './pages/AprobadaPage'
 export { DetalleLiquidacionPage } from './pages/DetalleLiquidacionPage'
 export { LiquidacionPage } from './pages/LiquidacionPage'
