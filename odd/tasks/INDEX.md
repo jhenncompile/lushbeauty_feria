@@ -16,9 +16,9 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 3 | [F05 pwa-offline-sync](F05-pwa-offline-sync.md) | T1 y T3–T5 verificadas; T2 parcial (decisión 10), T6 pendiente en teléfono físico | Alta |
 | 3 | [F06 importador-excel](F06-importador-excel.md) | T1, T4 y T7 implementadas (mapeo, trazabilidad por fila y planilla sintética); T3 parcial (faltan reglas de combos); T6 en maqueta; decisiones 11 y 12 abiertas | Alta |
 | 3-4 | [F07 dashboard-financiero](F07-dashboard-financiero.md) | Backend T1/T2 hecho; UI T3/T4 maqueta | Alta |
-| 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1 parcial; T2–T4 implementadas (cálculo y API de escenarios); UI maqueta; decisiones 3 y 13 | Protegida (ciclo DSS) |
-| 5 | [F09 dss-matriz-sensibilidad](F09-dss-matriz-sensibilidad.md) | T1–T3 implementadas (API de matriz y sensibilidad); UI maqueta; decisión 4 | Protegida (ciclo DSS) |
-| 6 | [F10 dss-recomendacion-decisiones](F10-dss-recomendacion-decisiones.md) | T1–T4 implementadas (recomendación, aprobación y seguimiento) y T7 (casos demo); UI maqueta | Protegida (ciclo DSS) |
+| 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1 parcial; T2–T6 implementadas (API y web); decisiones 3 y 13 | Protegida (ciclo DSS) |
+| 5 | [F09 dss-matriz-sensibilidad](F09-dss-matriz-sensibilidad.md) | T1–T3 implementadas; T4 parcial (web sin gráfico de sensibilidad); decisión 4 | Protegida (ciclo DSS) |
+| 6 | [F10 dss-recomendacion-decisiones](F10-dss-recomendacion-decisiones.md) | T1–T7 implementadas (API, web y casos demo) | Protegida (ciclo DSS) |
 | 6-7 | [F11 lush-insight](F11-lush-insight.md) | Sin backend; UI con respuestas fijas; falta proveedor de IA | Recortable |
 | 7 | [F12 lush-guard](F12-lush-guard.md) | Sin backend; UI maqueta; decisión 15 | Recortable |
 | 7 | [F13 n8n-outbox](F13-n8n-outbox.md) | T1 y T2 hechos (cierre y liquidación); faltan flujos n8n | Recortable (un flujo mínimo) |
@@ -40,7 +40,7 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 
 **Transversal**: hecho F00-T1/T6 parciales, F14-T1/T2 parciales (RLS, triggers y `seed_demo`), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F05-T6 · F11-T6 · F13-T4 · F14-T3..T6.
 
-**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
+**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres, ciclo de decisiones (escenarios, matriz, recomendación, aprobación y seguimiento). La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
 
 **Integraciones web pendientes:** `/api/auth/me`, `/api/identity/usuarios`, `/api/identity/historial`, gestión de catálogo y `/api/v1/analytics/panel/`.
 
