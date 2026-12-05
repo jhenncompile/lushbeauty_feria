@@ -10,4 +10,6 @@
 
 **Eventos:** no emite. Con backend consumirá las ventas confirmadas y los cierres (F07-T1/T2).
 
-**Estado:** maqueta con cifras sintéticas rotuladas «Ilustrativo». Pendientes: filtros por período, especialista y servicio; que las cifras salgan de las ventas reales.
+**Estado:** con sesión, `/web/panel` consume `GET /api/v1/analytics/panel/` (`api/panel.ts`, `pages/PanelConectado.tsx`) con filtros de período y especialista, estados de carga y «sin datos», y enlaces a ventas, nómina y caja para la administradora. Los enlaces abren la pantalla, sin trasladar el período. Sin sesión se muestra la maqueta rotulada «Ilustrativo».
+
+**Pendiente:** filtro por servicio (el API no lo ofrece) y el bloque «Requiere atención» con datos reales.

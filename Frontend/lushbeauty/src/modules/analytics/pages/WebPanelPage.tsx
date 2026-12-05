@@ -1,11 +1,22 @@
 import { Link } from 'react-router-dom'
+import { useSession } from '../../identity'
 import { formatBs } from '../../../shared/money'
 import { ROUTES, WebScreen } from '../../../shared/layout'
 import { ART, Stat, Tag } from '../../../shared/ui'
 import { oneDecimalPercent, wholePercent } from '../domain/metrics'
 import { BY_METHOD, BY_SPECIALIST, PERIOD, SUMMARY } from '../fixtures'
+import { PanelConectado } from './PanelConectado'
 
+/** Con sesión contra el API; sin ella, la maqueta con datos ilustrativos. */
 export function WebPanelPage() {
+  const session = useSession().session
+  const token = session?.token
+  return token
+    ? <PanelConectado key={token} token={token} enlaces={session.role === 'administradora'} />
+    : <WebPanelDemo />
+}
+
+function WebPanelDemo() {
   const sum = (key: 'grossCents' | 'discountCents' | 'commissionCents') =>
     BY_SPECIALIST.reduce((total, row) => total + row[key], 0)
   const methodsTotal = BY_METHOD.reduce((total, row) => total + row.cents, 0)
