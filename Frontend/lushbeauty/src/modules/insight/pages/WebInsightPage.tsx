@@ -1,9 +1,17 @@
+import { useSession } from '../../identity'
 import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Panel } from '../../../shared/ui'
 import { Conversation } from '../components/Conversation'
 import { Suggested } from '../components/Suggested'
+import { InsightConectado } from './InsightConectado'
 
+/** Con sesión contra el API; sin ella, la maqueta con respuestas de ejemplo. */
 export function WebInsightPage() {
+  const token = useSession().session?.token
+  return token ? <InsightConectado key={token} token={token} /> : <WebInsightDemo />
+}
+
+function WebInsightDemo() {
   return (
     <WebScreen>
       <div className="stack" style={{ gap: 'var(--space-2)' }}>

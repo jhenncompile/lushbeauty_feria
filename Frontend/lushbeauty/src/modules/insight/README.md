@@ -1,6 +1,6 @@
 # insight
 
-**Responsabilidad:** Lush Insight en la PWA (F11, solo UI con respuestas de ejemplo): asistente de consultas financieras de **solo lectura**.
+**Responsabilidad:** Lush Insight en la PWA (F11). La web (`/web/insight`) usa el API cuando hay sesión; la pantalla móvil y la maqueta sin sesión siguen con respuestas de ejemplo: asistente de consultas financieras de **solo lectura**.
 
 **Contrato público (`index.ts`):** `InsightPage`, `WebInsightPage`.
 
@@ -10,4 +10,6 @@
 
 **Invariantes de UI:** no escribe datos, no autoriza pagos, no muestra la nómina de otras especialistas; cada respuesta enlaza al reporte de origen.
 
-**Eventos:** no emite ni consume. Con backend usará funciones de lectura del backend, nunca SQL generado por el modelo (F11).
+**Web conectada:** `api/insight.ts` y `pages/InsightConectado.tsx`. La conversación vive solo en la pantalla.
+
+**Eventos:** no emite ni consume.
