@@ -1,8 +1,8 @@
 # Informe de casos de prueba (Anexos J y P)
 
-Generado por `scripts/informe_casos.py` el 05/12/2026 17:15 sobre el commit `a944dd7`, con datos ficticios.
+Generado por `scripts/informe_casos.py` el 05/12/2026 17:20 sobre el commit `ccc40ae`, con datos ficticios.
 
-Suites completas: backend 404 pruebas (sin fallos), web 164/164 (salida 0).
+Suites completas: backend 405 pruebas (sin fallos), web 164/164 (salida 0).
 
 «Aprobado» significa que pasaron las pruebas automáticas asociadas; no es una prueba con usuarias.
 
