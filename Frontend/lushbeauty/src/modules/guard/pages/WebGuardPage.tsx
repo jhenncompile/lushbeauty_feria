@@ -1,12 +1,20 @@
 import { useState } from 'react'
+import { useSession } from '../../identity'
 import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Tag } from '../../../shared/ui'
 import { useAlerts } from '../components/useAlerts'
 import { RULES } from '../fixtures'
+import { GuardConectado } from './GuardConectado'
 
 type Filter = 'pending' | 'reviewed' | 'all'
 
+/** Con sesión contra el API; sin ella, la maqueta con datos ilustrativos. */
 export function WebGuardPage() {
+  const token = useSession().session?.token
+  return token ? <GuardConectado key={token} token={token} /> : <WebGuardDemo />
+}
+
+function WebGuardDemo() {
   const { alerts, pending, reviewed, review } = useAlerts()
   const [filter, setFilter] = useState<Filter>('pending')
   const shown = alerts.filter((alert) => filter === 'all' || alert.status === filter)
