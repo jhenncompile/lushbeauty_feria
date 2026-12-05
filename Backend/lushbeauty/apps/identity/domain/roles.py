@@ -24,6 +24,7 @@ PERMISOS: dict[str, tuple[str, str]] = {
     "DESCUENTO_APROBAR": ("sales", "Aprobar descuentos sobre el umbral"),
     "VENTA_ANULAR": ("sales", "Anular una venta con ajuste auditado"),
     "IMPORTACION_GESTIONAR": ("imports", "Preparar importaciones de planillas"),
+    "ALERTA_REVISAR": ("guard", "Revisar alertas"),
     "AUDITORIA_VER": ("audit", "Consultar el historial de acciones por usuario"),
 }
 
