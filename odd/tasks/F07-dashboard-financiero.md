@@ -31,5 +31,7 @@ Backend (`feat/f07-dashboard-backend`): `manage.py test` 174 pruebas OK en el co
 
 Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 pruebas OK. La UI web solo consume `POST /api/auth/login`; Flutter no llama a la red.
 
+2026-12-05 (`feat/f07-filtro-servicio`): filtro por servicio en API y web, pedido por la usuaria. RED y GREEN.
+
 ## Siguiente paso
 Filtro por servicio y «Requiere atención», si se quieren.
