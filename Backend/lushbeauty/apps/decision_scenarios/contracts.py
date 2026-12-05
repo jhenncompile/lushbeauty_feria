@@ -6,7 +6,8 @@ from apps.decision_scenarios.services.escenarios import (
     comparar,
     crear_decision,
     editar_escenario,
+    fijar_pesos,
     listar,
 )
 
-__all__ = ["DecisionRechazada", "crear_decision", "agregar_escenario", "editar_escenario", "comparar", "listar"]
+__all__ = ["DecisionRechazada", "crear_decision", "agregar_escenario", "editar_escenario", "comparar", "listar", "fijar_pesos"]

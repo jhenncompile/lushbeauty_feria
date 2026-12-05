@@ -1,6 +1,6 @@
 # F09 · dss-matriz-sensibilidad
 
-**Plataformas:** BE · WEB  **Semana:** 5  **Estado:** sin backend; UI en maqueta; decisión 4 abierta
+**Plataformas:** BE · WEB  **Semana:** 5  **Estado:** T1–T3 implementadas (backend); UI en maqueta; decisión 4 abierta
 
 ## Resultado esperado
 Comparar alternativas con criterios ponderados y ver si el ranking cambia al variar pesos y demanda.
@@ -14,18 +14,18 @@ Comparar alternativas con criterios ponderados y ver si el ranking cambia al var
 DSS-03, DSS-04 · DSS-CP03 · Ficha DEC-02
 
 ## Tareas
-- [ ] **F09-T1 [BE]** Matriz con puntuación ponderada normalizada. *RED:* pesos ≠ 100 %. *Acept.:* DSS-CP03, bloquea la evaluación o normaliza solo con confirmación visible. **Esquema DB:** los pesos viven en `decision` (por defecto 40/25/20/15 %, deben sumar exactamente 1); normalizar ocurre antes de guardar. Puntajes por escenario de 1 a 5. **Auditoría 2026-11-26:** Existe: Nada en backend. Falta: Matriz ponderada normalizada. Bloquea: Decisión 4 para los pesos definitivos; se puede construir con pesos de entrada.
-- [ ] **F09-T2 [BE]** Reglas de exclusión previas al ranking. *RED:* alternativa que supera el descuento máximo aprobado. *Acept.:* se descarta antes de puntuar (la vista ya expone `elegible = tasa_descuento ≤ salon.descuento_maximo`). **Auditoría 2026-11-26:** Existe: `salon.descuento_maximo` ya existe. Falta: Exclusión previa al ranking. Bloquea: T1.
-- [ ] **F09-T3 [BE]** Sensibilidad automática a pesos y a demanda. *RED:* subir contribución de 40 % a 75 %. *Acept.:* el sistema detecta si cambia la preferida y lo explica. **Auditoría 2026-11-26:** Existe: Nada. Falta: Sensibilidad a pesos y demanda. Bloquea: T1.
+- [x] **F09-T1 [BE]** Matriz con puntuación ponderada normalizada. *RED:* pesos ≠ 100 %. *Acept.:* DSS-CP03, bloquea la evaluación o normaliza solo con confirmación visible. **Esquema DB:** los pesos viven en `decision` (por defecto 40/25/20/15 %, deben sumar exactamente 1); normalizar ocurre antes de guardar. Puntajes por escenario de 1 a 5. **Hecho:** módulo `criteria_evaluation` (ver su README); pesos que no suman 100 % se bloquean y solo se normalizan con `normalizar: true`.
+- [x] **F09-T2 [BE]** Reglas de exclusión previas al ranking. *RED:* alternativa que supera el descuento máximo aprobado. *Acept.:* se descarta antes de puntuar (la vista ya expone `elegible = tasa_descuento ≤ salon.descuento_maximo`). **Hecho:** se excluye antes de puntuar lo que supera `salon.descuento_maximo`.
+- [x] **F09-T3 [BE]** Sensibilidad automática a pesos y a demanda. *RED:* subir contribución de 40 % a 75 %. *Acept.:* el sistema detecta si cambia la preferida y lo explica. **Hecho:** barrido del peso de contribución (empate A/C en 70 %) y demanda de 90 a 140. La demanda no altera el ranking ponderado porque el documento no define cómo derivar el puntaje desde el volumen.
 - [~] **F09-T4 [WEB]** Editor de criterios/pesos, ranking y gráfico de sensibilidad. *Acept.:* la sensibilidad es visible, no oculta; los valores cualitativos se justifican. **Auditoría 2026-11-26:** Existe: Componente de matriz en maqueta (`decisions`). Falta: Editor de pesos y gráfico conectados. Bloquea: T1–T3.
 
 ## Dependencias
 F08. **Bloqueo a validar:** los pesos son de ejemplo y los valida la administradora.
 
 ## Evidencia
-_(se completa al cerrar)_
+T1–T3 (`feat/f09-matriz-sensibilidad`): RED observado antes de implementar. Pruebas de dominio y API: DSS-CP03 (A 4,60, B 3,60, C 3,60), C preferida con contribución en 75 %, exclusión por descuento, normalización confirmada, demanda (C supera a A desde 127), aislamiento y permiso. No verificado: CI en GitHub ni uso desde la web. Pendiente: justificación escrita de los puntajes cualitativos (no hay columna propia).
 
 Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 pruebas OK. La UI web solo consume `POST /api/auth/login`; Flutter no llama a la red.
 
 ## Siguiente paso
-F09-T1 con los pesos como entrada; resolver la decisión 4.
+Conectar F09-T4 a `matriz/`, `pesos/` y `sensibilidad-demanda/`, o seguir con F10 (recomendación y aprobación). La decisión 4 (pesos definitivos) sigue abierta.
