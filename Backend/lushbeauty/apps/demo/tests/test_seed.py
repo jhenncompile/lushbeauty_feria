@@ -54,6 +54,27 @@ class SeedDemoTests(TestCase):
         ventas = self.client.get("/api/v1/ventas/", **cab).json()
         self.assertTrue(all(l["comision"] is not None for v in ventas for l in v["lineas"]))
 
+    def test_deja_el_caso_de_la_feria_listo_para_recorrer(self):
+        sembrar()
+        sembrar()
+        cab = {"HTTP_AUTHORIZATION": f"Bearer {self.login('admin@lush.test').json()['token']}"}
+        decisiones = self.client.get("/api/v1/decisiones/", **cab).json()
+        self.assertEqual(sorted(d["estado"] for d in decisiones), ["EN_ANALISIS", "REVISADA"])
+        abierta = next(d for d in decisiones if d["estado"] == "EN_ANALISIS")
+        url = f"/api/v1/decisiones/{abierta['id']}/"
+        detalle = self.client.get(url, **cab).json()
+        a, _, c = detalle["escenarios"]  # DEC-01: mantener, 5 % y 10 %
+        equilibrio = self.client.get(f"{url}?referencia={a['id']}", **cab).json()["escenarios"][2]
+        self.assertEqual((c["resultados"]["contribucion_unitaria"], equilibrio["volumen_minimo"]["cantidad_minima"]),
+                         ("46.00", 127))
+        matriz = self.client.get(f"{url}matriz/?peso_contribucion=0.75", **cab).json()  # DEC-02
+        self.assertEqual([f["puntaje"] for f in matriz["ranking"]], ["4.60", "3.60", "3.60"])
+        self.assertEqual(len(matriz["sensibilidad_pesos"]["punto"]["preferidas"]), 1)
+        self.assertNotEqual(matriz["sensibilidad_pesos"]["punto"]["preferidas"], matriz["preferidas"])
+        fila, = self.client.get("/api/v1/decisiones/bitacora/", **cab).json()["decisiones"]  # DEC-03
+        self.assertTrue(fila["recomendacion"] and fila["fecha_revision"] and fila["comentario_revision"])
+        self.assertIsNotNone(fila["diferencia"])
+
     def test_hay_un_segundo_salon_para_probar_aislamiento(self):
         sembrar()
         self.assertGreaterEqual(len(SALONES_DEMO), 2)
