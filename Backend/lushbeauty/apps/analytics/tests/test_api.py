@@ -63,6 +63,14 @@ class PanelAdministradoraTests(PanelTestCase):
         self.assertEqual((d["cobrado"], d["ventas"], len(d["por_especialista"])), ("270.00", 1, 1))
         self.assertIsNone(d["por_metodo"])
 
+    def test_filtra_por_servicio_sin_desglose_por_metodo(self):
+        admin = self.datos()
+        d = self.client.get(URL, {**RANGO, "servicio_id": str(self.tinte.id)}, **admin).json()
+        self.assertEqual((d["cobrado"], d["ventas"], d["servicios"]), ("270.00", 1, 1))
+        self.assertIsNone(d["por_metodo"])  # el pago es de la venta, no de la línea
+        ambos = {**RANGO, "servicio_id": str(self.tinte.id), "especialista_id": str(self.paty.id)}
+        self.assertFalse(self.client.get(URL, ambos, **admin).json()["hay_datos"])
+
     def test_sin_datos_lo_dice_en_vez_de_mostrar_ceros_como_reales(self):
         ayer = (HOY - timedelta(days=1)).isoformat()
         d = self.client.get(URL, {"desde": ayer, "hasta": ayer}, **self.datos()).json()

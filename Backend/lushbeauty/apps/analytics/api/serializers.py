@@ -5,6 +5,7 @@ class RangoEntrada(serializers.Serializer):
     desde = serializers.DateField()
     hasta = serializers.DateField()
     especialista_id = serializers.UUIDField(required=False)
+    servicio_id = serializers.UUIDField(required=False)
 
 
 def _totales(t) -> dict:
