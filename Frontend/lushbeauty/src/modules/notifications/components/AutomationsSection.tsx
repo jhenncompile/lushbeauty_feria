@@ -1,9 +1,14 @@
 import { useState } from 'react'
 import { Button, NoticeDialog, Tag } from '../../../shared/ui'
 import { AUTOMATIONS } from '../fixtures'
+import { AutomationsConectada } from './AutomationsConectada'
 
 /** Avisos automáticos (n8n): nunca reemplazan el registro contable; los fallos se reintentan un número limitado de veces. */
-export function AutomationsSection() {
+export function AutomationsSection({ token }: { token?: string }) {
+  return token ? <AutomationsConectada key={token} token={token} /> : <AutomationsDemo />
+}
+
+function AutomationsDemo() {
   const [retried, setRetried] = useState(false)
   const [notice, setNotice] = useState(false)
   return (
