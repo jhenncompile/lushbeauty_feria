@@ -124,6 +124,14 @@ def _sugerencias(filas):
     return sugeridas
 
 
+def listar_importaciones():
+    return [
+        {"id": str(i.id), "nombre_archivo": i.nombre_archivo, "estado": i.estado,
+         "cargada_en": i.cargada_en.isoformat()}
+        for i in Importacion.objects.order_by("-cargada_en")[:50]
+    ]
+
+
 def obtener_revision(importacion_id):
     """Reporte fila por fila de una carga del salón activo, o None."""
     importacion = Importacion.objects.filter(id=importacion_id).first()
@@ -144,5 +152,5 @@ def obtener_revision(importacion_id):
             fila[campo] = None if fila[campo] is None else str(fila[campo])
     return {
         "id": str(importacion.id), "estado": importacion.estado,
-        "nombre_archivo": importacion.nombre_archivo, "resumen": resumen, "filas": filas,
+        "nombre_archivo": importacion.nombre_archivo, "mapeo": importacion.mapeo, "resumen": resumen, "filas": filas,
     }

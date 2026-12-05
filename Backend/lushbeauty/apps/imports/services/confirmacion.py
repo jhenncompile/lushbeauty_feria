@@ -64,6 +64,8 @@ def _venta_de(fila, columnas, *, metodo_elegido, especialistas):
     servicio = catalogo.obtener_servicio(fila.servicio_id)
     nombre = celda("especialista")
     especialista = especialistas.get(normalizar_encabezado(nombre))
+    if not nombre:
+        raise FilaNoConvertible("La fila no indica especialista.")
     if especialista is None:
         raise FilaNoConvertible(f"No se reconoce la especialista «{nombre}»: asígnela al confirmar.")
     fecha = leer_fecha(celda("fecha"))

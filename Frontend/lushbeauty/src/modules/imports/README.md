@@ -1,6 +1,6 @@
 # imports
 
-**Responsabilidad:** importador de planillas Excel en la PWA (F06, solo UI con datos sintéticos): mapear columnas, revisar correcciones propuestas fila por fila y confirmar.
+**Responsabilidad:** importador de planillas Excel en la PWA (F06). La web (`/web/importar`) usa el API cuando hay sesión; las pantallas móviles y la maqueta sin sesión siguen con datos sintéticos: mapear columnas, revisar correcciones propuestas fila por fila y confirmar.
 
 **Contrato público (`index.ts`):** `ImportarCargarPage`, `ImportarRevisarPage`, `WebImportarPage`.
 
@@ -10,4 +10,6 @@
 
 **Invariantes de UI:** nada se guarda hasta confirmar; un descuento sin motivo exige elegir motivo para aceptarse; el resultado de cada decisión se dice con palabras. La comisión de la planilla no se importa: se recalcula.
 
-**Eventos:** no emite ni consume todavía. Con backend conservará archivo, hoja, fila, propuesta y decisión de cada registro (F06).
+**Web conectada:** `api/importar.ts` y `pages/ImportarConectada.tsx`: cargar y mapear, retomar cargas, aceptar o rechazar filas y confirmar con aviso. La corrección manual es elegir servicio, método y especialista; los importes de la planilla no se editan.
+
+**Eventos:** no emite ni consume.

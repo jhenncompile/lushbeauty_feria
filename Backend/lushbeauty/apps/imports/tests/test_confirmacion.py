@@ -147,6 +147,12 @@ class ConfirmacionTests(TestCase):
         for fragmento, causa in zip(("especialista", "precio del catálogo", "fecha", "comisión"), causas):
             self.assertIn(fragmento, causa)
 
+    def test_una_fila_sin_especialista_lo_dice(self):
+        r = self.cargar(["05/01/2026", "Pedicura", None, 80, "QR"])
+        self.aceptar(r)
+        c = self.post(f"{r['id']}/confirmar/", {}).json()
+        self.assertEqual(c["filas"][0]["observacion"], "La fila no indica especialista.")
+
     def test_la_especialista_se_puede_asignar_al_confirmar(self):
         r = self.cargar(["05/01/2026", "Pedicura", "Martita", 80, "QR"])
         self.aceptar(r)
@@ -183,6 +189,14 @@ class ConfirmacionTests(TestCase):
         self.post(f"{r['id']}/confirmar/", {})
         cambio = self.post(ruta, {"filas": [fila], "estado": "RECHAZADA", "motivo": "x"})
         self.assertEqual(cambio.status_code, 409)
+
+    def test_las_cargas_se_pueden_retomar(self):
+        r = self.cargar(["05/01/2026", "Pedicura", "Marta", 80, "QR"])
+        lista = self.client.get("/api/v1/importaciones/", **self.auth()).json()
+        self.assertEqual([(x["id"], x["estado"], x["nombre_archivo"]) for x in lista],
+                         [(r["id"], "EN_REVISION", "v.xlsx")])
+        detalle = self.client.get(f"/api/v1/importaciones/{r['id']}/", **self.auth()).json()
+        self.assertEqual(detalle["mapeo"]["Hoja"]["monto"], "D")
 
     def test_solo_la_administradora(self):
         r = self.cargar(["05/01/2026", "Pedicura", "Marta", 80, "QR"])

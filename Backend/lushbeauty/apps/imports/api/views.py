@@ -13,6 +13,7 @@ from apps.imports.contracts import (
     PlanillaInvalida,
     RevisionRechazada,
     confirmar,
+    listar_importaciones,
     obtener_revision,
     revisar_filas,
     proponer_mapeo,
@@ -50,6 +51,9 @@ class ImportacionesView(APIView):
     parser_classes = [MultiPartParser]
     permission_classes = [IsAuthenticated, TienePermiso]
     permiso_requerido = "IMPORTACION_GESTIONAR"
+
+    def get(self, request):
+        return Response(listar_importaciones())
 
     def post(self, request):
         entrada = ArchivoEntrada(data=request.data)

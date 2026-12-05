@@ -1,10 +1,18 @@
+import { useSession } from '../../identity'
 import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Panel, Stat, Steps } from '../../../shared/ui'
 import { ReviewActions } from '../components/ReviewActions'
 import { useReview } from '../components/useReview'
 import { FILE, MAPPING } from '../fixtures'
+import { ImportarConectada } from './ImportarConectada'
 
+/** Con sesión contra el API; sin ella, la maqueta con datos ilustrativos. */
 export function WebImportarPage() {
+  const token = useSession().session?.token
+  return token ? <ImportarConectada key={token} token={token} /> : <WebImportarDemo />
+}
+
+function WebImportarDemo() {
   const review = useReview()
   const { counts } = review
   return (
