@@ -14,8 +14,12 @@ INTENCIONES = (
     ("metodos", ("metodo", "forma de pago", "formas de pago", " qr", "efectivo", "transferencia", "tarjeta")),
     ("caja", ("caja", "cobr", "cierre", "ingres")),
 )
-FUERA = ("utilidad", "ganancia", "proyec", "pronost", "borra", "elimina", "anula", "modifica", "cambia", "aprueba",
-         "paga la", "registra")
+FUERA = ("utilidad", "ganancia", "proyec", "pronost")  # por prefijo
+# Órdenes de escritura, como palabra completa: «anuladas» o «registrados» no lo son.
+ORDENES = tuple(
+    forma for verbo in ("borra", "elimina", "anula", "modifica", "cambia", "aprueba", "paga", "registra")
+    for forma in (verbo, verbo + "r")
+) + ("borre", "elimine", "anule", "modifique", "cambie", "apruebe", "pague", "registre")
 MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
          "noviembre", "diciembre")
 
@@ -28,7 +32,7 @@ def _plano(texto: str) -> str:
 def clasificar(pregunta: str) -> str | None:
     """Una de las cinco intenciones, o None si pide otra cosa (incluida cualquier escritura)."""
     texto = _plano(pregunta)
-    if any(f" {raiz}" in texto for raiz in FUERA):
+    if any(f" {raiz}" in texto for raiz in FUERA) or any(f" {orden} " in texto for orden in ORDENES):
         return None
     for intencion, claves in INTENCIONES:
         if any(clave in texto for clave in claves):

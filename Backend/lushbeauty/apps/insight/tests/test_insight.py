@@ -30,6 +30,10 @@ class PreguntasTests(SimpleTestCase):
         for pregunta, intencion in casos.items():
             self.assertEqual(clasificar(pregunta), intencion, pregunta)
 
+    def test_un_participio_no_es_una_orden(self):
+        self.assertEqual(clasificar("¿Cuántos cierres de caja registrados hay?"), "caja")
+        self.assertEqual(clasificar("alertas por ventas anuladas"), "anomalias")
+
     def test_lo_demas_queda_fuera(self):
         for pregunta in ("¿Cuál fue la utilidad neta?", "Borra la venta de ayer", "¿Qué opina del clima?",
                          "Haz una proyección de ventas"):
