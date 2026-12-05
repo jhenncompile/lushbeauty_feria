@@ -10,6 +10,6 @@
 
 **Invariantes de UI:** nada se guarda hasta confirmar; un descuento sin motivo exige elegir motivo para aceptarse; el resultado de cada decisión se dice con palabras. La comisión de la planilla no se importa: se recalcula.
 
-**Web conectada:** `api/importar.ts` y `pages/ImportarConectada.tsx`: cargar y mapear, retomar cargas, aceptar o rechazar filas y confirmar con aviso. La corrección manual es elegir servicio, método y especialista; los importes de la planilla no se editan.
+**Web conectada:** `api/importar.ts` y `pages/ImportarConectada.tsx`: cargar y mapear, retomar cargas, aceptar o rechazar filas y confirmar con aviso. La corrección manual es elegir servicio, método y especialista (también una para las filas que no la indican); los importes de la planilla no se editan.
 
 **Eventos:** no emite ni consume.

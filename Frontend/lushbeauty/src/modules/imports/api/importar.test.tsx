@@ -97,6 +97,20 @@ it('confirma tras avisar, con el método y la especialista elegidos', async () =
   expect(JSON.parse(String(llamada(fetch, '/confirmar/')?.[1]?.body))).toEqual({ metodo_pago: 'QR', especialistas: { Martita: 'e1' } })
 })
 
+it('ofrece especialista para las filas que no la indican y la envía', async () => {
+  const user = userEvent.setup()
+  const aceptada = revision([fila('2', { estado: 'ACEPTADA', servicio_id: 's1', sugerencia: null, datos_originales: { B: 'PEDI' } })])
+  const fetch = servidor(aceptada, (url) => (url.endsWith('/confirmar/')
+    ? json({ ...aceptada, estado: 'CONFIRMADA', ventas_creadas: 1 }) : undefined))
+  renderApp('/web/importar', ADMIN)
+  await user.click(await screen.findByRole('button', { name: 'Retomar ventas.xlsx' }))
+  await user.selectOptions(await screen.findByLabelText('Especialista para las filas que no la indican'), 'e1')
+  await user.click(screen.getByRole('button', { name: 'Confirmar importación' }))
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Crear ventas' }))
+  await waitFor(() => expect(llamada(fetch, '/confirmar/')).toBeDefined())
+  expect(JSON.parse(String(llamada(fetch, '/confirmar/')?.[1]?.body))).toEqual({ especialista_sin_nombre: 'e1' })
+})
+
 it('sin conexión no deja cargar ni retomar', async () => {
   servidor(revision([fila('2')]))
   renderApp('/web/importar', ADMIN, { online: false })

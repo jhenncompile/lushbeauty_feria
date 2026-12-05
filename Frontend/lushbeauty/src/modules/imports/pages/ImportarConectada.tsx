@@ -31,6 +31,7 @@ export function ImportarConectada({ token }: { token: string }) {
   const [revision, setRevision] = useState<Revision | null>(null)
   const [metodo, setMetodo] = useState('')
   const [asignadas, setAsignadas] = useState<Record<string, string>>({})
+  const [sinNombre, setSinNombre] = useState('')
   const [confirmando, setConfirmando] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [loadError, setLoadError] = useState(false)
@@ -73,10 +74,13 @@ export function ImportarConectada({ token }: { token: string }) {
     setHojas(null)
     setAsignadas({})
     setMetodo('')
+    setSinNombre('')
   }
 
   const disabled = busy || !online
   const desconocidas = revision ? sinReconocer(revision, especialistas) : []
+  const faltaEspecialista = !!revision?.filas.some((f) =>
+    f.estado !== 'RECHAZADA' && !f.venta_id && !f.datos_originales[revision.mapeo[f.hoja]?.especialista]?.trim())
   const porSugerencia = new Map<string, string[]>()
   for (const f of revision?.filas ?? []) {
     if (f.estado === 'PENDIENTE' && f.sugerencia && !f.observacion) {
@@ -168,6 +172,15 @@ export function ImportarConectada({ token }: { token: string }) {
                   {METODOS.map(([codigo, nombre]) => <option key={codigo} value={codigo}>{nombre}</option>)}
                 </select>
               </label>
+              {faltaEspecialista && (
+                <label className="lb-field">
+                  <span className="lb-field__label">Especialista para las filas que no la indican</span>
+                  <select className="sel" value={sinNombre} onChange={(event) => setSinNombre(event.target.value)}>
+                    <option value="">No asignar: quedan pendientes</option>
+                    {especialistas.filter((e) => e.activo).map((e) => <option key={e.id} value={e.id}>{e.nombre}</option>)}
+                  </select>
+                </label>
+              )}
               {desconocidas.map((nombre) => (
                 <label className="lb-field" key={nombre}>
                   <span className="lb-field__label">Especialista para «{nombre}»</span>
@@ -197,6 +210,7 @@ export function ImportarConectada({ token }: { token: string }) {
               void run(async () => {
                 const resultado = await api.confirmar(token, revision.id, {
                   ...(metodo && { metodo_pago: metodo }),
+                  ...(sinNombre && { especialista_sin_nombre: sinNombre }),
                   ...(Object.keys(especialistasElegidas).length && { especialistas: especialistasElegidas }),
                 })
                 setRevision(resultado)
