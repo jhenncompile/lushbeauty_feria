@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Button, Field, Panel, Tag } from '../../../shared/ui'
 import type { Decision, Demanda, Matriz, Pesos } from '../api/decisiones'
 import { aFraccion, aPorcentaje, CRITERIOS, porcentaje } from '../presentacion'
+import { GraficoSensibilidad } from './GraficoSensibilidad'
 
 export function MatrizDecision({ decision, matriz, propuesta, demanda, disabled, onWeights, onDemand }: {
   decision: Decision
@@ -50,7 +51,12 @@ export function MatrizDecision({ decision, matriz, propuesta, demanda, disabled,
             {CRITERIOS.map(([criterio, nombre]) => (
               <tr key={criterio}>
                 <td>{nombre} · {porcentaje(matriz.pesos[criterio])}</td>
-                {decision.escenarios.map((e) => <td key={e.id}>{Number(e[`puntaje_${criterio}`])}</td>)}
+                {decision.escenarios.map((e) => (
+                  <td key={e.id}>
+                    {Number(e[`puntaje_${criterio}`])}
+                    {e.justificaciones?.[criterio] && <p className="t-caption">{e.justificaciones[criterio]}</p>}
+                  </td>
+                ))}
               </tr>
             ))}
             <tr className="is-total">
@@ -68,6 +74,9 @@ export function MatrizDecision({ decision, matriz, propuesta, demanda, disabled,
         <div className="stack">
           <p className="eyebrow">Sensibilidad al peso de contribución</p>
           {matriz.sensibilidad_pesos.no_disponible && <p>{matriz.sensibilidad_pesos.no_disponible}</p>}
+          {matriz.sensibilidad_pesos.tramos && (
+            <GraficoSensibilidad tramos={matriz.sensibilidad_pesos.tramos} actual={matriz.pesos.contribucion} />
+          )}
           {matriz.sensibilidad_pesos.tramos?.map((t) => (
             <div className="line" key={t.desde}>
               <div>

@@ -92,6 +92,17 @@ class EscenariosApiTests(TestCase):
                          (None, None, "INSUFICIENTE", ["costo_materiales"]))
         self.assertEqual(r.json()["escenarios"][1]["resultados"]["evidencia"], "COMPLETA")
 
+    def test_cada_puntaje_admite_una_justificacion_opcional(self):
+        creada = self.crear([
+            escenario("A", justificaciones={"liquidez": "  La mayoría paga por QR.  ", "riesgo": "  "}),
+            escenario("B"), escenario("C"),
+        ]).json()
+        a, b = creada["escenarios"][:2]
+        self.assertEqual((a["justificaciones"], b["justificaciones"]), ({"liquidez": "La mayoría paga por QR."}, {}))
+        for mala in ({"precio": "no es un criterio"}, {"riesgo": "x" * 301}):
+            respuesta = self.crear([escenario("A", justificaciones=mala), escenario("B"), escenario("C")])
+            self.assertEqual(respuesta.status_code, 400)
+
     def test_agrega_y_edita_un_escenario(self):
         decision = self.crear().json()
         base = f"{URL}{decision['id']}/escenarios/"

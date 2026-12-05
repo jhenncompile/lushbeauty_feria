@@ -85,6 +85,32 @@ it('compara los escenarios del servidor y no inventa la contribución que falta'
   expect(fetch.mock.calls.every(([, init]) => (init?.headers as Record<string, string>).Authorization === 'Bearer tok')).toBe(true)
 })
 
+it('muestra la sensibilidad en un gráfico y las justificaciones junto al puntaje', async () => {
+  const user = userEvent.setup()
+  const conTexto = { ...DECISION, escenarios: [{ ...DECISION.escenarios[0], justificaciones: { liquidez: 'La mayoría paga por QR.' } }, ...DECISION.escenarios.slice(1)] }
+  const fetch = servidor((url, init) => (url.includes('/decisiones/d1/') && !url.includes('/matriz/') && !url.endsWith('/recomendacion/') && !init?.method
+    ? json(conTexto) : undefined))
+  renderApp('/web/decisiones', ADMIN)
+  await abrir(user)
+  const matriz = await screen.findByRole('table', { name: 'Matriz multicriterio' })
+  expect(within(matriz).getByText('La mayoría paga por QR.')).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: 'A es preferida con peso de contribución de 0 % a 69 %' })).toBeInTheDocument()
+  expect(fetch).toHaveBeenCalled()
+})
+
+it('envía la justificación escrita al editar un escenario', async () => {
+  const user = userEvent.setup()
+  const fetch = servidor((_url, init) => (init?.method === 'PUT' ? json(DECISION) : undefined))
+  renderApp('/web/decisiones', ADMIN)
+  await abrir(user)
+  await user.click(await screen.findByRole('button', { name: 'Editar A' }))
+  await user.type(screen.getByLabelText('Justificación de riesgo (opcional)'), 'Ya se probó en marzo.')
+  await user.click(screen.getByRole('button', { name: 'Guardar escenario' }))
+  await waitFor(() => expect(fetch.mock.calls.some(([, init]) => init?.method === 'PUT')).toBe(true))
+  const envio = fetch.mock.calls.find(([, init]) => init?.method === 'PUT')
+  expect(JSON.parse(String(envio?.[1]?.body)).justificaciones).toEqual({ riesgo: 'Ya se probó en marzo.' })
+})
+
 it('genera la recomendación y aprueba solo tras confirmar', async () => {
   const user = userEvent.setup()
   const fetch = servidor((url) => (url.endsWith('/aprobar/') ? json({}) : undefined))

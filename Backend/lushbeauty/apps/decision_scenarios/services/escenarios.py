@@ -17,7 +17,8 @@ CAMPOS = ["nombre", *PARAMETROS, *PUNTAJES]
 
 
 def _nuevo(decision, datos) -> Escenario:
-    return Escenario(salon_id=decision.salon_id, decision=decision, **{c: datos[c] for c in CAMPOS})
+    return Escenario(salon_id=decision.salon_id, decision=decision, **{c: datos[c] for c in CAMPOS},
+                     justificaciones=datos.get("justificaciones", {}))
 
 
 def crear_decision(*, servicio_id, tipo: str, titulo: str, supuestos: str, escenarios: list[dict]):
@@ -73,7 +74,8 @@ def editar_escenario(decision_id, escenario_id, datos: dict):
         validar_conjunto([*otros, datos["nombre"]])
         for campo in CAMPOS:
             setattr(escenario, campo, datos[campo])
-        escenario.save(update_fields=CAMPOS)
+        escenario.justificaciones = datos.get("justificaciones", {})
+        escenario.save(update_fields=[*CAMPOS, "justificaciones"])
         _anular_recomendacion(decision)
     return comparar(decision_id)
 
@@ -158,6 +160,7 @@ def comparar(decision_id, *, referencia_id=None) -> dict:
             "id": str(e.id), "nombre": e.nombre,
             **{c: _texto(getattr(e, c)) for c in [*PARAMETROS, *PUNTAJES]},
             "cantidad_supuesta": e.cantidad_supuesta,
+            "justificaciones": e.justificaciones,
             "resultados": _resultados(e),
             "registro": _registro(trazas.get(e.id, Registro())),
         }
