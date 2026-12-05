@@ -6,7 +6,7 @@ from rest_framework.views import APIView
 from apps.catalog.api import serializers as ser
 from apps.catalog.domain.validacion import ErrorDeCatalogo
 from apps.catalog.persistence.models import Cliente, Especialista, Servicio
-from apps.catalog.services import gestion
+from apps.catalog.services import costos, gestion
 from apps.identity.contracts import TienePermiso, permisos_de
 
 GESTION = "CATALOGO_GESTIONAR"
@@ -56,6 +56,26 @@ class ServicioDetalleView(APIView):
         if servicio is None:
             return Response({"detail": "No encontrado."}, status=404)
         return Response(ser.servicio_salida(servicio, gestor=True))
+
+
+class CostosView(APIView):
+    permission_classes = [IsAuthenticated, TienePermiso]
+    permiso_requerido = GESTION  # el costo de materiales es sensible
+
+    def get(self, request, servicio_id):
+        servicio = Servicio.objects.filter(id=servicio_id).first()
+        if servicio is None:
+            return Response({"detail": "No encontrado."}, status=404)
+        return Response(costos.historial(servicio))
+
+    def post(self, request, servicio_id):
+        datos = ser.CostoEntrada(data=request.data)
+        datos.is_valid(raise_exception=True)
+        servicio = Servicio.objects.filter(id=servicio_id).first()
+        if servicio is None:
+            return Response({"detail": "No encontrado."}, status=404)
+        costos.registrar(servicio, **datos.validated_data)
+        return Response(costos.historial(servicio), status=201)
 
 
 class EspecialistasView(APIView):

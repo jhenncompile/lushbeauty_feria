@@ -16,7 +16,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 3 | [F05 pwa-offline-sync](F05-pwa-offline-sync.md) | T1–T5 implementadas; falta teléfono físico (T6) | Alta |
 | 3 | [F06 importador-excel](F06-importador-excel.md) | T1, T2, T4–T7 implementadas; T3 parcial (faltan reglas de combos) | Alta |
 | 3-4 | [F07 dashboard-financiero](F07-dashboard-financiero.md) | T1–T4 implementadas; web conectada | Alta |
-| 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1 parcial; T2–T6 implementadas (API y web); decisiones 3 y 13 | Protegida (ciclo DSS) |
+| 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1–T6 implementadas; faltan costos reales (decisión 3) | Protegida (ciclo DSS) |
 | 5 | [F09 dss-matriz-sensibilidad](F09-dss-matriz-sensibilidad.md) | T1–T4 implementadas; decisión 4 | Protegida (ciclo DSS) |
 | 6 | [F10 dss-recomendacion-decisiones](F10-dss-recomendacion-decisiones.md) | T1–T7 implementadas (API, web y casos demo) | Protegida (ciclo DSS) |
 | 6-7 | [F11 lush-insight](F11-lush-insight.md) | T1–T5 implementadas sin IA externa (reglas); T6 no aplica | Recortable |
@@ -34,8 +34,8 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 
 **Mobile Flutter (réplica de las vistas de especialista, decisión «ambas»)**: implementadas con datos sintéticos en `Mobile/lushbeauty`: ingreso, Hoy, registrar/descuento/guardado, sincronización, Mi liquidación y cierre de caja. Ver `Mobile/lushbeauty/DESIGN.md`.
 
-**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1, T2 · F06-T1, T2, T4–T6 · F07-T1/T2 · F08-T2..T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3 · F13-T1, T2, T5.
-**Backend parcial**: F06-T3 (duplicados; faltan combos) · F08-T1 (falta vigencia del costo).
+**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1, T2 · F06-T1, T2, T4–T6 · F07-T1/T2 · F08-T1..T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3 · F13-T1, T2, T5.
+**Backend parcial**: F06-T3 (duplicados; faltan combos).
 **Backend pendiente**: F12-T5 · F13-T4 (probar en n8n).
 
 **Transversal**: hecho F00-T1/T6, F14-T1..T4 (seguridad, demo, restauración e informe de casos), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F05-T6 · F13-T4 (probar en n8n) · F14-T5/T6 (requieren personas).
@@ -108,7 +108,7 @@ DSS-08 (proyección de caja) · DSS-09 (optimización de capacidad) · DSS-10 (p
 10. ~~Dónde guardar la causa de un conflicto de sincronización~~ **Cerrada: en el servidor** (tabla `incidencia_sync`, visible en `/web/ventas`) → F05-T2.
 11. ~~Aliases aprendidos~~ **Cerrada (2026-12-05): solo sugerir** a partir de filas aceptadas → F06-T2.
 12. ~~Pago de ventas importadas sin método~~ **Cerrada: lo elige la administradora al confirmar** y queda registrado → F06-T5.
-13. Costos de materiales con vigencia y fuente: ¿tabla nueva o solo costo actual + snapshot? → F08-T1.
+13. ~~Costos de materiales con vigencia y fuente~~ **Cerrada: historial en `catalog` (`costo_material`)** → F08-T1.
 14. ~~Estructura de la recomendación~~ **Cerrada: `jsonb`** en `decision.recomendacion` → F10-T1.
 15. ~~Estados de alerta~~ **Cerrada: bastan PENDIENTE y REVISADA** → F12-T3.
 16. ~~Proveedor de IA para Insight~~ **Cerrada: sin IA externa** (reglas y plantillas) → F11.
