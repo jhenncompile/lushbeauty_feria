@@ -21,6 +21,7 @@ Admite 2000 filas por carga y rechaza el archivo completo si las supera. El mism
 - `POST /api/v1/importaciones/{id}/filas/` `{filas, estado, servicio_id?, motivo?}`: aceptar exige servicio activo y rechazar exige motivo.
 - `POST /api/v1/importaciones/{id}/confirmar/` `{metodo_pago?, especialistas?: {texto: id}}`: crea una venta (`IMPORTACION`) por fila aceptada, en una transacción; el id de la fila es la clave de idempotencia. La comisión la calcula la regla vigente (la columna de comisión de la planilla se ignora). La clienta no se importa.
 - Una fila vuelve a `PENDIENTE` con su causa si: no se reconoce la especialista, la fecha falta o es futura, un importe no se entiende, **el monto no es el precio actual del catálogo menos el descuento**, falta el método de pago, o `sales` rechaza la venta (p. ej. sin regla de comisión en esa fecha).
+- `GET /api/v1/importaciones/` lista las 50 cargas más recientes para retomarlas.
 - La importación pasa a `CONFIRMADA` cuando no quedan filas pendientes.
 
 Contrato: `proponer_mapeo`, `registrar_revision`, `obtener_revision`, `revisar_filas` y `confirmar`. Usa los contratos de `catalog`, `sales` y `audit`. Tablas propias: `importacion` y `fila_importacion`, con RLS y auditoría; `servicio_id`, `venta_id` y `usuario_id` son referencias por ID.
