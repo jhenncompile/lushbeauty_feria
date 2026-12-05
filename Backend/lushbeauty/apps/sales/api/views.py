@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 
 from apps.identity.contracts import TienePermiso
 from apps.sales.api import serializers as ser
-from apps.sales.services import anular, consultas, registrar
+from apps.sales.services import anular, consultas, incidencias, registrar
 from apps.sales.services.errores import VentaRechazada
 
 
@@ -32,9 +32,20 @@ class VentasView(APIView):
                 pagos=[registrar.PagoEntrada(**pago) for pago in d["pagos"]],
             )
         except VentaRechazada as error:
+            if d["origen"] == "PWA_OFFLINE":  # la venta se hizo: la administradora debe enterarse del rechazo
+                incidencias.anotar(uuid_cliente=d["uuid_cliente"], usuario=request.user, error=error,
+                                   fecha_servicio=d.get("fecha_servicio"))
             return _rechazo(error)
         venta = consultas.obtener_venta(venta.id)
         return Response(ser.venta_salida(venta), status=201 if creada else 200)
+
+
+class ConflictosView(APIView):
+    permission_classes = [IsAuthenticated, TienePermiso]
+    permiso_requerido = "VENTA_ANULAR"  # quien revisa y corrige ventas
+
+    def get(self, request):
+        return Response(incidencias.listar())
 
 
 class VentaDetalleView(APIView):

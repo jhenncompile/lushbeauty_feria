@@ -121,3 +121,25 @@ class Pago(models.Model):
     class Meta:
         db_table = "pago"
         constraints = [models.CheckConstraint(condition=Q(monto__gt=0), name="ck_pago_01")]
+
+
+class IncidenciaSync(models.Model):
+    """Último rechazo del servidor a una venta registrada sin conexión (F05-T2). No es un hecho contable.
+
+    No guarda el cuerpo de la venta; se considera resuelta si luego existe la venta con esa clave.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    salon_id = models.UUIDField()
+    uuid_cliente = models.UUIDField()
+    registrado_por = models.UUIDField()
+    codigo = models.CharField(max_length=40)
+    causa = models.CharField(max_length=250)
+    fecha_servicio = models.DateTimeField(null=True, blank=True)
+    ocurrida_en = models.DateTimeField(default=timezone.now)
+
+    objects = SalonScopedManager()
+
+    class Meta:
+        db_table = "incidencia_sync"
+        constraints = [models.UniqueConstraint(fields=["salon_id", "uuid_cliente"], name="uq_incidencia_sync")]
