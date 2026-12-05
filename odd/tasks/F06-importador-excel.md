@@ -34,5 +34,7 @@ T1 y T7: se observó el RED con seis respuestas 404 antes de habilitar la ruta. 
 
 T4 y duplicados de T3 (`feat/f06-trazabilidad-filas`): RED observado (las pruebas nuevas fallaron con 404) antes de la implementación. Pruebas: estado y causa por fila, duplicado del fixture, hojas omitidas, archivo repetido (409), aislamiento por salón, permiso, mapeos inválidos sin guardado y límite de filas. No verificado: la CI en GitHub ni la pantalla web contra estos endpoints.
 
+2026-12-05 (`feat/f06-especialista-al-confirmar`): la administradora elige la especialista de las filas que no la indican (decisión del usuario); RED y GREEN en API y web.
+
 ## Siguiente paso
-Preguntar: especialista para filas que no la indican, ventas históricas a otro precio y reglas de combos (T3).
+Preguntar: ventas históricas a otro precio y reglas de combos (T3).
