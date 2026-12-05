@@ -78,10 +78,10 @@ Proyección de caja (DSS-08), optimización de capacidad (DSS-09), pronósticos 
 
 Estas las define la administradora. Si una tarea depende de alguna, **pregunta**:
 
-1. Redondeo de moneda.
+1. ~~Redondeo de moneda.~~ Al centavo, mitad hacia arriba (2026-12-05).
 2. Base de comisión: precio de lista o importe neto (el documento usa lista solo como ejemplo).
-3. Costos variables de materiales por servicio.
-4. Pesos de la matriz multicriterio (los del documento son de ejemplo).
+3. Costos variables de materiales por servicio (de ejemplo hasta cargar los reales).
+4. ~~Pesos de la matriz multicriterio.~~ 40/25/20/15, ajustables por decisión (2026-12-05).
 5. Fecha real de la feria.
 6. Día de corte semanal y política de propinas.
 

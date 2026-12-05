@@ -13,7 +13,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 2 | [F02 comisiones-versionadas](F02-comisiones-versionadas.md) | T1–T4 implementadas; historial y publicación de versiones verificados contra el API | Protegida |
 | 2 | [F03 liquidacion-semanal](F03-liquidacion-semanal.md) | T1–T7 implementadas; administración y PWA conectadas, fichas C.1/C.2 disponibles; pendiente el piloto | Protegida |
 | 2 | [F04 cierre-caja](F04-cierre-caja.md) | T1–T4 implementadas; conteo y aprobación por método con historial verificado | Protegida |
-| 3 | [F05 pwa-offline-sync](F05-pwa-offline-sync.md) | T1–T5 implementadas; falta teléfono físico (T6) | Alta |
+| 3 | [F05 pwa-offline-sync](F05-pwa-offline-sync.md) | T1–T6 hechas (teléfono por USB) | Alta |
 | 3 | [F06 importador-excel](F06-importador-excel.md) | T1–T7 implementadas | Alta |
 | 3-4 | [F07 dashboard-financiero](F07-dashboard-financiero.md) | T1–T4 implementadas; web conectada | Alta |
 | 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1–T6 implementadas; faltan costos reales (decisión 3) | Protegida (ciclo DSS) |
@@ -37,7 +37,7 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 **Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1, T2 · F06-T1..T6 · F07-T1/T2 · F08-T1..T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3 · F13-T1, T2, T5.
 **Backend pendiente**: F12-T5 · F13-T4 (probar en n8n).
 
-**Transversal**: hecho F00-T1/T6, F14-T1..T4 (seguridad, demo, restauración e informe de casos), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F05-T6 · F13-T4 (probar en n8n) · F14-T5/T6 (requieren personas).
+**Transversal**: hecho F00-T1/T6, F14-T1..T4 (seguridad, demo, restauración e informe de casos), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F13-T4 (probar en n8n) · F14-T5/T6 (requieren personas).
 
 **Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres, ciclo de decisiones (escenarios, matriz, recomendación, aprobación y seguimiento), importación de planillas, panel financiero, alertas y consultas de Insight y estado de los avisos. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
 
@@ -95,14 +95,14 @@ El esquema ya implementa varias reglas en la base (RLS, auditoría por trigger, 
 DSS-08 (proyección de caja) · DSS-09 (optimización de capacidad) · DSS-10 (pronósticos ML) · React Native/Expo · agenda · inventario · WhatsApp oficial · aliases aprendidos del historial.
 
 ## Decisiones abiertas que bloquean tasks (validar con la administradora)
-1. Redondeo de moneda (RN-03) → F01.
+1. ~~Redondeo de moneda (RN-03)~~ **Cerrada (2026-12-05): al centavo, mitad hacia arriba** → F01.
 2. ~~Base de comisión~~ Resuelta técnicamente **por regla** (cada versión elige lista o neto); la administradora debe confirmar cuál usar → F02.
-3. Costos variables de materiales por servicio → F08.
-4. Pesos de la matriz multicriterio → F09.
-5. Fecha real de la feria, para revisar el plan de 8 semanas → todo el calendario.
+3. Costos de materiales por servicio: **por ahora de ejemplo** (2026-12-05); la administradora debe cargar los reales en `/web/catalogo` → F08.
+4. ~~Pesos de la matriz multicriterio~~ **Cerrada (2026-12-05): 40/25/20/15** (contribución, liquidez, riesgo, facilidad), ajustables por decisión → F09.
+5. Fecha real de la feria: **aún sin definir** (2026-12-05) → todo el calendario.
 6. ~~Día de corte semanal y política de propinas~~ **Adoptada como valor inicial**: semana lunes–domingo (configurable por salón) y propina 100 % de la especialista; la administradora debe confirmarla, y confirmar si el sueldo fijo es semanal → F03.
 7. ~~**Esquema único vs. módulos**~~ **Cerrada: migraciones por módulo** (sin FK entre módulos; `db/…sql` es la referencia). Texto original: `db/…sql` tiene unas 60 claves foráneas compuestas entre tablas de lo que serían módulos distintos (p. ej. `linea_venta` → `servicio`, `especialista`, `regla_comision`, `liquidacion`), y la tabla `decision` es compartida por F08, F09 y F10. `AGENTS.md` regla 2 prohíbe FK entre módulos. Hay que decidir: relajar la regla (misma BD, FK dentro de ella, módulos que hablan por servicios) o rediseñar el esquema. Afecta F00-T7 y a toda la estructura de `persistence/`.
-8. Umbral de descuento sin aprobación y registro de quién lo aprueba (el esquema solo tiene el tope de 50 %) → F01-T2.
+8. ~~Umbral de descuento~~ **Cerrada (2026-12-05): requiere aprobación sobre 10 %**; máximo del salón 50 % → F01-T2.
 9. ~~Eventos de cierre de caja~~ **Cerrada: un evento por método aprobado, nombre `cierre_caja.aprobado`** (entidad = id del cierre) → F04-T3, F13.
 10. ~~Dónde guardar la causa de un conflicto de sincronización~~ **Cerrada: en el servidor** (tabla `incidencia_sync`, visible en `/web/ventas`) → F05-T2.
 11. ~~Aliases aprendidos~~ **Cerrada (2026-12-05): solo sugerir** a partir de filas aceptadas → F06-T2.
