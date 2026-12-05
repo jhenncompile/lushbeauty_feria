@@ -1,3 +1,4 @@
+import { useSession } from '../../identity'
 import { formatBs } from '../../../shared/money'
 import { WebScreen } from '../../../shared/layout'
 import { Button, Tag } from '../../../shared/ui'
@@ -6,6 +7,7 @@ import { AssumptionList } from '../components/Recommendation'
 import { recommendation } from '../domain/recommendation'
 import { Scenario } from '../components/Scenario'
 import { CONTRIBUTIONS, DECISIONS } from '../fixtures'
+import { DecisionesConectada } from './DecisionesConectada'
 
 function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
@@ -16,7 +18,13 @@ function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
   )
 }
 
+/** Con sesión contra el API; sin ella, la maqueta con datos ilustrativos. */
 export function WebDecisionesPage() {
+  const token = useSession().session?.token
+  return token ? <DecisionesConectada key={token} token={token} /> : <WebDecisionesDemo />
+}
+
+function WebDecisionesDemo() {
   const { headline, reason } = recommendation()
   return (
     <WebScreen>
