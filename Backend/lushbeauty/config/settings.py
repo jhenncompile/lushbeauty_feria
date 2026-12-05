@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.commissions",
     "apps.cashier",
     "apps.analytics",
+    "apps.criteria_evaluation",
     "apps.decision_scenarios",
     "apps.financial_models",
     "apps.imports",
