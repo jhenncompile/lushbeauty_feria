@@ -30,6 +30,8 @@ T6 (`feat/f06-web-importar`): pruebas del cliente con respuestas simuladas (escr
 
 T2 y T5 (`feat/f06-alias-confirmacion`, 2026-12-05): RED observado; pruebas de CP-05, equivalencias, idempotencia, método elegido, filas no convertibles, fallo a mitad sin estado parcial y permisos. No verificado: CI en GitHub, confirmación concurrente y una planilla real. Límite: no se importan ventas cuyo monto difiera del precio actual del catálogo.
 
+Precios anteriores (`feat/f06-precio-historico`, 2026-12-05, decisión de la usuaria «aceptar confirmando»): las filas que la administradora marca se registran con el precio de la planilla, con observación y auditoría; el resto sigue igual. RED y GREEN en API y web. No visto en un navegador real. Este cambio levanta el límite anterior.
+
 T1 y T7: se observó el RED con seis respuestas 404 antes de habilitar la ruta. La suite Django pasó 306 pruebas con PostgreSQL 17 y cuentas sintéticas. Las pruebas de previsualización verifican las dos hojas del fixture, los encabezados ambiguos, los archivos inválidos o vacíos y el acceso con tokens de administradora y especialista. La detección se limita a las primeras 20 filas de cada hoja.
 
 T4 y duplicados de T3 (`feat/f06-trazabilidad-filas`): RED observado (las pruebas nuevas fallaron con 404) antes de la implementación. Pruebas: estado y causa por fila, duplicado del fixture, hojas omitidas, archivo repetido (409), aislamiento por salón, permiso, mapeos inválidos sin guardado y límite de filas. No verificado: la CI en GitHub ni la pantalla web contra estos endpoints.
@@ -37,4 +39,4 @@ T4 y duplicados de T3 (`feat/f06-trazabilidad-filas`): RED observado (las prueba
 2026-12-05 (`feat/f06-especialista-al-confirmar`): la administradora elige la especialista de las filas que no la indican (decisión del usuario); RED y GREEN en API y web.
 
 ## Siguiente paso
-Preguntar: ventas históricas a otro precio y reglas de combos (T3).
+T3: dividir las filas de combo al revisarlas y sugerir la división aprendida.

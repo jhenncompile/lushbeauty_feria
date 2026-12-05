@@ -58,7 +58,7 @@ def revisar_filas(importacion_id, fila_ids, *, estado, servicio_id=None, motivo=
     return obtener_revision(importacion.id)
 
 
-def _venta_de(fila, columnas, *, metodo_elegido, especialistas, sin_nombre):
+def _venta_de(fila, columnas, *, metodo_elegido, especialistas, sin_nombre, con_precio_de_planilla):
     """Traduce una fila a los datos de una venta, o explica por qué no se puede."""
     celda = lambda campo: fila.datos_originales.get(columnas.get(campo, ""), "").strip()
     servicio = catalogo.obtener_servicio(fila.servicio_id)
@@ -76,10 +76,13 @@ def _venta_de(fila, columnas, *, metodo_elegido, especialistas, sin_nombre):
     propina = leer_monto(celda("propina")) if celda("propina") else Decimal("0.00")
     if monto is None or descuento is None or propina is None:
         raise FilaNoConvertible("Un importe falta o no se entiende.")
+    historico = None
     if monto != servicio.precio_lista - descuento:
-        raise FilaNoConvertible(
-            f"El monto no coincide con el precio del catálogo ({servicio.precio_lista}) menos el descuento."
-        )
+        if not con_precio_de_planilla:
+            raise FilaNoConvertible(
+                f"El monto no coincide con el precio del catálogo ({servicio.precio_lista}) menos el descuento."
+            )
+        historico = monto + descuento
     escrito = celda("metodo_pago")
     metodo = leer_metodo(escrito) if escrito else metodo_elegido
     if metodo is None:
@@ -87,14 +90,15 @@ def _venta_de(fila, columnas, *, metodo_elegido, especialistas, sin_nombre):
     linea = ventas.LineaEntrada(
         servicio_id=servicio.id, especialista_id=especialista, descuento=descuento,
         motivo_descuento=MOTIVO_DESCUENTO if descuento else None, propina=propina,
-        metodo_propina=metodo if propina else None,
+        metodo_propina=metodo if propina else None, precio_historico=historico,
     )
     momento = timezone.make_aware(datetime.combine(fecha, time(12)))
-    return linea, ventas.PagoEntrada(metodo, monto), momento, None if escrito else metodo, not nombre
+    return linea, ventas.PagoEntrada(metodo, monto), momento, None if escrito else metodo, not nombre, historico
 
 
 @transaction.atomic
-def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None, especialista_sin_nombre=None):
+def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None, especialista_sin_nombre=None,
+              precio_de_planilla=()):
     """Convierte en ventas las filas aceptadas. Las que no se pueden convertir vuelven a pendiente
     con su causa. Un error inesperado deshace todo."""
     importacion = _importacion_bloqueada(importacion_id)
@@ -113,13 +117,14 @@ def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None, 
             raise RevisionRechazada("especialista", "La especialista elegida no existe o está inactiva.")
         nombre_elegida = elegida.nombre
 
-    creadas, con_metodo_elegido, con_especialista_elegida = 0, [], []
+    creadas, con_metodo_elegido, con_especialista_elegida, con_precio_anterior = 0, [], [], []
+    marcadas = set(precio_de_planilla)
     pendientes = importacion.filas.filter(estado="ACEPTADA", venta_id__isnull=True).order_by("hoja", "numero_fila")
     for fila in pendientes:
         try:
-            linea, pago, momento, elegido, sin_nombre = _venta_de(
+            linea, pago, momento, elegido, sin_nombre, historico = _venta_de(
                 fila, importacion.mapeo.get(fila.hoja, {}), metodo_elegido=metodo_pago, especialistas=conocidas,
-                sin_nombre=especialista_sin_nombre,
+                sin_nombre=especialista_sin_nombre, con_precio_de_planilla=fila.id in marcadas,
             )
             venta, _ = ventas.registrar_venta(
                 uuid_cliente=fila.id, cliente_id=None, fecha_servicio=momento, lineas=[linea], pagos=[pago],
@@ -130,6 +135,9 @@ def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None, 
         else:
             fila.venta_id, creadas = venta.id, creadas + 1
             notas = []
+            if historico is not None:
+                notas.append(f"Importada con el precio de la planilla ({historico:.2f}).")
+                con_precio_anterior.append({"fila": fila.numero_fila, "precio": str(historico)})
             if sin_nombre:
                 notas.append(f"Especialista elegida al confirmar: {nombre_elegida}.")
                 con_especialista_elegida.append(fila.numero_fila)
@@ -147,5 +155,6 @@ def confirmar(importacion_id, *, usuario, metodo_pago=None, especialistas=None, 
         "ventas_creadas": creadas, "metodo_elegido": metodo_pago, "filas_con_metodo_elegido": con_metodo_elegido,
         "especialista_elegida": str(especialista_sin_nombre) if especialista_sin_nombre else None,
         "filas_con_especialista_elegida": con_especialista_elegida,
+        "filas_con_precio_de_planilla": con_precio_anterior,
     })
     return {**obtener_revision(importacion.id), "ventas_creadas": creadas}
