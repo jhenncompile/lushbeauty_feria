@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.commissions",
     "apps.cashier",
     "apps.analytics",
+    "apps.decision_scenarios",
     "apps.financial_models",
     "apps.imports",
     "apps.notifications",
@@ -56,6 +57,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 MIGRATION_MODULES = {
     "audit": "apps.audit.persistence.migrations",
     "identity": "apps.identity.persistence.migrations",
+    "decision_scenarios": "apps.decision_scenarios.persistence.migrations",
     "imports": "apps.imports.persistence.migrations",
     "catalog": "apps.catalog.persistence.migrations",
     "commissions": "apps.commissions.persistence.migrations",
