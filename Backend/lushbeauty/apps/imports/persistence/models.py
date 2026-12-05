@@ -18,6 +18,8 @@ class Importacion(models.Model):
     nombre_archivo = models.CharField(max_length=200)
     hash_archivo = models.CharField(max_length=64)
     estado = models.CharField(max_length=12, default="EN_REVISION")
+    # {hoja: {campo: letra}} que confirmó la administradora; hace falta para leer las filas al confirmar.
+    mapeo = models.JSONField(default=dict)
     cargada_en = models.DateTimeField(db_default=Now(), editable=False)
 
     objects = SalonScopedManager()

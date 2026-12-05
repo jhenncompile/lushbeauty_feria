@@ -6,11 +6,15 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.identity.contracts import TienePermiso
+from apps.sales.contracts import METODOS_PAGO
 from apps.imports.contracts import (
     MAX_ARCHIVO_BYTES,
     ArchivoRepetido,
     PlanillaInvalida,
+    RevisionRechazada,
+    confirmar,
     obtener_revision,
+    revisar_filas,
     proponer_mapeo,
     registrar_revision,
 )
@@ -86,3 +90,43 @@ class RevisionView(APIView):
         if revision is None:
             raise NotFound("La importación no existe.")
         return Response(revision)
+
+
+class FilasEntrada(serializers.Serializer):
+    filas = serializers.ListField(child=serializers.UUIDField(), min_length=1, max_length=2000)
+    estado = serializers.ChoiceField(choices=["ACEPTADA", "RECHAZADA", "PENDIENTE"])
+    servicio_id = serializers.UUIDField(required=False, allow_null=True)
+    motivo = serializers.CharField(required=False, allow_blank=True, max_length=250)
+
+
+class ConfirmacionEntrada(serializers.Serializer):
+    metodo_pago = serializers.ChoiceField(choices=sorted(METODOS_PAGO), required=False, allow_null=True)
+    especialistas = serializers.DictField(child=serializers.UUIDField(), required=False)
+
+
+def _responder(accion):
+    try:
+        return Response(accion())
+    except RevisionRechazada as error:
+        return Response({"detail": error.mensaje, "codigo": error.codigo}, status=error.estado)
+
+
+class FilasView(APIView):
+    permission_classes = [IsAuthenticated, TienePermiso]
+    permiso_requerido = "IMPORTACION_GESTIONAR"
+
+    def post(self, request, importacion_id):
+        entrada = FilasEntrada(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        datos = dict(entrada.validated_data)
+        return _responder(lambda: revisar_filas(importacion_id, datos.pop("filas"), **datos))
+
+
+class ConfirmacionView(APIView):
+    permission_classes = [IsAuthenticated, TienePermiso]
+    permiso_requerido = "IMPORTACION_GESTIONAR"
+
+    def post(self, request, importacion_id):
+        entrada = ConfirmacionEntrada(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        return _responder(lambda: confirmar(importacion_id, usuario=request.user, **entrada.validated_data))

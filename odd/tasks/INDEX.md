@@ -14,7 +14,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 2 | [F03 liquidacion-semanal](F03-liquidacion-semanal.md) | T1–T7 implementadas; administración y PWA conectadas, fichas C.1/C.2 disponibles; pendiente el piloto | Protegida |
 | 2 | [F04 cierre-caja](F04-cierre-caja.md) | T1–T4 implementadas; conteo y aprobación por método con historial verificado | Protegida |
 | 3 | [F05 pwa-offline-sync](F05-pwa-offline-sync.md) | T1 y T3–T5 verificadas; T2 parcial (decisión 10), T6 pendiente en teléfono físico | Alta |
-| 3 | [F06 importador-excel](F06-importador-excel.md) | T1, T4 y T7 implementadas (mapeo, trazabilidad por fila y planilla sintética); T3 parcial (faltan reglas de combos); T6 en maqueta; decisiones 11 y 12 abiertas | Alta |
+| 3 | [F06 importador-excel](F06-importador-excel.md) | T1, T2, T4, T5 y T7 implementadas; T3 parcial (faltan reglas de combos); T6 en maqueta | Alta |
 | 3-4 | [F07 dashboard-financiero](F07-dashboard-financiero.md) | Backend T1/T2 hecho; UI T3/T4 maqueta | Alta |
 | 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1 parcial; T2–T6 implementadas (API y web); decisiones 3 y 13 | Protegida (ciclo DSS) |
 | 5 | [F09 dss-matriz-sensibilidad](F09-dss-matriz-sensibilidad.md) | T1–T3 implementadas; T4 parcial (web sin gráfico de sensibilidad); decisión 4 | Protegida (ciclo DSS) |
@@ -34,9 +34,9 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 
 **Mobile Flutter (réplica de las vistas de especialista, decisión «ambas»)**: implementadas con datos sintéticos en `Mobile/lushbeauty`: ingreso, Hoy, registrar/descuento/guardado, sincronización, Mi liquidación y cierre de caja. Ver `Mobile/lushbeauty/DESIGN.md`.
 
-**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1 · F06-T1, T4 · F07-T1/T2 · F08-T2..T4 · F09-T1..T3 · F10-T1..T4 · F13-T1, T2.
+**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1 · F06-T1, T2, T4, T5 · F07-T1/T2 · F08-T2..T4 · F09-T1..T3 · F10-T1..T4 · F13-T1, T2.
 **Backend parcial**: F05-T2 (detecta conflictos; pendiente persistir la causa en el servidor) · F06-T3 (duplicados; faltan combos) · F08-T1 (falta vigencia del costo).
-**Backend pendiente**: F06-T2, T5 · F11-T1..T4 · F12-T1..T3, T5 · F13-T3, T5.
+**Backend pendiente**: F11-T1..T4 · F12-T1..T3, T5 · F13-T3, T5.
 
 **Transversal**: hecho F00-T1/T6 parciales, F14-T1/T2 parciales (RLS, triggers y `seed_demo`), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F05-T6 · F11-T6 · F13-T4 · F14-T3..T6.
 
@@ -106,12 +106,13 @@ DSS-08 (proyección de caja) · DSS-09 (optimización de capacidad) · DSS-10 (p
 8. Umbral de descuento sin aprobación y registro de quién lo aprueba (el esquema solo tiene el tope de 50 %) → F01-T2.
 9. ~~Eventos de cierre de caja~~ **Cerrada: un evento por método aprobado, nombre `cierre_caja.aprobado`** (entidad = id del cierre) → F04-T3, F13.
 10. Dónde guardar la causa de un conflicto de sincronización → F05-T2.
-11. ¿Aliases aprendidos de filas aceptadas entran en el MVP? (hoy están fuera) → F06-T2.
-12. Pago de las ventas importadas sin método de pago en la planilla → F06-T5.
+11. ~~Aliases aprendidos~~ **Cerrada (2026-12-05): solo sugerir** a partir de filas aceptadas → F06-T2.
+12. ~~Pago de ventas importadas sin método~~ **Cerrada: lo elige la administradora al confirmar** y queda registrado → F06-T5.
 13. Costos de materiales con vigencia y fuente: ¿tabla nueva o solo costo actual + snapshot? → F08-T1.
 14. ~~Estructura de la recomendación~~ **Cerrada: `jsonb`** en `decision.recomendacion` → F10-T1.
-15. Estados de alerta: ¿bastan PENDIENTE/REVISADA? → F12-T3.
+15. ~~Estados de alerta~~ **Cerrada: bastan PENDIENTE y REVISADA** → F12-T3.
+16. ~~Proveedor de IA para Insight~~ **Cerrada: sin IA externa** (reglas y plantillas) → F11.
 
-**Diferencias aplicadas en las migraciones respecto de `db/…sql`:** `decision.recomendacion` es `jsonb`; trigger `fn_decision_inmutable`; no se crea la vista `v_ranking_escenario` (lee `salon`).
+**Diferencias aplicadas en las migraciones respecto de `db/…sql`:** `decision.recomendacion` es `jsonb`; trigger `fn_decision_inmutable`; no se crea la vista `v_ranking_escenario` (lee `salon`); `importacion.mapeo` (jsonb) guarda las columnas confirmadas.
 
 **Cambios propuestos al esquema (no aplicados):** `regla_comision.motivo` y restricción `EXCLUDE` de solapamiento; `tipo_alerta` con conflicto de sincronización; `descuento` con aprobador.
