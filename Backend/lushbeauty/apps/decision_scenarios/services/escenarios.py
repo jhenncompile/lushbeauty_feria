@@ -6,7 +6,7 @@ from django.db.models import Count
 from apps.audit.contracts import Registro, registros_de
 from apps.catalog.contracts import obtener_servicio
 from apps.decision_scenarios.domain.reglas import DecisionRechazada, validar_conjunto
-from apps.decision_scenarios.persistence.models import PUNTAJES, Decision, Escenario
+from apps.decision_scenarios.persistence.models import PESOS, PUNTAJES, Decision, Escenario
 from apps.financial_models.contracts import ParametrosServicio, calcular_contribucion, volumen_minimo_para_igualar
 from shared import tenancy
 
@@ -69,6 +69,16 @@ def editar_escenario(decision_id, escenario_id, datos: dict):
     return comparar(decision_id)
 
 
+def fijar_pesos(decision_id, pesos: dict):
+    """`pesos` por criterio, ya validados por quien llama; la base exige que sumen 1."""
+    with transaction.atomic():
+        decision = _en_analisis(decision_id)
+        for campo in PESOS:
+            setattr(decision, campo, pesos[campo.removeprefix("peso_")])
+        decision.save(update_fields=PESOS)
+    return comparar(decision_id)
+
+
 def _parametros(e: Escenario) -> ParametrosServicio:
     return ParametrosServicio(
         e.precio_lista, e.tasa_descuento, e.tasa_comision, e.base_comision, e.costo_materiales, e.cantidad_supuesta
@@ -111,6 +121,7 @@ def _cabecera(d: Decision) -> dict:
     return {
         "id": str(d.id), "servicio_id": str(d.servicio_id), "tipo": d.tipo, "titulo": d.titulo,
         "estado": d.estado, "supuestos": d.supuestos, "creada_por": str(d.creada_por),
+        "pesos": {peso.removeprefix("peso_"): str(getattr(d, peso)) for peso in PESOS},
     }
 
 

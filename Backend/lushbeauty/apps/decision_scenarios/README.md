@@ -20,4 +20,4 @@ La respuesta se rotula `naturaleza: SIMULACION`. Sin costo de materiales, `evide
 
 Tablas `decision` y `escenario`, con RLS y auditoría. `servicio_id` y `creada_por` son referencias por ID. `decision` no tiene todavía las columnas de recomendación, aprobación y seguimiento: las añade F10. Los pesos por defecto (40/25/20/15) son de ejemplo (decisión abierta 4).
 
-Contrato: `crear_decision`, `agregar_escenario`, `editar_escenario`, `comparar`, `listar`, `DecisionRechazada`. No publica ni consume eventos.
+Contrato: `crear_decision`, `agregar_escenario`, `editar_escenario`, `comparar`, `listar`, `fijar_pesos`, `DecisionRechazada`. `comparar` incluye los pesos de la decisión. No publica ni consume eventos.
