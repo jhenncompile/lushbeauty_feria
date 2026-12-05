@@ -87,6 +87,7 @@ class Escenario(models.Model):
     puntaje_liquidez = models.DecimalField(max_digits=3, decimal_places=2)
     puntaje_riesgo = models.DecimalField(max_digits=3, decimal_places=2)
     puntaje_facilidad = models.DecimalField(max_digits=3, decimal_places=2)
+    justificaciones = models.JSONField(default=dict, blank=True)  # {criterio: texto}, opcional
 
     objects = SalonScopedManager()
 

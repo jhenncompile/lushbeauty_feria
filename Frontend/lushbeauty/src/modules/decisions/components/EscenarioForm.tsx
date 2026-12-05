@@ -8,7 +8,7 @@ export function EscenarioForm({ legend, value, disabled, onChange }: {
   disabled: boolean
   onChange: (value: Borrador) => void
 }) {
-  const campo = (clave: keyof Borrador, label: string, modo: 'decimal' | 'numeric' | 'text' = 'decimal', hint?: string) => (
+  const campo = (clave: Exclude<keyof Borrador, 'porQue'>, label: string, modo: 'decimal' | 'numeric' | 'text' = 'decimal', hint?: string) => (
     <Field label={label} inputMode={modo} hint={hint} disabled={disabled} value={value[clave]}
       onChange={(event) => onChange({ ...value, [clave]: event.target.value })} />
   )
@@ -31,7 +31,12 @@ export function EscenarioForm({ legend, value, disabled, onChange }: {
         {campo('materiales', 'Materiales (Bs)', 'decimal', 'Déjelo vacío si no se conoce.')}
         {campo('cantidad', 'Cantidad supuesta', 'numeric')}
         {CRITERIOS.map(([criterio, nombre]) => (
-          <div key={criterio}>{campo(criterio, `Puntaje de ${nombre.toLowerCase()} (1 a 5)`)}</div>
+          <div className="stack" key={criterio}>
+            {campo(criterio, `Puntaje de ${nombre.toLowerCase()} (1 a 5)`)}
+            <Field label={`Justificación de ${nombre.toLowerCase()} (opcional)`} maxLength={300} disabled={disabled}
+              value={value.porQue[criterio] ?? ''}
+              onChange={(event) => onChange({ ...value, porQue: { ...value.porQue, [criterio]: event.target.value } })} />
+          </div>
         ))}
       </div>
     </fieldset>

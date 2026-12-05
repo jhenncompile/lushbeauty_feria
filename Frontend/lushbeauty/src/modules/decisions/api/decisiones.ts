@@ -19,6 +19,8 @@ export interface EscenarioEntrada {
   puntaje_liquidez: string
   puntaje_riesgo: string
   puntaje_facilidad: string
+  /** Texto opcional por criterio; el criterio sin justificación no aparece. */
+  justificaciones?: Partial<Record<Criterio, string>>
 }
 
 export interface Escenario extends EscenarioEntrada {

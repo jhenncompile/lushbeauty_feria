@@ -13,3 +13,5 @@
 **Invariantes de UI:** todo escenario se rotula «hipotético e ilustrativo»; los supuestos se marcan «Supuesto» o «Dato»; sin costos registrados no se calcula contribución («Datos insuficientes»); la IA sugiere y la administradora aprueba. Ninguna pantalla modifica ventas, nóminas ni políticas.
 
 **Eventos:** no emite ni consume.
+
+**Matriz:** cada puntaje admite una justificación opcional (300 caracteres) y la sensibilidad al peso se ve como franjas por alternativa (`GraficoSensibilidad`).
