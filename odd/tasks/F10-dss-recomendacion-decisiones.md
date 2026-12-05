@@ -23,7 +23,7 @@ DSS-05, DSS-06, DSS-07 · DSS-CP05, DSS-CP06, DSS-CP07 · Fichas DEC-01, DEC-03 
 - [ ] **F10-T7 [TRANS]** Datos sintéticos para el caso de la feria (DEC-01/02/03). *Acept.:* el recorrido completo corre en el entorno demo. **Auditoría 2026-11-26:** Existe: `seed_demo` no incluye casos DSS. Falta: Datos sintéticos DEC-01/02/03. Bloquea: F08/F09.
 
 ## Dependencias
-F08, F09.
+F08, F09. La tabla `decision` es de `decision_scenarios` y no tiene aún `recomendacion`, `escenario_elegido_id`, aprobación ni seguimiento: hay que añadirlas allí y usarlas por su contrato.
 
 ## Evidencia
 _(se completa al cerrar)_

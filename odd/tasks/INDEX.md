@@ -16,7 +16,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 3 | [F05 pwa-offline-sync](F05-pwa-offline-sync.md) | T1 y T3–T5 verificadas; T2 parcial (decisión 10), T6 pendiente en teléfono físico | Alta |
 | 3 | [F06 importador-excel](F06-importador-excel.md) | T1, T4 y T7 implementadas (mapeo, trazabilidad por fila y planilla sintética); T3 parcial (faltan reglas de combos); T6 en maqueta; decisiones 11 y 12 abiertas | Alta |
 | 3-4 | [F07 dashboard-financiero](F07-dashboard-financiero.md) | Backend T1/T2 hecho; UI T3/T4 maqueta | Alta |
-| 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1 parcial; T2 y T3 implementadas (dominio, sin API); UI maqueta; decisiones 3, 13 y 14 | Protegida (ciclo DSS) |
+| 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1 parcial; T2–T4 implementadas (cálculo y API de escenarios); UI maqueta; decisiones 3, 13 y 14 | Protegida (ciclo DSS) |
 | 5 | [F09 dss-matriz-sensibilidad](F09-dss-matriz-sensibilidad.md) | Sin backend; UI maqueta; decisión 4 | Protegida (ciclo DSS) |
 | 6 | [F10 dss-recomendacion-decisiones](F10-dss-recomendacion-decisiones.md) | Sin backend; UI maqueta; decisión 14 | Protegida (ciclo DSS) |
 | 6-7 | [F11 lush-insight](F11-lush-insight.md) | Sin backend; UI con respuestas fijas; falta proveedor de IA | Recortable |
@@ -34,9 +34,9 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 
 **Mobile Flutter (réplica de las vistas de especialista, decisión «ambas»)**: implementadas con datos sintéticos en `Mobile/lushbeauty`: ingreso, Hoy, registrar/descuento/guardado, sincronización, Mi liquidación y cierre de caja. Ver `Mobile/lushbeauty/DESIGN.md`.
 
-**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1 · F06-T1, T4 · F07-T1/T2 · F08-T2, T3 · F13-T1, T2.
+**Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1 · F06-T1, T4 · F07-T1/T2 · F08-T2..T4 · F13-T1, T2.
 **Backend parcial**: F05-T2 (detecta conflictos; pendiente persistir la causa en el servidor) · F06-T3 (duplicados; faltan combos) · F08-T1 (falta vigencia del costo).
-**Backend pendiente**: F06-T2, T5 · F08-T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3, T5 · F13-T3, T5.
+**Backend pendiente**: F06-T2, T5 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3, T5 · F13-T3, T5.
 
 **Transversal**: hecho F00-T1/T6 parciales, F14-T1/T2 parciales (RLS, triggers y `seed_demo`), instrumentación F03-T7 y planilla sintética F06-T7. Pendiente F05-T6 · F10-T7 · F11-T6 · F13-T4 · F14-T3..T6.
 

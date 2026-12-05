@@ -1,0 +1,12 @@
+"""Interfaz pública de `decision_scenarios`. Otros módulos del DSS leen las decisiones solo por aquí."""
+
+from apps.decision_scenarios.domain.reglas import DecisionRechazada
+from apps.decision_scenarios.services.escenarios import (
+    agregar_escenario,
+    comparar,
+    crear_decision,
+    editar_escenario,
+    listar,
+)
+
+__all__ = ["DecisionRechazada", "crear_decision", "agregar_escenario", "editar_escenario", "comparar", "listar"]
