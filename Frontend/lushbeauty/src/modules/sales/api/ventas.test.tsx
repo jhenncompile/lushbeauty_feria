@@ -34,6 +34,7 @@ describe('Ventas web con sesión real', () => {
     const fetchMock = vi.fn((url: string, ...rest: [RequestInit?]) => {
       void rest
       if (url.endsWith('/anular/')) return json({ ...VENTA, estado: 'ANULADA' })
+      if (url.endsWith('/ventas/conflictos/')) return json([])
       if (url.includes('/ventas/')) return json([VENTA])
       if (url.includes('/servicios/')) return json([{ id: 'sv', nombre: 'Manicura gel' }])
       return json([{ id: 'sp', nombre: 'Marisol' }])

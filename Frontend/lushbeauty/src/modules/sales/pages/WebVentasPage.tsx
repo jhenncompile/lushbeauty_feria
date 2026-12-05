@@ -4,6 +4,7 @@ import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Dialog, Field, Tag } from '../../../shared/ui'
 import { getPolicy } from '../../catalog'
 import { useSession } from '../../identity'
+import { ConflictosSync } from '../components/ConflictosSync'
 import { DetalleVenta } from '../components/DetalleVenta'
 import { calculateSale, formatPercent } from '../domain/sale'
 import { useWebSales } from '../useWebSales'
@@ -20,7 +21,8 @@ type StatusFilter = 'todos' | SaleStatus
 
 export function WebVentasPage() {
   const policy = getPolicy()
-  const real = Boolean(useSession().session?.token)
+  const token = useSession().session?.token
+  const real = Boolean(token)
   const { rows, load, cancel } = useWebSales()
   const [filter, setFilter] = useState<StatusFilter>('todos')
   const [selectedId, setSelectedId] = useState<string>()
@@ -72,6 +74,7 @@ export function WebVentasPage() {
               ? 'No se pudieron cargar las ventas. Intente de nuevo.'
               : 'Aún no hay ventas registradas.'}
         </p>
+        {token && load === 'ready' && <ConflictosSync token={token} />}
       </WebScreen>
     )
   }
@@ -229,6 +232,7 @@ export function WebVentasPage() {
           )}
         </aside>
       </div>
+      {token && <ConflictosSync token={token} />}
     </WebScreen>
   )
 }
