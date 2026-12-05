@@ -1,7 +1,7 @@
 """Datos sintéticos de desarrollo: dos salones, usuarios por rol, catálogo y unas ventas.
 
 Todo es ficticio (regla del repo: sin datos reales en demos). Idempotente: se puede correr varias veces.
-Compone los contratos públicos de identity, catalog y sales; no toca sus tablas.
+Compone los contratos públicos de los módulos; no toca sus tablas.
 """
 
 from __future__ import annotations
@@ -16,7 +16,10 @@ from django.utils import timezone
 
 from apps.catalog import contracts as catalogo
 from apps.commissions import contracts as comisiones
+from apps.decision_outcomes import contracts as seguimiento
+from apps.decision_scenarios import contracts as escenarios
 from apps.identity import contracts as identidad
+from apps.recommendations import contracts as recomendaciones
 from apps.sales import contracts as ventas
 from shared import tenancy
 
@@ -30,6 +33,15 @@ SERVICIOS = [  # categoría, nombre, precio, costo de materiales
     ("Uñas", "Manicura semipermanente", "120.00", "25.00"),
     ("Uñas", "Pedicura", "100.00", "15.00"),
     ("Rostro", "Limpieza facial", "180.00", "40.00"),
+]
+# Fichas DEC-01 a DEC-03 (Anexo O). Cantidades, costos y puntajes son supuestos ilustrativos.
+DECISION_FERIA = "¿Conviene una promoción en manicura? (demo)"
+DECISION_REVISADA = "Descuento en pedicura, ya revisado (demo)"
+# nombre, descuento, cantidad supuesta, puntajes (contribución, liquidez, riesgo, facilidad)
+ALTERNATIVAS = [
+    ("A. Mantener precio", "0", 100, (4, 5, 5, 5)),
+    ("B. Descuento 5 %", "0.05", 110, (3, 4, 4, 4)),
+    ("C. Descuento 10 %", "0.10", 130, (5, 3, 2, 3)),
 ]
 CLIENTAS = [("Clienta Ejemplo Uno", "70000001"), ("Clienta Ejemplo Dos", "70000002")]
 
@@ -62,7 +74,8 @@ SALONES_DEMO = (
 
 def sembrar() -> dict[str, int]:
     """Devuelve cuántos registros nuevos creó (0 si ya estaba todo)."""
-    nuevos = {"salones": 0, "usuarios": 0, "servicios": 0, "especialistas": 0, "clientas": 0, "reglas": 0, "ventas": 0}
+    nuevos = {"salones": 0, "usuarios": 0, "servicios": 0, "especialistas": 0, "clientas": 0, "reglas": 0, "ventas": 0,
+              "decisiones": 0}
     for demo in SALONES_DEMO:
         salon_id = uuid.uuid5(_NS, demo.nombre)  # determinista: así se reconoce en la siguiente corrida
         with tenancy.en_salon(salon_id):
@@ -100,6 +113,7 @@ def sembrar() -> dict[str, int]:
                     nuevos["clientas"] += 1
             if demo.con_ventas:
                 nuevos["ventas"] += _sembrar_ventas(admin_id)
+                nuevos["decisiones"] += _sembrar_decisiones()
     return nuevos
 
 
@@ -140,4 +154,44 @@ def _sembrar_ventas(admin_id) -> int:
             pagos=[ventas.PagoEntrada(m, Decimal(x)) for m, x in pagos], usuario=admin,
         )
         creadas += creada
+    return creadas
+
+
+def _crear_decision(titulo: str, servicio, costo: str) -> dict:
+    return escenarios.crear_decision(
+        servicio_id=servicio.id, tipo="DESCUENTO", titulo=titulo,
+        supuestos="Datos ficticios: costo de materiales, cantidades y puntajes son supuestos de demostración.",
+        escenarios=[
+            {
+                "nombre": nombre, "precio_lista": servicio.precio_lista, "tasa_descuento": Decimal(descuento),
+                "tasa_comision": Decimal("0.35"), "base_comision": comisiones.PRECIO_LISTA,
+                "costo_materiales": Decimal(costo), "cantidad_supuesta": cantidad,
+                "puntaje_contribucion": p[0], "puntaje_liquidez": p[1], "puntaje_riesgo": p[2],
+                "puntaje_facilidad": p[3],
+            }
+            for nombre, descuento, cantidad, p in ALTERNATIVAS
+        ],
+    )
+
+
+def _sembrar_decisiones() -> int:
+    """Una decisión abierta para recorrer en vivo (DEC-01/02) y otra ya revisada (DEC-03)."""
+    ya = {d["titulo"] for d in escenarios.listar()}
+    servicios = {s.nombre: s for s in catalogo.listar_servicios()}
+    creadas = 0
+    if DECISION_FERIA not in ya:
+        _crear_decision(DECISION_FERIA, servicios["Manicura semipermanente"], "20.00")
+        creadas += 1
+    if DECISION_REVISADA not in ya:
+        decision = _crear_decision(DECISION_REVISADA, servicios["Pedicura"], "15.00")
+        recomendaciones.emitir(decision["id"])
+        aprobada = recomendaciones.aprobar(
+            decision["id"], escenario_id=decision["escenarios"][0]["id"],
+            motivo="Menor riesgo de demanda (demo).", fecha_revision=timezone.localdate(),
+        )
+        seguimiento.registrar_resultado(
+            decision["id"], valor_observado=Decimal(aprobada["valor_esperado"]) - Decimal("200.00"),
+            comentario="Dato ficticio: hubo un feriado. Se mantiene la política y se revisa el próximo mes.",
+        )
+        creadas += 1
     return creadas
