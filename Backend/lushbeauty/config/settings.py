@@ -55,6 +55,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 MIGRATION_MODULES = {
     "audit": "apps.audit.persistence.migrations",
     "identity": "apps.identity.persistence.migrations",
+    "imports": "apps.imports.persistence.migrations",
     "catalog": "apps.catalog.persistence.migrations",
     "commissions": "apps.commissions.persistence.migrations",
     "cashier": "apps.cashier.persistence.migrations",
