@@ -18,6 +18,6 @@ La respuesta se rotula `naturaleza: SIMULACION`. Sin costo de materiales, `evide
 
 ## Datos
 
-Tablas `decision` y `escenario`, con RLS y auditoría. `servicio_id` y `creada_por` son referencias por ID. `decision` no tiene todavía las columnas de recomendación, aprobación y seguimiento: las añade F10. Los pesos por defecto (40/25/20/15) son de ejemplo (decisión abierta 4).
+Tablas `decision` y `escenario`, con RLS y auditoría. `servicio_id` y `creada_por` son referencias por ID. `decision` guarda además la recomendación (`jsonb`), la aprobación y el seguimiento; un trigger impide reescribir una decisión tomada. Los pesos por defecto (40/25/20/15) son de ejemplo (decisión abierta 4).
 
-Contrato: `crear_decision`, `agregar_escenario`, `editar_escenario`, `comparar`, `listar`, `fijar_pesos`, `DecisionRechazada`. `comparar` incluye los pesos de la decisión. No publica ni consume eventos.
+Contrato: `crear_decision`, `agregar_escenario`, `editar_escenario`, `comparar`, `listar`, `fijar_pesos`, `DecisionRechazada`, y para F10: `bloquear_en_analisis`, `expediente`, `expedientes`, `guardar_recomendacion`, `registrar_aprobacion`, `registrar_rechazo`, `registrar_seguimiento`. `comparar` incluye los pesos de la decisión. No publica ni consume eventos.
