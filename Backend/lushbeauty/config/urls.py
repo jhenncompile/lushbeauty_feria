@@ -8,6 +8,7 @@ urlpatterns = [
     path("api/v1/", include("apps.cashier.api.urls")),
     path("api/v1/", include("apps.analytics.api.urls")),
     path("api/v1/", include("apps.imports.api.urls")),
+    path("api/v1/", include("apps.guard.api.urls")),
     path("api/v1/", include("apps.decision_scenarios.api.urls")),
     path("api/v1/", include("apps.criteria_evaluation.api.urls")),
     path("api/v1/", include("apps.recommendations.api.urls")),

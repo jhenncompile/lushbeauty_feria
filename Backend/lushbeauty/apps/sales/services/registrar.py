@@ -15,6 +15,7 @@ from apps.commissions import contracts as comisiones
 from apps.identity import contracts as identidad
 from apps.sales.domain import calculo
 from apps.sales.persistence.models import LineaVenta, Pago, Venta
+from apps.sales.services import control
 from apps.sales.services.errores import VentaRechazada
 from shared import tenancy
 
@@ -86,6 +87,7 @@ def registrar_venta(*, uuid_cliente, cliente_id, fecha_servicio, lineas: list[Li
     def reutilizar(venta):
         if "CATALOGO_GESTIONAR" not in permisos and venta.registrado_por != usuario.id:
             raise VentaRechazada("venta_no_encontrada", "Venta no encontrada.", 404)
+        control.anotar_si_cambio(venta, lineas, pagos)
         return venta, False
 
     existente = Venta.objects.filter(uuid_cliente=uuid_cliente).first()

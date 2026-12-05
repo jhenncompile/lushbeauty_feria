@@ -1,6 +1,6 @@
 # guard
 
-**Responsabilidad:** Lush Guard en la PWA (F12, solo UI con alertas de ejemplo): alertas por reglas con dato observado, umbral y estado de revisión.
+**Responsabilidad:** Lush Guard en la PWA (F12). La web (`/web/guard`) usa el API cuando hay sesión; la pantalla móvil y la maqueta sin sesión siguen con alertas de ejemplo: alertas por reglas con dato observado, umbral y estado de revisión.
 
 **Contrato público (`index.ts`):** `GuardPage`, `WebGuardPage`.
 
@@ -10,4 +10,6 @@
 
 **Invariantes de UI:** una alerta pide revisión, no acusa; las reglas muestran su umbral; el detector estadístico se rotula «Experimental». Marcar revisada no borra la alerta.
 
-**Eventos:** no emite ni consume todavía. Con backend consumirá hechos de otros módulos por evento y emitirá `alerta_creada` hacia notificaciones (F12/F13).
+**Web conectada:** `api/alertas.ts` y `pages/GuardConectado.tsx`: analizar un período, filtrar por estado y marcar como revisada.
+
+**Eventos:** no emite ni consume.
