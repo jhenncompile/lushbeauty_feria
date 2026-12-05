@@ -56,3 +56,9 @@ def reintentar(evento_id) -> EventoDTO | None:
         e.estado, e.intentos, e.ultimo_error = EventoOutbox.Estado.PENDIENTE, 0, None
         e.save(update_fields=["estado", "intentos", "ultimo_error"])
     return a_dto(e)
+
+
+def listar_eventos(limite: int = 100) -> list[dict]:
+    """Estado de envío de los avisos del salón activo, del más reciente. Sin el contenido del aviso."""
+    campos = ("id", "tipo", "estado", "intentos", "ultimo_error", "creado_en", "enviado_en")
+    return list(EventoOutbox.objects.order_by("-creado_en", "id").values(*campos)[:limite])
