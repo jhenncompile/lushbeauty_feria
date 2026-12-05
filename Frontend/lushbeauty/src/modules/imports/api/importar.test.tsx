@@ -10,7 +10,7 @@ const json = (body: unknown, status = 200) => Promise.resolve(new Response(JSON.
 const fila = (id: string, extra: Partial<Fila> = {}): Fila => ({
   id, hoja: 'Enero', numero_fila: Number(id), datos_originales: { B: 'PEDI', C: 'Martita' }, texto_servicio: 'PEDI',
   estado: 'PENDIENTE', observacion: null, servicio_id: null, venta_id: null,
-  sugerencia: { servicio_id: 's1', nombre: 'Pedicura', origen: 'APROXIMADA' }, ...extra,
+  sugerencia: { servicio_id: 's1', nombre: 'Pedicura', origen: 'APROXIMADA' }, precio_distinto: null, ...extra,
 })
 
 const revision = (filas: Fila[]): Revision => ({
@@ -109,6 +109,26 @@ it('ofrece especialista para las filas que no la indican y la envía', async () 
   await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Crear ventas' }))
   await waitFor(() => expect(llamada(fetch, '/confirmar/')).toBeDefined())
   expect(JSON.parse(String(llamada(fetch, '/confirmar/')?.[1]?.body))).toEqual({ especialista_sin_nombre: 'e1' })
+})
+
+it('usa el precio de la planilla solo en las filas marcadas', async () => {
+  const user = userEvent.setup()
+  const aceptada = revision([fila('2', {
+    estado: 'ACEPTADA', servicio_id: 's1', sugerencia: null, precio_distinto: { planilla: '95.00', catalogo: '100.00' },
+  })])
+  const fetch = servidor(aceptada, (url) => (url.endsWith('/confirmar/')
+    ? json({ ...aceptada, ventas_creadas: 1 }) : undefined))
+  renderApp('/web/importar', ADMIN)
+  await user.click(await screen.findByRole('button', { name: 'Retomar ventas.xlsx' }))
+  const marca = await screen.findByRole('checkbox', { name: /Usar el precio de la planilla en la fila 2/ })
+  expect(marca).not.toBeChecked()
+  expect(screen.getByText(/Planilla Bs 95,00 · catálogo Bs 100,00/)).toBeInTheDocument()
+  await user.click(marca)
+  await user.click(screen.getByRole('button', { name: 'Confirmar importación' }))
+  expect(within(screen.getByRole('dialog')).getByText(/1 con el precio de la planilla/)).toBeInTheDocument()
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Crear ventas' }))
+  await waitFor(() => expect(llamada(fetch, '/confirmar/')).toBeDefined())
+  expect(JSON.parse(String(llamada(fetch, '/confirmar/')?.[1]?.body))).toEqual({ precio_de_planilla: ['2'] })
 })
 
 it('sin conexión no deja cargar ni retomar', async () => {

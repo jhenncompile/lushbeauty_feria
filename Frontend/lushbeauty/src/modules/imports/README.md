@@ -13,3 +13,5 @@
 **Web conectada:** `api/importar.ts` y `pages/ImportarConectada.tsx`: cargar y mapear, retomar cargas, aceptar o rechazar filas y confirmar con aviso. La corrección manual es elegir servicio, método y especialista (también una para las filas que no la indican); los importes de la planilla no se editan.
 
 **Eventos:** no emite ni consume.
+
+**Precios anteriores:** las filas aceptadas con otro precio se pueden marcar para usar el de la planilla.

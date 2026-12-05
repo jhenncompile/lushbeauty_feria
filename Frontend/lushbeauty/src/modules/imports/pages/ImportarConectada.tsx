@@ -32,6 +32,7 @@ export function ImportarConectada({ token }: { token: string }) {
   const [metodo, setMetodo] = useState('')
   const [asignadas, setAsignadas] = useState<Record<string, string>>({})
   const [sinNombre, setSinNombre] = useState('')
+  const [conPrecio, setConPrecio] = useState<string[]>([])
   const [confirmando, setConfirmando] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [loadError, setLoadError] = useState(false)
@@ -75,6 +76,7 @@ export function ImportarConectada({ token }: { token: string }) {
     setAsignadas({})
     setMetodo('')
     setSinNombre('')
+    setConPrecio([])
   }
 
   const disabled = busy || !online
@@ -89,6 +91,9 @@ export function ImportarConectada({ token }: { token: string }) {
   }
   const sugeridas = [...porSugerencia.values()].flat().length
   const porImportar = revision?.filas.filter((f) => f.estado === 'ACEPTADA' && !f.venta_id).length ?? 0
+  // Una marca solo vale mientras la fila siga aceptada y con otro precio.
+  const marcadas = conPrecio.filter((id) =>
+    revision?.filas.some((f) => f.id === id && f.estado === 'ACEPTADA' && !f.venta_id && f.precio_distinto))
 
   return (
     <WebScreen>
@@ -161,6 +166,8 @@ export function ImportarConectada({ token }: { token: string }) {
             })}>Aceptar {sugeridas} {sugeridas === 1 ? 'sugerida' : 'sugeridas'}</Button>
           )}
           <FilasRevision key={revision.id} filas={revision.filas} servicios={servicios} disabled={disabled}
+            conPrecio={conPrecio}
+            onPrecio={(id, usar) => setConPrecio(usar ? [...conPrecio, id] : conPrecio.filter((otra) => otra !== id))}
             onReview={(cambio) => void run(async () => setRevision(await api.revisar(token, revision.id, cambio)))} />
           {revision.estado === 'EN_REVISION' && (
             <Panel>
@@ -192,7 +199,8 @@ export function ImportarConectada({ token }: { token: string }) {
                 </label>
               ))}
               <p className="t-caption">
-                El monto debe coincidir con el precio actual del catálogo menos el descuento; si no, la fila queda pendiente.
+                Si el monto no coincide con el precio actual menos el descuento, la fila queda pendiente, salvo que marque
+                «Usar el precio de la planilla».
               </p>
               <Button disabled={disabled || !porImportar} onClick={() => setConfirmando(true)}>Confirmar importación</Button>
             </Panel>
@@ -211,6 +219,7 @@ export function ImportarConectada({ token }: { token: string }) {
                 const resultado = await api.confirmar(token, revision.id, {
                   ...(metodo && { metodo_pago: metodo }),
                   ...(sinNombre && { especialista_sin_nombre: sinNombre }),
+                  ...(marcadas.length && { precio_de_planilla: marcadas }),
                   ...(Object.keys(especialistasElegidas).length && { especialistas: especialistasElegidas }),
                 })
                 setRevision(resultado)
@@ -221,6 +230,7 @@ export function ImportarConectada({ token }: { token: string }) {
           </>
         }>
         <p>Se intentará crear {porImportar} ventas. Una venta no se borra: solo se puede anular con motivo.</p>
+        {marcadas.length > 0 && <p>{marcadas.length} con el precio de la planilla, distinto del catálogo. Queda registrado.</p>}
       </Dialog>
     </WebScreen>
   )

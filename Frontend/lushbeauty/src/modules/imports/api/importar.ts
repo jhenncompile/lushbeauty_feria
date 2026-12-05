@@ -13,6 +13,7 @@ export interface Fila {
   observacion: string | null
   servicio_id: string | null
   venta_id: string | null
+  precio_distinto: { planilla: string; catalogo: string } | null
   sugerencia: { servicio_id: string; nombre: string; origen: 'CATALOGO' | 'ALIAS' | 'APROXIMADA' } | null
 }
 
@@ -79,5 +80,5 @@ export const revisar = (
 export const confirmar = (
   token: string,
   id: string,
-  body: { metodo_pago?: string; especialistas?: Record<string, string>; especialista_sin_nombre?: string },
+  body: { metodo_pago?: string; especialistas?: Record<string, string>; especialista_sin_nombre?: string; precio_de_planilla?: string[] },
 ) => request<Revision & { ventas_creadas: number }>(token, `${una(id)}confirmar/`, body)

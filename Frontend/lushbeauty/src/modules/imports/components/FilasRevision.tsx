@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { formatBs, toCents } from '../../../shared/money'
 import { Button, Field, Tag } from '../../../shared/ui'
 import type { EstadoFila, Fila, Opcion } from '../api/importar'
 
@@ -7,11 +8,13 @@ type Cambio = { filas: string[]; estado: EstadoFila; servicio_id?: string; motiv
 const PAGINA = 50
 const ESTADOS: Record<EstadoFila, string> = { PENDIENTE: 'Pendiente', ACEPTADA: 'Aceptada', RECHAZADA: 'Rechazada' }
 
-export function FilasRevision({ filas, servicios, disabled, onReview }: {
+export function FilasRevision({ filas, servicios, disabled, onReview, conPrecio, onPrecio }: {
   filas: Fila[]
   servicios: Opcion[]
   disabled: boolean
   onReview: (cambio: Cambio) => void
+  conPrecio: string[]
+  onPrecio: (fila: string, usar: boolean) => void
 }) {
   const [elegidos, setElegidos] = useState<Record<string, string>>({})
   const [motivos, setMotivos] = useState<Record<string, string>>({})
@@ -55,6 +58,16 @@ export function FilasRevision({ filas, servicios, disabled, onReview }: {
                       {f.venta_id ? 'Importada' : ESTADOS[f.estado]}
                     </Tag>
                     {f.observacion && <p className="t-caption">{f.observacion}</p>}
+                    {f.estado === 'ACEPTADA' && !f.venta_id && f.precio_distinto && (
+                      <label className="row">
+                        <input type="checkbox" disabled={disabled} checked={conPrecio.includes(f.id)}
+                          onChange={(event) => onPrecio(f.id, event.target.checked)} />
+                        <span className="t-caption">
+                          Usar el precio de la planilla en la fila {f.numero_fila}. Planilla {formatBs(toCents(f.precio_distinto.planilla))}
+                          {' '}· catálogo {formatBs(toCents(f.precio_distinto.catalogo))}
+                        </span>
+                      </label>
+                    )}
                   </td>
                   <td className="l">
                     {f.venta_id ? null : f.estado !== 'PENDIENTE' ? (
