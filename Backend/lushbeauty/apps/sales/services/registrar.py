@@ -30,6 +30,7 @@ class LineaEntrada:
     propina: Decimal = Decimal("0")
     metodo_propina: str | None = None
     precio_lista_esperado: Decimal | None = None
+    precio_historico: Decimal | None = None  # solo importación: el precio que regía según la planilla
 
 
 @dataclass
@@ -61,7 +62,8 @@ def _calcular(lineas: list[LineaEntrada], *, permisos: frozenset[str], usuario_i
             raise VentaRechazada("propina", "La propina no puede ser negativa y necesita su método de pago.")
         try:
             calculada = calculo.calcular_linea(
-                servicio.precio_lista, entrada.cantidad, entrada.descuento, entrada.motivo_descuento
+                servicio.precio_lista if entrada.precio_historico is None else entrada.precio_historico,
+                entrada.cantidad, entrada.descuento, entrada.motivo_descuento
             )
         except calculo.ErrorDeVenta as error:
             raise VentaRechazada(error.codigo, str(error)) from error
@@ -93,6 +95,10 @@ def registrar_venta(*, uuid_cliente, cliente_id, fecha_servicio, lineas: list[Li
     existente = Venta.objects.filter(uuid_cliente=uuid_cliente).first()
     if existente is not None:
         return reutilizar(existente)
+
+    if any(l.precio_historico is not None for l in lineas) and (
+            origen != Venta.Origen.IMPORTACION or "IMPORTACION_GESTIONAR" not in permisos):
+        raise VentaRechazada("precio_historico", "Solo una importación autorizada puede usar un precio anterior.", 403)
 
     if cliente_id is not None and not catalogo.cliente_existe(cliente_id):
         raise VentaRechazada("cliente_inexistente", "La clienta no existe.")

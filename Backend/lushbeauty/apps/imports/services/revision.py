@@ -9,6 +9,7 @@ from openpyxl.utils import column_index_from_string, get_column_letter
 from apps.catalog import contracts as catalogo
 from apps.imports.domain.filas import clasificar_filas
 from apps.imports.domain.mapeo import ENCABEZADOS, normalizar_encabezado
+from apps.imports.domain.precio import precio_distinto
 from apps.imports.domain.sugerencia import sugerir
 from apps.imports.persistence.models import FilaImportacion, Importacion
 from apps.imports.services.libro import MAX_COLUMNAS, PlanillaInvalida, abrir_libro
@@ -144,6 +145,11 @@ def obtener_revision(importacion_id):
                 "servicio_id", "venta_id")
     )
     sugerencias = _sugerencias(filas)
+    servicios = {s.id: s for s in catalogo.listar_servicios()}
+    for fila in filas:
+        servicio = servicios.get(fila["servicio_id"]) if fila["venta_id"] is None else None
+        fila["precio_distinto"] = None if servicio is None else precio_distinto(
+            fila["datos_originales"], importacion.mapeo.get(fila["hoja"], {}), servicio)
     resumen = {"total": len(filas), "ACEPTADA": 0, "PENDIENTE": 0, "RECHAZADA": 0}
     for fila in filas:
         resumen[fila["estado"]] += 1

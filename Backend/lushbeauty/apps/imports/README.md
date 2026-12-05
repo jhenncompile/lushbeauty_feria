@@ -27,3 +27,7 @@ Admite 2000 filas por carga y rechaza el archivo completo si las supera. El mism
 Contrato: `proponer_mapeo`, `registrar_revision`, `obtener_revision`, `revisar_filas` y `confirmar`. Usa los contratos de `catalog`, `sales` y `audit`. Tablas propias: `importacion` y `fila_importacion`, con RLS y auditoría; `servicio_id`, `venta_id` y `usuario_id` son referencias por ID.
 
 Eventos publicados o consumidos en esta etapa: ninguno.
+
+## Precios anteriores (F06)
+
+Cada fila indica `precio_distinto` {planilla, catalogo}. `confirmar` acepta `precio_de_planilla: [fila_id]`: solo esas filas se registran con el precio de la planilla (queda en la observación y en la auditoría). `sales` solo admite `precio_historico` con origen `IMPORTACION` y permiso `IMPORTACION_GESTIONAR`; el API de ventas no lo expone.

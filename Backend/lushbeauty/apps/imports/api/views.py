@@ -107,6 +107,7 @@ class ConfirmacionEntrada(serializers.Serializer):
     metodo_pago = serializers.ChoiceField(choices=sorted(METODOS_PAGO), required=False, allow_null=True)
     especialistas = serializers.DictField(child=serializers.UUIDField(), required=False)
     especialista_sin_nombre = serializers.UUIDField(required=False, allow_null=True)
+    precio_de_planilla = serializers.ListField(child=serializers.UUIDField(), required=False, max_length=2000)
 
 
 def _responder(accion):

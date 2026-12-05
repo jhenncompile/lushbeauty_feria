@@ -163,6 +163,25 @@ class ConfirmacionTests(TestCase):
         self.assertEqual(c["ventas_creadas"], 1, c)  # un nombre no reconocido no se rellena con ella
         self.assertIn("Especialista elegida al confirmar: Marta", c["filas"][0]["observacion"])
 
+    def test_un_precio_antiguo_se_acepta_solo_en_las_filas_marcadas(self):
+        r = self.cargar(["05/01/2026", "Pedicura", "Marta", 95, "QR"], ["06/01/2026", "Pedicura", "Marta", 70, "QR"])
+        aceptada = self.aceptar(r)
+        self.assertEqual([f["precio_distinto"] for f in aceptada["filas"]],
+                         [{"planilla": "95.00", "catalogo": "80.00"}, {"planilla": "70.00", "catalogo": "80.00"}])
+        marcada = aceptada["filas"][0]["id"]
+        c = self.post(f"{r['id']}/confirmar/", {"precio_de_planilla": [marcada]}).json()
+        self.assertEqual(c["ventas_creadas"], 1, c)
+        self.assertIn("precio de la planilla (95.00)", c["filas"][0]["observacion"])
+        self.assertIn("precio del catálogo", c["filas"][1]["observacion"])
+        self.assertEqual([monto for *_, monto in self.ventas()], [Decimal("95.00")])
+
+    def test_el_api_de_ventas_no_admite_fijar_el_precio(self):
+        r = self.client.post("/api/v1/ventas/", {
+            "uuid_cliente": str(uuid.uuid4()), "pagos": [{"metodo": "QR", "monto": "1.00"}],
+            "lineas": [{"servicio_id": str(self.pedicura), "especialista_id": str(self.marta), "precio_historico": "1.00"}],
+        }, content_type="application/json", **self.auth())
+        self.assertEqual(r.status_code, 422, r.content)  # se ignora: el pago no cuadra con el precio del catálogo
+
     def test_la_especialista_se_puede_asignar_al_confirmar(self):
         r = self.cargar(["05/01/2026", "Pedicura", "Martita", 80, "QR"])
         self.aceptar(r)
