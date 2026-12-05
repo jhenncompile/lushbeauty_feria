@@ -9,6 +9,7 @@ from django.test import SimpleTestCase, TestCase
 from apps.catalog.contracts import crear_especialista, crear_servicio
 from apps.commissions.contracts import crear_version
 from apps.identity.contracts import ADMINISTRADORA, ESPECIALISTA, crear_salon, crear_usuario
+from apps.sales.persistence.models import LineaVenta
 from apps.imports.domain.conversion import leer_fecha, leer_metodo, leer_monto
 from apps.imports.domain.sugerencia import sugerir
 from apps.imports.tests.test_revision import CLAVE, planilla
@@ -52,7 +53,7 @@ MAPEO = [{"hoja": "Hoja", "fila_encabezado": 1,
           "columnas": {"fecha": "A", "servicio": "B", "especialista": "C", "monto": "D", "metodo_pago": "E"}}]
 
 
-class ConfirmacionTests(TestCase):
+class BaseImportacion(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.salon = crear_salon("Salón A (sintético)")
@@ -98,6 +99,8 @@ class ConfirmacionTests(TestCase):
         finally:
             tenancy.limpiar()
 
+
+class ConfirmacionTests(BaseImportacion):
     def test_cp05_pedi_con_y_sin_espacios_sugiere_el_mismo_servicio(self):
         r = self.cargar(["05/01/2026", " PEDI", "Marta", 80, "QR"], ["06/01/2026", "PEDI", "Marta", 80, "QR"])
         sugeridas = [f["sugerencia"] for f in r["filas"]]
@@ -231,3 +234,57 @@ class ConfirmacionTests(TestCase):
         r = self.cargar(["05/01/2026", "Pedicura", "Marta", 80, "QR"])
         self.assertEqual(self.post(f"{r['id']}/confirmar/", {}, "esp@a.test").status_code, 403)
         self.assertEqual(self.post(f"{r['id']}/filas/", {}, "esp@a.test").status_code, 403)
+
+
+class CombosTests(BaseImportacion):
+    """F06-T3: la administradora divide la fila; la diferencia contra el precio de lista es descuento."""
+
+    def setUp(self):
+        tenancy.activar(self.salon, None)
+        self.cejas = crear_servicio(categoria="Rostro", nombre="Cejas", precio_lista=Decimal("60")).id
+        tenancy.limpiar()
+
+    def partes(self, pedicura="70.00", cejas="50.00"):
+        return [{"servicio_id": str(self.pedicura), "monto": pedicura}, {"servicio_id": str(self.cejas), "monto": cejas}]
+
+    def dividir(self, revision, partes, indice=0):
+        fila = revision["filas"][indice]["id"]
+        return self.post(f"{revision['id']}/filas/{fila}/division/", {"partes": partes})
+
+    def combo(self, monto=120, fecha="05/01/2026"):
+        return self.cargar([fecha, "Pedi + cejas", "Marta", monto, "QR"])
+
+    def test_la_division_debe_sumar_el_monto_y_no_superar_el_precio_de_lista(self):
+        r = self.combo()
+        for partes in (self.partes(cejas="40.00"), self.partes("90.00", "30.00"), self.partes("120.00", "0.00"),
+                       self.partes()[:1]):
+            self.assertEqual(self.dividir(r, partes).status_code, 400, partes)
+
+    def test_confirma_una_venta_con_una_linea_por_servicio_y_la_diferencia_como_descuento(self):
+        r = self.combo()
+        dividida = self.dividir(r, self.partes())
+        self.assertEqual(dividida.status_code, 200, dividida.content)
+        fila = dividida.json()["filas"][0]
+        self.assertEqual((fila["estado"], [p["nombre"] for p in fila["division"]], fila["precio_distinto"]),
+                         ("ACEPTADA", ["Pedicura", "Cejas"], None))
+        c = self.post(f"{r['id']}/confirmar/", {}).json()
+        self.assertEqual(c["ventas_creadas"], 1, c)
+        tenancy.activar(self.salon, None)
+        lineas = {(str(l.precio_lista), str(l.descuento), str(l.importe_cobrado), l.motivo_descuento)
+                  for l in LineaVenta.objects.filter(venta_id=c["filas"][0]["venta_id"])}
+        tenancy.limpiar()
+        self.assertEqual(lineas, {("80.00", "10.00", "70.00", "Combo importado"),
+                                  ("60.00", "10.00", "50.00", "Combo importado")})
+
+    def test_la_division_se_recuerda_y_solo_se_sugiere(self):
+        self.dividir(self.combo(), self.partes())
+        otra = self.cargar(["06/01/2026", " pedi + CEJAS", "Marta", 120, "QR"])["filas"][0]
+        self.assertEqual((otra["estado"], otra["sugerencia"], otra["monto"]), ("PENDIENTE", None, "120.00"))
+        self.assertEqual([(p["servicio_id"], p["monto"]) for p in otra["division_sugerida"]],
+                         [(str(self.pedicura), "70.00"), (str(self.cejas), "50.00")])
+
+    def test_deshacer_borra_la_division(self):
+        r = self.combo()
+        self.dividir(r, self.partes())
+        fila = self.post(f"{r['id']}/filas/", {"filas": [r["filas"][0]["id"]], "estado": "PENDIENTE"}).json()["filas"][0]
+        self.assertIsNone(fila["division"])

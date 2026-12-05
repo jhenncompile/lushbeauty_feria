@@ -1,6 +1,6 @@
 # F06 · importador-excel
 
-**Plataformas:** BE · WEB  **Semana:** 3  **Estado:** T1, T2, T4–T7 implementadas; T6 en web; T3 parcial (faltan reglas de combos)
+**Plataformas:** BE · WEB  **Semana:** 3  **Estado:** T1–T7 implementadas
 
 ## Resultado esperado
 Importar la planilla actual del salón con mapeo, normalización y revisión humana antes de confirmar.
@@ -16,7 +16,7 @@ RF-12, RF-13, RF-14 · HU-05 · CP-05
 ## Tareas
 - [x] **F06-T1 [BE]** `POST /api/v1/importaciones/` lee el XLSX y propone el mapeo de columnas. *RED:* hojas con encabezados distintos. *Acept.:* propuesta por hoja sin escribir ventas. Usa `openpyxl` y exige el permiso `IMPORTACION_GESTIONAR`.
 - [x] **F06-T2 [BE]** Normalización + aliases + RapidFuzz. **Esquema DB:** no hay tabla de aliases; los alias salen de `fila_importacion` (filas ACEPTADAS: `texto_servicio` → `servicio_id`). Reduce el trabajo, pero toca «aliases aprendidos», que el INDEX deja fuera del MVP: confirmar con el equipo (decisión 11). *RED:* CP-05, importar « PEDI» y «PEDI». *Acept.:* se sugiere un mismo servicio antes de aprobar. **Hecho** (decisión 11: solo sugerir): normalización, equivalencias de filas aceptadas y RapidFuzz; CP-05 probado.
-- [~] **F06-T3 [BE]** Combos y duplicados. **Esquema DB:** el archivo repetido ya se rechaza (`UNIQUE (salon, hash_archivo)`); el duplicado por fila no tiene restricción y es regla del servicio. *RED:* un combo conocido y una fila duplicada. *Acept.:* el combo se descompone por regla y el duplicado se marca. **Hecho:** marca de fila duplicada dentro de la misma hoja. **Falta:** descomposición de combos; ni el catálogo ni el esquema guardan reglas de combos y la administradora debe definirlas.
+- [x] **F06-T3 [BE]** Combos y duplicados. **Esquema DB:** el archivo repetido ya se rechaza (`UNIQUE (salon, hash_archivo)`); el duplicado por fila no tiene restricción y es regla del servicio. *RED:* un combo conocido y una fila duplicada. *Acept.:* el combo se descompone por regla y el duplicado se marca. **Hecho:** marca de fila duplicada dentro de la misma hoja y, para combos (decisión: dividir al revisar), reparto de la fila en 2–6 servicios cuyo total es lo cobrado; la diferencia con el precio de lista es descuento «Combo importado»; la división se recuerda y se sugiere.
 - [x] **F06-T4 [BE]** *(reducida: el modelo ya existe)* `importacion` + `fila_importacion` (hoja, fila, `datos_originales`, estado, observación) en lugar de un modelo `Incidencia`. *Acept.:* RF-14 trazable fila por fila. **Hecho:** `POST /api/v1/importaciones/revision/` y `GET /api/v1/importaciones/{id}/` (ver README del módulo).
 - [x] **F06-T5 [BE]** `POST /importaciones/{id}/confirmar/` en transacción. *RED:* falla a mitad de la importación. *Acept.:* no queda un estado parcial. **Esquema DB (riesgo):** una venta CONFIRMADA exige pagos = líneas y cada línea exige especialista y una regla de comisión vigente en la fecha. Si la planilla no trae método de pago o la regla no existe, la fila queda en revisión y no se confirma. Decidir cómo se asigna el pago de lo importado (decisión 12). **Hecho** (decisión 12: la administradora elige el método al confirmar y queda registrado): confirmación en una transacción; se añadió `importacion.mapeo`.
 - [x] **F06-T6 [WEB]** Vista previa con filas aceptadas/revisar/rechazadas y corrección manual. *Acept.:* HU-05, reporte antes de confirmar. **Hecho:** `/web/importar` con sesión: mapeo, retomar cargas, aceptar/rechazar filas y confirmar con aviso. La corrección es de servicio, método y especialista; los importes no se editan.
@@ -38,5 +38,7 @@ T4 y duplicados de T3 (`feat/f06-trazabilidad-filas`): RED observado (las prueba
 
 2026-12-05 (`feat/f06-especialista-al-confirmar`): la administradora elige la especialista de las filas que no la indican (decisión del usuario); RED y GREEN en API y web.
 
+Combos (`feat/f06-t3-combos`, 2026-12-05): RED y GREEN en API y web; el diálogo se vio en Chromium (1280 y 390 px) sin guardar una división contra el servidor desde el navegador. Límites: un descuento sobre el máximo del salón deja la fila pendiente; una parte no puede superar el precio de lista.
+
 ## Siguiente paso
-T3: dividir las filas de combo al revisarlas y sugerir la división aprendida.
+Probar con una planilla real y los combos reales del salón.

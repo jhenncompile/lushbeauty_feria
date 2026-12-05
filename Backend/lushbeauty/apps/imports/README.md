@@ -31,3 +31,7 @@ Eventos publicados o consumidos en esta etapa: ninguno.
 ## Precios anteriores (F06)
 
 Cada fila indica `precio_distinto` {planilla, catalogo}. `confirmar` acepta `precio_de_planilla: [fila_id]`: solo esas filas se registran con el precio de la planilla (queda en la observación y en la auditoría). `sales` solo admite `precio_historico` con origen `IMPORTACION` y permiso `IMPORTACION_GESTIONAR`; el API de ventas no lo expone.
+
+## Combos (F06-T3)
+
+`POST importaciones/{id}/filas/{fila}/division/` {partes:[{servicio_id, monto}]}: 2 a 6 partes que suman lo cobrado, ninguna sobre el precio de lista. Al confirmar sale **una venta con una línea por servicio**; la diferencia con el precio de lista es descuento «Combo importado» (decisión de la administradora; aplica el máximo de descuento del salón y la política de comisión). La propina va en la primera línea. La división de filas aceptadas con el mismo texto se devuelve como `division_sugerida` (solo sugiere).

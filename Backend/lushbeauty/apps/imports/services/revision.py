@@ -7,6 +7,7 @@ from django.db import IntegrityError, transaction
 from openpyxl.utils import column_index_from_string, get_column_letter
 
 from apps.catalog import contracts as catalogo
+from apps.imports.domain.conversion import leer_monto
 from apps.imports.domain.filas import clasificar_filas
 from apps.imports.domain.mapeo import ENCABEZADOS, normalizar_encabezado
 from apps.imports.domain.precio import precio_distinto
@@ -113,7 +114,7 @@ def _sugerencias(filas):
     nombres = {s.id: s.nombre for s in catalogo.listar_servicios() if s.activo}
     alias = {
         normalizar_encabezado(texto): servicio_id
-        for texto, servicio_id in FilaImportacion.objects.filter(estado="ACEPTADA")
+        for texto, servicio_id in FilaImportacion.objects.filter(estado="ACEPTADA", division__isnull=True)
         .order_by("importacion__cargada_en").values_list("texto_servicio", "servicio_id")
     }
     sugeridas = {}
@@ -123,6 +124,28 @@ def _sugerencias(filas):
             servicio_id, origen = hallada
             sugeridas[fila["id"]] = {"servicio_id": str(servicio_id), "nombre": nombres[servicio_id], "origen": origen}
     return sugeridas
+
+
+def _divisiones_aprendidas():
+    """{texto normalizado: partes} según la última fila dividida y aceptada con ese texto."""
+    return {
+        normalizar_encabezado(texto): partes
+        for texto, partes in FilaImportacion.objects.filter(estado="ACEPTADA", division__isnull=False)
+        .order_by("importacion__cargada_en").values_list("texto_servicio", "division")
+    }
+
+
+def _con_nombres(partes, servicios):
+    """Las partes con el nombre del servicio, o None si alguna apunta a un servicio que ya no está activo."""
+    if not partes:
+        return None
+    salida = []
+    for parte in partes:
+        servicio = servicios.get(parte["servicio_id"])
+        if servicio is None or not servicio.activo:
+            return None
+        salida.append({**parte, "nombre": servicio.nombre})
+    return salida
 
 
 def listar_importaciones():
@@ -142,18 +165,30 @@ def obtener_revision(importacion_id):
         FilaImportacion.objects.filter(importacion=importacion)
         .order_by("hoja", "numero_fila")
         .values("id", "hoja", "numero_fila", "datos_originales", "texto_servicio", "estado", "observacion",
-                "servicio_id", "venta_id")
+                "servicio_id", "venta_id", "division")
     )
     sugerencias = _sugerencias(filas)
     servicios = {s.id: s for s in catalogo.listar_servicios()}
     for fila in filas:
-        servicio = servicios.get(fila["servicio_id"]) if fila["venta_id"] is None else None
+        servicio = servicios.get(fila["servicio_id"]) if fila["venta_id"] is None and not fila["division"] else None
         fila["precio_distinto"] = None if servicio is None else precio_distinto(
             fila["datos_originales"], importacion.mapeo.get(fila["hoja"], {}), servicio)
+    por_id = {str(s.id): s for s in servicios.values()}
+    aprendidas = _divisiones_aprendidas()
+    for fila in filas:
+        columna = importacion.mapeo.get(fila["hoja"], {}).get("monto", "")
+        monto = leer_monto(fila["datos_originales"].get(columna, ""))
+        fila["monto"] = None if monto is None else f"{monto:.2f}"
+        fila["division"] = _con_nombres(fila["division"], por_id)
+        fila["division_sugerida"] = None
+        if fila["estado"] == "PENDIENTE" and monto is not None:
+            clave = normalizar_encabezado(fila["texto_servicio"])
+            fila["division_sugerida"] = _con_nombres(aprendidas.get(clave), por_id)
     resumen = {"total": len(filas), "ACEPTADA": 0, "PENDIENTE": 0, "RECHAZADA": 0}
     for fila in filas:
         resumen[fila["estado"]] += 1
-        fila["sugerencia"] = sugerencias.get(fila["id"])
+        # Un texto que ya se dividió como combo no se sugiere como un solo servicio.
+        fila["sugerencia"] = None if fila["division_sugerida"] else sugerencias.get(fila["id"])
         for campo in ("id", "servicio_id", "venta_id"):
             fila[campo] = None if fila[campo] is None else str(fila[campo])
     return {

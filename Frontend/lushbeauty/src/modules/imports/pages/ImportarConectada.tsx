@@ -167,6 +167,7 @@ export function ImportarConectada({ token }: { token: string }) {
           )}
           <FilasRevision key={revision.id} filas={revision.filas} servicios={servicios} disabled={disabled}
             conPrecio={conPrecio}
+            onDivide={(fila, partes) => void run(async () => setRevision(await api.dividir(token, revision.id, fila, partes)))}
             onPrecio={(id, usar) => setConPrecio(usar ? [...conPrecio, id] : conPrecio.filter((otra) => otra !== id))}
             onReview={(cambio) => void run(async () => setRevision(await api.revisar(token, revision.id, cambio)))} />
           {revision.estado === 'EN_REVISION' && (

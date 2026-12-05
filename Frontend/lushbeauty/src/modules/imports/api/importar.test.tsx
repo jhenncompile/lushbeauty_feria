@@ -10,7 +10,7 @@ const json = (body: unknown, status = 200) => Promise.resolve(new Response(JSON.
 const fila = (id: string, extra: Partial<Fila> = {}): Fila => ({
   id, hoja: 'Enero', numero_fila: Number(id), datos_originales: { B: 'PEDI', C: 'Martita' }, texto_servicio: 'PEDI',
   estado: 'PENDIENTE', observacion: null, servicio_id: null, venta_id: null,
-  sugerencia: { servicio_id: 's1', nombre: 'Pedicura', origen: 'APROXIMADA' }, precio_distinto: null, ...extra,
+  sugerencia: { servicio_id: 's1', nombre: 'Pedicura', origen: 'APROXIMADA' }, precio_distinto: null, monto: '100.00', division: null, division_sugerida: null, ...extra,
 })
 
 const revision = (filas: Fila[]): Revision => ({
@@ -129,6 +129,30 @@ it('usa el precio de la planilla solo en las filas marcadas', async () => {
   await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Crear ventas' }))
   await waitFor(() => expect(llamada(fetch, '/confirmar/')).toBeDefined())
   expect(JSON.parse(String(llamada(fetch, '/confirmar/')?.[1]?.body))).toEqual({ precio_de_planilla: ['2'] })
+})
+
+it('divide un combo conocido: propone las partes y solo guarda si suman lo cobrado', async () => {
+  const user = userEvent.setup()
+  const conocida = revision([fila('2', {
+    sugerencia: null, monto: '120.00',
+    division_sugerida: [{ servicio_id: 's1', monto: '70.00', nombre: 'Pedicura' }, { servicio_id: 's1', monto: '40.00', nombre: 'Pedicura' }],
+  })])
+  const fetch = servidor(conocida, (url) => (url.endsWith('/division/') ? json(conocida) : undefined))
+  renderApp('/web/importar', ADMIN)
+  await user.click(await screen.findByRole('button', { name: 'Retomar ventas.xlsx' }))
+  await user.click(await screen.findByRole('button', { name: 'Dividir fila 2' }))
+  const dialogo = within(screen.getByRole('dialog'))
+  const guardar = dialogo.getByRole('button', { name: 'Guardar división' })
+  expect(dialogo.getByText('Suma Bs 110,00 de Bs 120,00 cobrados.')).toBeInTheDocument()
+  expect(guardar).toBeDisabled()
+  const segundo = dialogo.getByLabelText('Importe de la parte 2 (Bs)')
+  await user.clear(segundo)
+  await user.type(segundo, '50')
+  await user.click(guardar)
+  await waitFor(() => expect(llamada(fetch, '/filas/2/division/')).toBeDefined())
+  expect(JSON.parse(String(llamada(fetch, '/filas/2/division/')?.[1]?.body))).toEqual({
+    partes: [{ servicio_id: 's1', monto: '70.00' }, { servicio_id: 's1', monto: '50.00' }],
+  })
 })
 
 it('sin conexión no deja cargar ni retomar', async () => {
