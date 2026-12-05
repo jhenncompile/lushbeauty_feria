@@ -21,6 +21,12 @@ class SeedDemoTests(TestCase):
         return self.client.post("/api/auth/login", {"email": email, "password": CLAVE_DEMO},
                                 content_type="application/json")
 
+    @override_settings(ENTORNO="piloto")
+    def test_en_el_piloto_se_niega_aunque_este_en_modo_depuracion(self):
+        with self.assertRaisesMessage(CommandError, "piloto"):
+            sembrar()
+        self.assertEqual(self.login("admin@lush.test").status_code, 401)
+
     def test_crea_usuarios_que_pueden_iniciar_sesion_con_cada_rol(self):
         sembrar()
         esperados = {"admin@lush.test": "ADMINISTRADORA", "especialista@lush.test": "ESPECIALISTA",

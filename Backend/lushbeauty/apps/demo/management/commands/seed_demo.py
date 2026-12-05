@@ -10,6 +10,8 @@ class Command(BaseCommand):
     def handle(self, *args, **opciones):
         if not settings.DEBUG:
             raise CommandError("seed_demo solo corre con DJANGO_DEBUG=true: crea cuentas con una clave conocida.")
+        if settings.ENTORNO not in ("desarrollo", "demo"):
+            raise CommandError("seed_demo no corre en el ambiente piloto: ahí viven datos reales.")
         nuevos = sembrar()
         self.stdout.write(self.style.SUCCESS("Datos de demostración listos: " + ", ".join(f"{k}={v}" for k, v in nuevos.items())))
         self.stdout.write(f"Clave de todas las cuentas: {CLAVE_DEMO}")

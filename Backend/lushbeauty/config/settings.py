@@ -21,6 +21,9 @@ if not SECRET_KEY:
         raise ImproperlyConfigured("Define DJANGO_SECRET_KEY (o DJANGO_DEBUG=true en desarrollo).")
     SECRET_KEY = "solo-desarrollo-no-usar-en-produccion"
 
+# Ambiente: desarrollo | demo | piloto. Sin definir y sin depuración se asume el más restrictivo.
+ENTORNO = os.environ.get("LUSH_ENTORNO", "").strip().lower() or ("desarrollo" if DEBUG else "piloto")
+
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h]
 if DEBUG and not ALLOWED_HOSTS:
     ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
