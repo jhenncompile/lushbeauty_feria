@@ -3,6 +3,7 @@ import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Panel, ServiceRow, Tag } from '../../../shared/ui'
 import { PoliticasComision } from '../../commissions'
 import { useSession } from '../../identity'
+import { CostosMateriales } from '../components/CostosMateriales'
 import { COMBOS, ILLUSTRATIVE_POLICY, SERVICES } from '../fixtures'
 
 function percent(bps: number): string {
@@ -22,6 +23,7 @@ export function WebCatalogoPage() {
         <h1 className="display-lg">Catálogo y reglas</h1>
       </div>
       {token && <PoliticasComision key={token} token={token} />}
+      {token && <CostosMateriales key={`costos-${token}`} token={token} />}
       <div className="cols cols--21">
         <section aria-label="Servicios">
           <div style={{ borderTop: '1px solid var(--ink)' }}>
