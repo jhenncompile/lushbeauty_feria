@@ -17,7 +17,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 3 | [F06 importador-excel](F06-importador-excel.md) | T1, T2, T4–T7 implementadas; T3 parcial (faltan reglas de combos) | Alta |
 | 3-4 | [F07 dashboard-financiero](F07-dashboard-financiero.md) | T1–T4 implementadas; web conectada | Alta |
 | 4 | [F08 dss-contribucion-whatif](F08-dss-contribucion-whatif.md) | T1 parcial; T2–T6 implementadas (API y web); decisiones 3 y 13 | Protegida (ciclo DSS) |
-| 5 | [F09 dss-matriz-sensibilidad](F09-dss-matriz-sensibilidad.md) | T1–T3 implementadas; T4 parcial (web sin gráfico de sensibilidad); decisión 4 | Protegida (ciclo DSS) |
+| 5 | [F09 dss-matriz-sensibilidad](F09-dss-matriz-sensibilidad.md) | T1–T4 implementadas; decisión 4 | Protegida (ciclo DSS) |
 | 6 | [F10 dss-recomendacion-decisiones](F10-dss-recomendacion-decisiones.md) | T1–T7 implementadas (API, web y casos demo) | Protegida (ciclo DSS) |
 | 6-7 | [F11 lush-insight](F11-lush-insight.md) | T1–T5 implementadas sin IA externa (reglas); T6 no aplica | Recortable |
 | 7 | [F12 lush-guard](F12-lush-guard.md) | T1–T4 implementadas (reglas, estados y web); T5 opcional pendiente | Recortable |

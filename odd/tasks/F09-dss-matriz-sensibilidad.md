@@ -1,6 +1,6 @@
 # F09 · dss-matriz-sensibilidad
 
-**Plataformas:** BE · WEB  **Semana:** 5  **Estado:** T1–T3 implementadas; T4 parcial (web conectada); decisión 4 abierta
+**Plataformas:** BE · WEB  **Semana:** 5  **Estado:** T1–T4 implementadas; decisión 4 abierta
 
 ## Resultado esperado
 Comparar alternativas con criterios ponderados y ver si el ranking cambia al variar pesos y demanda.
@@ -17,7 +17,7 @@ DSS-03, DSS-04 · DSS-CP03 · Ficha DEC-02
 - [x] **F09-T1 [BE]** Matriz con puntuación ponderada normalizada. *RED:* pesos ≠ 100 %. *Acept.:* DSS-CP03, bloquea la evaluación o normaliza solo con confirmación visible. **Esquema DB:** los pesos viven en `decision` (por defecto 40/25/20/15 %, deben sumar exactamente 1); normalizar ocurre antes de guardar. Puntajes por escenario de 1 a 5. **Hecho:** módulo `criteria_evaluation` (ver su README); pesos que no suman 100 % se bloquean y solo se normalizan con `normalizar: true`.
 - [x] **F09-T2 [BE]** Reglas de exclusión previas al ranking. *RED:* alternativa que supera el descuento máximo aprobado. *Acept.:* se descarta antes de puntuar (la vista ya expone `elegible = tasa_descuento ≤ salon.descuento_maximo`). **Hecho:** se excluye antes de puntuar lo que supera `salon.descuento_maximo`.
 - [x] **F09-T3 [BE]** Sensibilidad automática a pesos y a demanda. *RED:* subir contribución de 40 % a 75 %. *Acept.:* el sistema detecta si cambia la preferida y lo explica. **Hecho:** barrido del peso de contribución (empate A/C en 70 %) y demanda de 90 a 140. La demanda no altera el ranking ponderado porque el documento no define cómo derivar el puntaje desde el volumen.
-- [~] **F09-T4 [WEB]** Editor de criterios/pesos, ranking y gráfico de sensibilidad. *Acept.:* la sensibilidad es visible, no oculta; los valores cualitativos se justifican. **Hecho:** editor de pesos con normalización confirmada, matriz, exclusiones y sensibilidad (peso y demanda) visibles. **Falta:** la sensibilidad se muestra como tramos en texto, no como gráfico; los puntajes no tienen justificación escrita (no hay columna).
+- [x] **F09-T4 [WEB]** Editor de criterios/pesos, ranking y gráfico de sensibilidad. *Acept.:* la sensibilidad es visible, no oculta; los valores cualitativos se justifican. **Hecho:** editor de pesos, ranking, gráfico de franjas de sensibilidad al peso (más su texto) y justificación opcional por puntaje (decisión del usuario, 2026-12-05).
 
 ## Dependencias
 F08. **Bloqueo a validar:** los pesos son de ejemplo y los valida la administradora.
@@ -29,5 +29,7 @@ T1–T3 (`feat/f09-matriz-sensibilidad`): RED observado antes de implementar. Pr
 
 Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 pruebas OK. La UI web solo consume `POST /api/auth/login`; Flutter no llama a la red.
 
+2026-12-05 (`feat/f09-justificacion-sensibilidad`): RED y GREEN en API y web; gráfico visto en Chromium con la demo. La sensibilidad a la demanda sigue solo en texto.
+
 ## Siguiente paso
-Terminar F09-T4: gráfico de sensibilidad y justificación de los puntajes (requiere acordar dónde guardarla). La decisión 4 sigue abierta.
+La decisión 4 (pesos definitivos) sigue abierta.
