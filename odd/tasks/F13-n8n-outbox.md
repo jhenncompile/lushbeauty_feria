@@ -1,6 +1,6 @@
 # F13 · n8n-outbox
 
-**Plataformas:** BE · TRANS  **Semana:** 7  **Estado:** T1 y T2 hechos (cierre y liquidación); faltan flujos n8n, enlace temporal y vista
+**Plataformas:** BE · TRANS  **Semana:** 7  **Estado:** T1, T2, T5 y T6 hechas; faltan el enlace temporal (T3) y los flujos n8n (T4)
 
 ## Resultado esperado
 Tres avisos automáticos (cierre, liquidación, alerta) que nunca duplican ni alteran la contabilidad.
@@ -18,8 +18,8 @@ RF-18 · HU-08 · CP-08, CP-10 · RN-08 · Anexos K y L
 - [x] **F13-T2 [BE]** Publicador con firma, `event_id` único y reintentos limitados. *RED:* CP-08, emitir dos veces `cierre_caja.aprobado`. *Acept.:* un solo aviso lógico (la restricción `UNIQUE (salon, tipo, entidad_id)` ya lo garantiza; `event_id` = `id`). El publicador es un proceso sin petición: fija `app.salon_id` por salón (RLS) y toma lotes con `FOR UPDATE SKIP LOCKED`. **Hecho:** `publicar_outbox` con firma HMAC, `event_id` = `id`, lotes con `SKIP LOCKED`, `app.salon_id` por salón y reintentos limitados (5) hasta `FALLIDO`; CP-08 pasa. **Auditoría 2026-11-26:** Existe: Publicador firmado con HMAC, lotes con `SKIP LOCKED`, reintentos limitados y CP-08 probado. Falta: Probarlo contra una instancia real de n8n. Bloquea: T4.
 - [ ] **F13-T3 [BE]** Enlace temporal autorizado para el PDF individual. *RED:* el enlace vence o lo usa otra persona. *Acept.:* se rechaza; no se envían importes personales en el evento. **Auditoría 2026-11-26:** Existe: Nada. Falta: Enlace temporal autorizado para el PDF, sin importes personales en el evento. Bloquea: F03-T4.
 - [ ] **F13-T4 [TRANS]** Flujos n8n E1, E2 y E3 exportados al repo, secretos fuera. *Acept.:* HU-08, el flujo registra éxito o fallo y permite reintentar. **Auditoría 2026-11-26:** Existe: Nada. Falta: Flujos E1, E2 y E3 exportados, con la verificación de firma y la deduplicación por `event_id`. Bloquea: Instancia de n8n.
-- [ ] **F13-T5 [BE]** Fallo de correo. *RED:* CP-10, error al enviar el PDF. *Acept.:* la nómina persiste y la notificación se reintenta. **Auditoría 2026-11-26:** Existe: Los eventos fallidos quedan `FALLIDO` y `reintentar` los devuelve a la cola. Falta: Notificación de nómina que se reintenta sin perder la liquidación. Bloquea: F03.
-- [~] **F13-T6 [WEB]** Vista de eventos y estado de envío. *Acept.:* la administradora ve los envíos fallidos. **Auditoría 2026-11-26:** Existe: Sección de automatizaciones en la web con fixtures (`notifications`). Falta: Listar eventos y estados reales (hay que exponer un endpoint). Bloquea: T1.
+- [x] **F13-T5 [BE]** Fallo de correo. *RED:* CP-10, error al enviar el PDF. *Acept.:* la nómina persiste y la notificación se reintenta. **Hecho:** probado que un fallo de envío deja intacta la liquidación aprobada y el aviso se reintenta.
+- [x] **F13-T6 [WEB]** Vista de eventos y estado de envío. *Acept.:* la administradora ve los envíos fallidos. **Hecho:** estados y reintento por API (permiso `ADMIN_USUARIOS`) y sección real en Ajustes.
 
 ## Dependencias
 F03, F04, F12. Las notificaciones nunca son el registro contable oficial.
@@ -29,5 +29,6 @@ Backend (`feat/f13-outbox-base`): `manage.py test` 202 pruebas OK en el contened
 
 Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 pruebas OK. La UI web solo consume `POST /api/auth/login`; Flutter no llama a la red.
 
+`feat/f13-eventos-vista` (2026-12-05): RED y GREEN del API y la web; CP-10 pasó sin cambiar código. No verificado: envío real a n8n ni la lista con avisos en el navegador (la demo no tiene).
 ## Siguiente paso
-F13-T4 (flujos n8n E1/E2, con verificación de firma y deduplicación por `event_id`) y F13-T3 (enlace temporal) cuando exista el PDF de F03-T4.
+T3 y T4: dependen de cómo se entrega el enlace y de tener una instancia de n8n.
