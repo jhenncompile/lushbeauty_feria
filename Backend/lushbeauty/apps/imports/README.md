@@ -12,10 +12,17 @@ La propuesta busca encabezados en las primeras 20 filas. Acepta hasta 30 hojas, 
 
 - `RECHAZADA` con causa si falta el servicio o supera 160 caracteres.
 - `PENDIENTE` en los demás casos. Una fila idéntica a otra anterior de la misma hoja (sin distinguir mayúsculas, tildes ni signos) lleva la observación «Posible duplicado de la fila N.».
-- Ninguna fila pasa a `ACEPTADA` en esta etapa.
+- Ninguna fila pasa a `ACEPTADA` sola: cada fila pendiente trae una `sugerencia` (nombre del catálogo, equivalencia aceptada antes o coincidencia aproximada con RapidFuzz ≥ 80; ante empate, nada).
 
 Admite 2000 filas por carga y rechaza el archivo completo si las supera. El mismo archivo en el mismo salón responde 409 `ARCHIVO_REPETIDO`. La respuesta del POST lista en `hojas_omitidas` las hojas que no se mapearon. `GET /api/v1/importaciones/{id}/` devuelve el reporte. Ambos requieren `IMPORTACION_GESTIONAR`.
 
-Contrato: `proponer_mapeo`, `registrar_revision` y `obtener_revision`. Tablas propias: `importacion` y `fila_importacion`, con RLS y auditoría; `servicio_id`, `venta_id` y `usuario_id` son referencias por ID.
+## Revisión y confirmación
+
+- `POST /api/v1/importaciones/{id}/filas/` `{filas, estado, servicio_id?, motivo?}`: aceptar exige servicio activo y rechazar exige motivo.
+- `POST /api/v1/importaciones/{id}/confirmar/` `{metodo_pago?, especialistas?: {texto: id}}`: crea una venta (`IMPORTACION`) por fila aceptada, en una transacción; el id de la fila es la clave de idempotencia. La comisión la calcula la regla vigente (la columna de comisión de la planilla se ignora). La clienta no se importa.
+- Una fila vuelve a `PENDIENTE` con su causa si: no se reconoce la especialista, la fecha falta o es futura, un importe no se entiende, **el monto no es el precio actual del catálogo menos el descuento**, falta el método de pago, o `sales` rechaza la venta (p. ej. sin regla de comisión en esa fecha).
+- La importación pasa a `CONFIRMADA` cuando no quedan filas pendientes.
+
+Contrato: `proponer_mapeo`, `registrar_revision`, `obtener_revision`, `revisar_filas` y `confirmar`. Usa los contratos de `catalog`, `sales` y `audit`. Tablas propias: `importacion` y `fila_importacion`, con RLS y auditoría; `servicio_id`, `venta_id` y `usuario_id` son referencias por ID.
 
 Eventos publicados o consumidos en esta etapa: ninguno.

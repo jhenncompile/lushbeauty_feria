@@ -1,0 +1,190 @@
+import json
+from datetime import date
+from decimal import Decimal
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import SimpleTestCase, TestCase
+
+from apps.catalog.contracts import crear_especialista, crear_servicio
+from apps.commissions.contracts import crear_version
+from apps.identity.contracts import ADMINISTRADORA, ESPECIALISTA, crear_salon, crear_usuario
+from apps.imports.domain.conversion import leer_fecha, leer_metodo, leer_monto
+from apps.imports.domain.sugerencia import sugerir
+from apps.imports.tests.test_revision import CLAVE, planilla
+from apps.sales.contracts import cobros_confirmados
+from shared import tenancy
+
+
+class ConversionTests(SimpleTestCase):
+    def test_montos_fechas_y_metodos(self):
+        self.assertEqual(leer_monto("Bs 80,50"), Decimal("80.50"))
+        self.assertEqual(leer_monto("1.200,00"), Decimal("1200.00"))
+        self.assertEqual(leer_monto("80"), Decimal("80.00"))
+        for dudoso in ("1.200", "ochenta", "-5", "", "12,345"):
+            self.assertIsNone(leer_monto(dudoso), dudoso)
+        self.assertEqual(leer_fecha("05/01/2026"), date(2026, 1, 5))
+        self.assertEqual(leer_fecha("2026-01-05T00:00:00"), date(2026, 1, 5))
+        self.assertIsNone(leer_fecha("31/02/2026"))
+        self.assertEqual(leer_metodo(" qr "), "QR")
+        self.assertEqual(leer_metodo("Transferencia"), "TRANSFERENCIA")
+        self.assertIsNone(leer_metodo("fiado"))
+
+
+class SugerenciaTests(SimpleTestCase):
+    CATALOGO = {"p": "Pedicura", "m": "Manicura", "g": "Manicura gel"}
+
+    def test_orden_nombre_alias_aproximado(self):
+        self.assertEqual(sugerir("  MANICURA ", self.CATALOGO, {}), ("m", "CATALOGO"))
+        self.assertEqual(sugerir("uñas pies", self.CATALOGO, {"unas pies": "p"}), ("p", "ALIAS"))
+        self.assertEqual(sugerir("PEDI", self.CATALOGO, {}), ("p", "APROXIMADA"))
+        self.assertIsNone(sugerir("tinte", self.CATALOGO, {}))
+
+    def test_un_empate_no_se_adivina(self):
+        self.assertIsNone(sugerir("mani", {"m": "Manicura", "g": "Manicura gel"}, {}))
+
+    def test_un_alias_de_un_servicio_que_ya_no_existe_se_ignora(self):
+        self.assertIsNone(sugerir("xyz", self.CATALOGO, {"xyz": "borrado"}))
+
+
+ENCABEZADO = ["Fecha", "Servicio", "Especialista", "Monto", "Método de pago"]
+MAPEO = [{"hoja": "Hoja", "fila_encabezado": 1,
+          "columnas": {"fecha": "A", "servicio": "B", "especialista": "C", "monto": "D", "metodo_pago": "E"}}]
+
+
+class ConfirmacionTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.salon = crear_salon("Salón A (sintético)")
+        for email, rol in (("admin@a.test", ADMINISTRADORA), ("esp@a.test", ESPECIALISTA)):
+            usuario = crear_usuario(cls.salon, nombre=email, email=email, password=CLAVE, roles=[rol])
+            if rol == ADMINISTRADORA:
+                admin = usuario
+        tenancy.activar(cls.salon, admin)
+        cls.pedicura = crear_servicio(categoria="Uñas", nombre="Pedicura", precio_lista=Decimal("80")).id
+        cls.marta = crear_especialista(nombre="Marta", sueldo_fijo=Decimal("0")).id
+        crear_version(porcentaje=Decimal("0.35"), base="PRECIO_LISTA", desde=date(2026, 1, 1), motivo="inicial",
+                      hoy=date(2026, 1, 1))
+        tenancy.limpiar()
+
+    def tearDown(self):
+        tenancy.limpiar()
+
+    def auth(self, email="admin@a.test"):
+        r = self.client.post("/api/auth/login", {"email": email, "password": CLAVE}, content_type="application/json")
+        tenancy.limpiar()
+        return {"HTTP_AUTHORIZATION": f"Bearer {r.json()['token']}"}
+
+    def cargar(self, *filas, mapeo=MAPEO):
+        datos = {"archivo": SimpleUploadedFile("v.xlsx", planilla(ENCABEZADO, *filas)), "mapeo": json.dumps(mapeo)}
+        r = self.client.post("/api/v1/importaciones/revision/", datos, **self.auth())
+        self.assertEqual(r.status_code, 201, r.content)
+        return r.json()
+
+    def post(self, ruta, cuerpo, email="admin@a.test"):
+        return self.client.post(f"/api/v1/importaciones/{ruta}", cuerpo, content_type="application/json",
+                                **self.auth(email))
+
+    def aceptar(self, revision, filas=None):
+        ids = [f["id"] for f in (filas or revision["filas"])]
+        r = self.post(f"{revision['id']}/filas/", {"filas": ids, "estado": "ACEPTADA", "servicio_id": str(self.pedicura)})
+        self.assertEqual(r.status_code, 200, r.content)
+        return r.json()
+
+    def ventas(self):
+        tenancy.activar(self.salon, None)
+        try:
+            return cobros_confirmados(date(2026, 1, 1), date(2026, 12, 31))
+        finally:
+            tenancy.limpiar()
+
+    def test_cp05_pedi_con_y_sin_espacios_sugiere_el_mismo_servicio(self):
+        r = self.cargar(["05/01/2026", " PEDI", "Marta", 80, "QR"], ["06/01/2026", "PEDI", "Marta", 80, "QR"])
+        sugeridas = [f["sugerencia"] for f in r["filas"]]
+        self.assertEqual([s["servicio_id"] for s in sugeridas], [str(self.pedicura)] * 2)
+        self.assertEqual({f["estado"] for f in r["filas"]}, {"PENDIENTE"})
+
+    def test_lo_aceptado_antes_se_sugiere_despues(self):
+        self.aceptar(self.cargar(["05/01/2026", "pies spa", "Marta", 80, "QR"]))
+        r = self.cargar(["07/01/2026", "PIES  SPA", "Marta", 80, "QR"])
+        self.assertEqual(r["filas"][0]["sugerencia"]["origen"], "ALIAS")
+
+    def test_confirmar_crea_las_ventas_una_sola_vez(self):
+        r = self.cargar(["05/01/2026", "Pedicura", "marta", 80, "QR"], ["06/01/2026", "Pedicura", "Marta", 80, "efectivo"])
+        self.aceptar(r)
+        confirmado = self.post(f"{r['id']}/confirmar/", {})
+        self.assertEqual(confirmado.status_code, 200, confirmado.content)
+        self.assertEqual(confirmado.json()["ventas_creadas"], 2)
+        self.assertEqual(confirmado.json()["estado"], "CONFIRMADA")
+        self.assertEqual(len(self.ventas()), 2)
+        self.assertEqual(self.post(f"{r['id']}/confirmar/", {}).status_code, 409)
+        self.assertEqual(len(self.ventas()), 2)
+
+    def test_el_metodo_que_falta_lo_elige_la_administradora_y_queda_registrado(self):
+        r = self.cargar(["05/01/2026", "Pedicura", "Marta", 80, None])
+        self.aceptar(r)
+        sin = self.post(f"{r['id']}/confirmar/", {}).json()
+        self.assertEqual((sin["ventas_creadas"], sin["estado"]), (0, "EN_REVISION"))
+        self.assertIn("método de pago", sin["filas"][0]["observacion"])
+        self.aceptar(sin)
+        con = self.post(f"{r['id']}/confirmar/", {"metodo_pago": "QR"}).json()
+        self.assertEqual(con["ventas_creadas"], 1)
+        self.assertIn("elegido al confirmar: QR", con["filas"][0]["observacion"])
+
+    def test_una_fila_que_no_se_puede_convertir_queda_pendiente_con_la_causa(self):
+        r = self.cargar(
+            ["05/01/2026", "Pedicura", "Desconocida", 80, "QR"],
+            ["05/01/2026", "Pedicura", "Marta", 95, "QR"],
+            ["ayer", "Pedicura", "Marta", 80, "QR"],
+            ["05/01/2025", "Pedicura", "Marta", 80, "QR"],
+            ["05/01/2026", "Pedicura", "Marta", 80, "QR"],
+        )
+        self.aceptar(r)
+        c = self.post(f"{r['id']}/confirmar/", {}).json()
+        self.assertEqual(c["ventas_creadas"], 1)
+        self.assertEqual(c["estado"], "EN_REVISION")
+        causas = [f["observacion"] for f in c["filas"] if f["estado"] == "PENDIENTE"]
+        self.assertEqual(len(causas), 4)
+        for fragmento, causa in zip(("especialista", "precio del catálogo", "fecha", "comisión"), causas):
+            self.assertIn(fragmento, causa)
+
+    def test_la_especialista_se_puede_asignar_al_confirmar(self):
+        r = self.cargar(["05/01/2026", "Pedicura", "Martita", 80, "QR"])
+        self.aceptar(r)
+        c = self.post(f"{r['id']}/confirmar/", {"especialistas": {"Martita": str(self.marta)}}).json()
+        self.assertEqual(c["ventas_creadas"], 1, c)
+
+    def test_si_falla_a_mitad_no_queda_nada(self):
+        from unittest.mock import patch
+        from apps.imports.services import confirmacion
+
+        r = self.cargar(["05/01/2026", "Pedicura", "Marta", 80, "QR"], ["06/01/2026", "Pedicura", "Marta", 80, "QR"])
+        self.aceptar(r)
+        real, llamadas = confirmacion.ventas.registrar_venta, []
+
+        def falla_en_la_segunda(**kwargs):
+            llamadas.append(1)
+            if len(llamadas) == 2:
+                raise RuntimeError("corte simulado")
+            return real(**kwargs)
+
+        with patch.object(confirmacion.ventas, "registrar_venta", falla_en_la_segunda):
+            with self.assertRaises(RuntimeError):
+                self.post(f"{r['id']}/confirmar/", {})
+        tenancy.limpiar()
+        self.assertEqual(self.ventas(), [])
+
+    def test_rechazar_pide_motivo_y_una_fila_importada_no_cambia(self):
+        r = self.cargar(["05/01/2026", "Pedicura", "Marta", 80, "QR"])
+        fila = r["filas"][0]["id"]
+        ruta = f"{r['id']}/filas/"
+        self.assertEqual(self.post(ruta, {"filas": [fila], "estado": "RECHAZADA"}).status_code, 400)
+        self.assertEqual(self.post(ruta, {"filas": [fila], "estado": "ACEPTADA"}).status_code, 400)
+        self.aceptar(r)
+        self.post(f"{r['id']}/confirmar/", {})
+        cambio = self.post(ruta, {"filas": [fila], "estado": "RECHAZADA", "motivo": "x"})
+        self.assertEqual(cambio.status_code, 409)
+
+    def test_solo_la_administradora(self):
+        r = self.cargar(["05/01/2026", "Pedicura", "Marta", 80, "QR"])
+        self.assertEqual(self.post(f"{r['id']}/confirmar/", {}, "esp@a.test").status_code, 403)
+        self.assertEqual(self.post(f"{r['id']}/filas/", {}, "esp@a.test").status_code, 403)

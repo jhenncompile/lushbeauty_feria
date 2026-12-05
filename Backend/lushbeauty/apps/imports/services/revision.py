@@ -6,8 +6,10 @@ from hashlib import sha256
 from django.db import IntegrityError, transaction
 from openpyxl.utils import column_index_from_string, get_column_letter
 
+from apps.catalog import contracts as catalogo
 from apps.imports.domain.filas import clasificar_filas
-from apps.imports.domain.mapeo import ENCABEZADOS
+from apps.imports.domain.mapeo import ENCABEZADOS, normalizar_encabezado
+from apps.imports.domain.sugerencia import sugerir
 from apps.imports.persistence.models import FilaImportacion, Importacion
 from apps.imports.services.libro import MAX_COLUMNAS, PlanillaInvalida, abrir_libro
 from shared.tenancy import salon_actual
@@ -88,6 +90,7 @@ def registrar_revision(archivo, nombre_archivo, mapeo, *, usuario_id):
             importacion = Importacion.objects.create(
                 salon_id=salon_actual(), usuario_id=usuario_id,
                 nombre_archivo=nombre_archivo[:200], hash_archivo=huella,
+                mapeo={hoja["hoja"]: hoja["columnas"] for hoja in mapeo},
             )
             FilaImportacion.objects.bulk_create([
                 FilaImportacion(
@@ -104,6 +107,23 @@ def registrar_revision(archivo, nombre_archivo, mapeo, *, usuario_id):
     return {**obtener_revision(importacion.id), "hojas_omitidas": omitidas}
 
 
+def _sugerencias(filas):
+    """{fila_id: sugerencia} para las filas pendientes. Los alias salen de las filas ya aceptadas."""
+    nombres = {s.id: s.nombre for s in catalogo.listar_servicios() if s.activo}
+    alias = {
+        normalizar_encabezado(texto): servicio_id
+        for texto, servicio_id in FilaImportacion.objects.filter(estado="ACEPTADA")
+        .order_by("importacion__cargada_en").values_list("texto_servicio", "servicio_id")
+    }
+    sugeridas = {}
+    for fila in filas:
+        hallada = sugerir(fila["texto_servicio"], nombres, alias) if fila["estado"] == "PENDIENTE" else None
+        if hallada:
+            servicio_id, origen = hallada
+            sugeridas[fila["id"]] = {"servicio_id": str(servicio_id), "nombre": nombres[servicio_id], "origen": origen}
+    return sugeridas
+
+
 def obtener_revision(importacion_id):
     """Reporte fila por fila de una carga del salón activo, o None."""
     importacion = Importacion.objects.filter(id=importacion_id).first()
@@ -112,12 +132,16 @@ def obtener_revision(importacion_id):
     filas = list(
         FilaImportacion.objects.filter(importacion=importacion)
         .order_by("hoja", "numero_fila")
-        .values("id", "hoja", "numero_fila", "datos_originales", "texto_servicio", "estado", "observacion")
+        .values("id", "hoja", "numero_fila", "datos_originales", "texto_servicio", "estado", "observacion",
+                "servicio_id", "venta_id")
     )
+    sugerencias = _sugerencias(filas)
     resumen = {"total": len(filas), "ACEPTADA": 0, "PENDIENTE": 0, "RECHAZADA": 0}
     for fila in filas:
         resumen[fila["estado"]] += 1
-        fila["id"] = str(fila["id"])
+        fila["sugerencia"] = sugerencias.get(fila["id"])
+        for campo in ("id", "servicio_id", "venta_id"):
+            fila[campo] = None if fila[campo] is None else str(fila[campo])
     return {
         "id": str(importacion.id), "estado": importacion.estado,
         "nombre_archivo": importacion.nombre_archivo, "resumen": resumen, "filas": filas,
