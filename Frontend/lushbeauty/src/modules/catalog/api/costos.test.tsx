@@ -15,7 +15,7 @@ it('muestra el historial de costos de un servicio y registra uno nuevo con su fu
     if (url.endsWith('/costos/')) {
       return json({ vigente: FILA, costo_base: '15.00', historial: [FILA] }, init?.method === 'POST' ? 201 : 200)
     }
-    if (url.endsWith('/servicios/')) return json([{ id: 's1', nombre: 'Pedicura', activo: true }])
+    if (url.endsWith('/servicios/')) return json([{ id: 's1', nombre: 'Pedicura', categoria: 'Uñas', precio_lista: '100.00', activo: true }])
     return json([])
   })
   vi.stubGlobal('fetch', fetch)
