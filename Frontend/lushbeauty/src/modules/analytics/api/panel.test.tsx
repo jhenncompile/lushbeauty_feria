@@ -29,7 +29,7 @@ it('muestra las cifras del servidor, cada una con su reporte fuente', async () =
   expect(within(resumen).getByRole('link', { name: 'Ver nómina' })).toHaveAttribute('href', '/web/nomina')
   expect(screen.getByRole('link', { name: 'Ver caja' })).toHaveAttribute('href', '/web/caja')
   expect(screen.queryByText('Ilustrativo')).not.toBeInTheDocument()
-  expect(fetch.mock.calls[0][0]).toMatch(/\/analytics\/panel\/\?desde=\d{4}-\d\d-01&hasta=\d{4}-\d\d-\d\d$/)
+  expect(fetch.mock.calls.find(([url]) => url.includes('/panel/'))?.[0]).toMatch(/\/analytics\/panel\/\?desde=\d{4}-\d\d-01&hasta=\d{4}-\d\d-\d\d$/)
 })
 
 it('filtra por período y especialista', async () => {
@@ -45,6 +45,18 @@ it('filtra por período y especialista', async () => {
   expect(fetch.mock.calls.at(-1)?.[0]).toMatch(/desde=2026-01-05&hasta=[\d-]+&especialista_id=e1$/)
 })
 
+it('filtra por servicio', async () => {
+  const user = userEvent.setup()
+  const fetch = vi.fn((url: string) => (url.endsWith('/servicios/') ? json([{ id: 's1', nombre: 'Pedicura' }]) : json(PANEL)))
+  vi.stubGlobal('fetch', fetch)
+  renderApp('/web/panel', ADMIN)
+  await screen.findByRole('option', { name: 'Pedicura' })
+  await user.selectOptions(screen.getByLabelText('Servicio'), 's1')
+  await user.click(screen.getByRole('button', { name: 'Consultar período' }))
+  await screen.findByRole('region', { name: 'Resumen' })
+  expect(fetch.mock.calls.at(-1)?.[0]).toMatch(/&servicio_id=s1$/)
+})
+
 it('sin datos lo dice, en vez de mostrar ceros', async () => {
   vi.stubGlobal('fetch', vi.fn(() => json(VACIO)))
   renderApp('/web/panel', ADMIN)
@@ -54,13 +66,13 @@ it('sin datos lo dice, en vez de mostrar ceros', async () => {
 
 it('avisa mientras carga y permite reintentar si falla', async () => {
   const user = userEvent.setup()
-  const fetch = vi.fn(() => json({ detail: 'El rango no puede pasar de 366 días.' }, 400))
+  const fetch = vi.fn((url: string) => (url.endsWith('/servicios/') ? json([]) : json({ detail: 'El rango no puede pasar de 366 días.' }, 400)))
   vi.stubGlobal('fetch', fetch)
   renderApp('/web/panel', ADMIN)
   expect(screen.getByText('Cargando panel…')).toBeInTheDocument()
   expect(await screen.findByRole('alert')).toHaveTextContent('366 días')
   await user.click(screen.getByRole('button', { name: 'Reintentar consulta' }))
-  expect(fetch).toHaveBeenCalledTimes(2)
+  expect(fetch.mock.calls.filter(([url]) => url.includes('/panel/'))).toHaveLength(2)
 })
 
 it('el lector no ve enlaces a pantallas que no puede abrir', async () => {

@@ -13,7 +13,7 @@ Pruebas: `scripts/informe_casos.py` e [informe de casos](informe-casos.md).
 | F04 Cierre de caja | Sí | Sí | Sí | Sí | Sí | Datos reales del piloto (decisión 5) | |
 | F05 Sin conexión | Sí | Sí | Sí | Sí | Sí | Publicar con HTTPS y repetir en el teléfono | |
 | F06 Importador | Sí | Sí | Sí | Sí | Sí | Probar con una planilla y combos reales | |
-| F07 Panel | Parcial | Sí | Sí | Sí | Sí | Filtro por servicio | |
+| F07 Panel | Sí | Sí | Sí | Sí | Sí | — | |
 | F08 Contribución y What-If | Sí | Sí | Sí | Sí | Sí | Cargar los costos reales (decisión 3) | |
 | F09 Matriz | Sí | Sí | Sí | Sí | Sí | — | |
 | F10 Recomendación | Sí | Sí | Sí | Sí | Sí | Rúbrica del Anexo Q | |

@@ -20,7 +20,15 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
   const [datos, setDatos] = useState<Panel | null>(null)
   const [personas, setPersonas] = useState<Panel['por_especialista']>([])
   const [error, setError] = useState('')
+  const [catalogo, setCatalogo] = useState<Array<{ id: string; nombre: string }>>([])
   const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    // Sin la lista de servicios el panel sigue sirviendo: solo queda sin ese filtro.
+    api.servicios(token).then((lista) => { if (active) setCatalogo(lista) }).catch(() => {})
+    return () => { active = false }
+  }, [token])
 
   useEffect(() => {
     let active = true
@@ -28,7 +36,7 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
       .then((respuesta) => {
         if (!active) return
         setDatos(respuesta)
-        if (!filtro.especialista_id) setPersonas(respuesta.por_especialista)
+        if (!filtro.especialista_id && !filtro.servicio_id) setPersonas(respuesta.por_especialista)
       })
       .catch((failure: Error) => { if (active) setError(failure.message) })
     return () => { active = false }
@@ -66,6 +74,14 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
             onChange={(event) => setBorrador({ ...borrador, especialista_id: event.target.value || undefined })}>
             <option value="">Todo el salón</option>
             {personas.map((p) => <option key={p.especialista_id} value={p.especialista_id}>{p.nombre ?? 'Especialista'}</option>)}
+          </select>
+        </label>
+        <label className="lb-field">
+          <span className="lb-field__label">Servicio</span>
+          <select className="sel" value={borrador.servicio_id ?? ''}
+            onChange={(event) => setBorrador({ ...borrador, servicio_id: event.target.value || undefined })}>
+            <option value="">Todos los servicios</option>
+            {catalogo.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
           </select>
         </label>
         <Button type="submit" variant="secondary" disabled={!online}>Consultar período</Button>

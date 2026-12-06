@@ -37,7 +37,8 @@ class PanelView(APIView):
         else:
             return _denegar(request, "REPORTES_VER")
         try:
-            resultado, nombres = panel.construir(d["desde"], d["hasta"], especialista_id=filtro)
+            resultado, nombres = panel.construir(d["desde"], d["hasta"], especialista_id=filtro,
+                                               servicio_id=d.get("servicio_id"))
         except PanelRechazado as error:
             return Response({"detail": error.mensaje, "codigo": error.codigo}, status=error.estado)
         return Response(ser.panel_salida(resultado, nombres))

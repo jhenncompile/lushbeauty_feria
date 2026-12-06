@@ -65,7 +65,7 @@ def descuentos_confirmados(desde, hasta) -> list[tuple]:
     return [(f["dia"], f["total"]) for f in filas]
 
 
-def resumen_de_lineas(desde, hasta, especialista_id=None):
+def resumen_de_lineas(desde, hasta, especialista_id=None, servicio_id=None):
     """Totales de líneas de ventas CONFIRMADAS por (día, especialista) y la cantidad de ventas distintas.
 
     Devuelve (filas, ventas) con filas = [(día, especialista_id, servicios, bruto, descuento, cobrado,
@@ -84,6 +84,8 @@ def resumen_de_lineas(desde, hasta, especialista_id=None):
                                    venta__fecha_servicio__gte=inicio, venta__fecha_servicio__lt=fin)
     if especialista_id is not None:
         qs = qs.filter(especialista_id=especialista_id)
+    if servicio_id is not None:
+        qs = qs.filter(servicio_id=servicio_id)
     cero = Value(0, output_field=DecimalField(max_digits=12, decimal_places=2))
     filas = (qs.annotate(dia=TruncDate("venta__fecha_servicio"))
              .values("dia", "especialista_id")
