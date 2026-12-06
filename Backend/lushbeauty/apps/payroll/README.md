@@ -15,6 +15,8 @@ Lee ventas por `sales.lineas_para_liquidar`, el sueldo fijo por `catalog.obtener
 
 **Reglas de negocio**
 - Una deducción es un monto **negativo** con **motivo** obligatorio y tipo `ADELANTO`, `FALTA` o `MATERIAL`; no se acepta sobre una semana ya aprobada (409). `AJUSTE` y `EXCEDENTE` no se crean a mano.
+- Un `AJUSTE` o `EXCEDENTE` asignado a una semana que nunca se aprobó entra en la siguiente que se apruebe. El excedente sale de la última semana aprobada anterior, aunque haya semanas saltadas.
+- El detalle de un borrador muestra totales calculados en el momento (sin guardarlos).
 - El borrador es idempotente: regenerarlo recalcula el mismo registro (una fila por especialista y semana). Una semana aprobada no se recalcula (409). **El borrador no marca ni bloquea ventas**: anular una venta sigue permitido y el siguiente recálculo la descuenta. La congelación de líneas y movimientos ocurre al aprobar (F03-T3).
 - **Ventas que llegan tarde (decisión del usuario, 2026-12-05):** una venta CONFIRMADA con fecha de una semana ya aprobada (registro posterior, importación o envío sin conexión) entra en la siguiente liquidación de esa especialista, en «Servicios de semanas anteriores», y queda ligada a ella al aprobar. La semana aprobada no cambia.
 - Aparte de esas, solo cuentan líneas de ventas CONFIRMADAS del día de servicio dentro de la semana. Las líneas anteriores a F02 (sin snapshot) aportan 0 y se avisan en `lineas_sin_comision`.

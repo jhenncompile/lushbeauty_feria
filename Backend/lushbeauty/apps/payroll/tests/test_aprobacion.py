@@ -309,3 +309,51 @@ class VentasTardiasTests(AprobarTestCase):
         texto = texto_del_pdf(pdf)
         self.assertIn("Servicios de semanas anteriores", texto)
         self.assertNotIn("Servicios del período", texto)
+
+
+class MovimientosPendientesTests(AprobarTestCase):
+    """Un ajuste o excedente no se pierde si la semana a la que se asignó nunca se aprueba."""
+
+    TERCERA = SIGUIENTE + timedelta(days=7)
+
+    def aprobar_semana(self, auth, fecha=None):
+        r = self.aprobar(auth, self.borrador(auth, fecha=fecha)["id"])
+        self.assertEqual(r.status_code, 200, r.content)
+        return r.json()
+
+    def test_un_ajuste_de_una_semana_sin_aprobar_pasa_a_la_siguiente_aprobada(self):
+        admin = self.login("admin@a.test")
+        venta = self.vender(admin)
+        self.aprobar_semana(admin)
+        self.post(admin, {"motivo": "Error"}, ruta=f"/api/v1/ventas/{venta['id']}/anular/")
+        self.borrador(admin, fecha=SIGUIENTE)  # crea el ajuste y nunca se aprueba
+
+        tercera = self.aprobar_semana(admin, fecha=self.TERCERA)
+        self.assertEqual([(m["tipo"], m["monto"]) for m in tercera["movimientos"]], [("AJUSTE", "-42.00")])
+        self.assertEqual(tercera["neto"], "1458.00")
+        self.assertEqual(self.borrador(admin, fecha=SIGUIENTE)["movimientos"], [])  # ya está pagado
+
+    def test_el_excedente_pasa_aunque_se_salte_una_semana(self):
+        admin = self.login("admin@a.test")
+        self.deducir(admin, monto="-1600.00")
+        self.assertEqual(self.aprobar_semana(admin)["excedente"], "100.00")
+
+        tercera = self.aprobar_semana(admin, fecha=self.TERCERA)
+        self.assertEqual([(m["tipo"], m["monto"]) for m in tercera["movimientos"]], [("EXCEDENTE", "-100.00")])
+        self.assertEqual(self.borrador(admin, fecha=SIGUIENTE)["movimientos"], [])  # una sola vez
+
+    def test_el_excedente_de_un_borrador_abandonado_no_se_duplica(self):
+        admin = self.login("admin@a.test")
+        self.deducir(admin, monto="-1600.00")
+        self.aprobar_semana(admin)
+        self.borrador(admin, fecha=SIGUIENTE)
+
+        tercera = self.aprobar_semana(admin, fecha=self.TERCERA)
+        self.assertEqual([(m["tipo"], m["monto"]) for m in tercera["movimientos"]], [("EXCEDENTE", "-100.00")])
+
+    def test_el_detalle_de_un_borrador_muestra_totales_al_dia(self):
+        admin = self.login("admin@a.test")
+        lid = self.borrador(admin)["id"]
+        self.vender(admin)
+        d = self.client.get(f"{LIST}{lid}/", **admin).json()
+        self.assertEqual((d["total_comision"], d["neto"]), ("42.00", "1542.00"))

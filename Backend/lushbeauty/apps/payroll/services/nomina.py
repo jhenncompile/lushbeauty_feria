@@ -8,6 +8,7 @@ from uuid import UUID
 from decimal import Decimal
 
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from apps.audit.contracts import registrar_evento
@@ -62,13 +63,13 @@ def registrar_deduccion(*, especialista_id, tipo: str, monto, motivo: str, fecha
 
 
 def _arrastrar_excedente(especialista_id, inicio: date) -> None:
-    """Si la semana anterior (ya aprobada) terminó con excedente, entra como deducción en esta."""
-    previa = Liquidacion.objects.filter(especialista_id=especialista_id, periodo_fin=inicio - timedelta(days=1)) \
-        .exclude(estado=Liquidacion.Estado.BORRADOR).first()
+    """Si la última semana aprobada anterior terminó con excedente y aún no se arrastró, entra como deducción en esta."""
+    previa = Liquidacion.objects.filter(especialista_id=especialista_id, periodo_fin__lt=inicio) \
+        .exclude(estado=Liquidacion.Estado.BORRADOR).order_by("-periodo_fin").first()
     if previa is None or previa.excedente <= 0:
         return
     if MovimientoNomina.objects.filter(especialista_id=especialista_id, tipo=MovimientoNomina.Tipo.EXCEDENTE,
-                                       fecha=inicio).exists():
+                                       fecha__gt=previa.periodo_fin).exists():
         return
     MovimientoNomina.objects.create(
         salon_id=tenancy.salon_actual(), especialista_id=especialista_id, tipo=MovimientoNomina.Tipo.EXCEDENTE,
@@ -97,8 +98,12 @@ def _ajustar_ventas_anuladas(especialista_id, inicio: date) -> None:
 
 
 def _movimientos_del_periodo(especialista_id, inicio: date, fin: date) -> list[MovimientoNomina]:
-    return list(MovimientoNomina.objects.filter(especialista_id=especialista_id, fecha__gte=inicio, fecha__lte=fin,
-                                                liquidacion_id__isnull=True).order_by("fecha", "id"))
+    """Movimientos sin liquidar de la semana. Los ajustes y excedentes (los crea el sistema una sola vez) de semanas
+    anteriores que nunca se aprobaron también entran, para que no se pierdan."""
+    del_sistema = (MovimientoNomina.Tipo.AJUSTE, MovimientoNomina.Tipo.EXCEDENTE)
+    return list(MovimientoNomina.objects.filter(especialista_id=especialista_id, liquidacion_id__isnull=True,
+                                                fecha__lte=fin)
+                .filter(Q(fecha__gte=inicio) | Q(tipo__in=del_sistema)).order_by("fecha", "id"))
 
 
 def _lineas_del_borrador(especialista_id, inicio: date, fin: date) -> list:
@@ -110,6 +115,19 @@ def _lineas_del_borrador(especialista_id, inicio: date, fin: date) -> list:
     atrasadas = [linea for semana in cerradas
                  for linea in ventas.lineas_para_liquidar(especialista_id, semana.periodo_inicio, semana.periodo_fin)]
     return atrasadas + ventas.lineas_para_liquidar(especialista_id, inicio, fin)
+
+
+def _totales(especialista, lineas, movimientos):
+    return dominio.calcular(
+        especialista.sueldo_fijo,
+        sum((l.comision or Decimal("0.00") for l in lineas), Decimal("0.00")),
+        sum((l.propina for l in lineas), Decimal("0.00")),
+        sum((m.monto for m in movimientos), Decimal("0.00")))
+
+
+def _valores(totales) -> dict:
+    return dict(sueldo_fijo=totales.sueldo_fijo, total_comision=totales.comision, total_propina=totales.propina,
+                total_movimientos=totales.movimientos, neto=totales.neto, excedente=totales.excedente)
 
 
 def generar_borrador(*, especialista_id, fecha: date) -> Detalle:
@@ -126,14 +144,7 @@ def generar_borrador(*, especialista_id, fecha: date) -> Detalle:
         _ajustar_ventas_anuladas(especialista_id, inicio)
         lineas = _lineas_del_borrador(especialista_id, inicio, fin)
         movimientos = _movimientos_del_periodo(especialista_id, inicio, fin)
-        totales = dominio.calcular(
-            especialista.sueldo_fijo,
-            sum((l.comision or Decimal("0.00") for l in lineas), Decimal("0.00")),
-            sum((l.propina for l in lineas), Decimal("0.00")),
-            sum((m.monto for m in movimientos), Decimal("0.00")))
-        valores = dict(periodo_fin=fin, sueldo_fijo=totales.sueldo_fijo, total_comision=totales.comision,
-                       total_propina=totales.propina, total_movimientos=totales.movimientos,
-                       neto=totales.neto, excedente=totales.excedente)
+        valores = dict(periodo_fin=fin, **_valores(_totales(especialista, lineas, movimientos)))
         if existente is None:
             liquidacion = Liquidacion.objects.create(
                 salon_id=tenancy.salon_actual(), especialista_id=especialista_id, periodo_inicio=inicio, **valores)
@@ -261,7 +272,11 @@ def listar(*, especialista_id=None, desde: date | None = None, hasta: date | Non
 
 
 def detalle_de_borrador(liquidacion: Liquidacion) -> Detalle:
-    """Detalle por concepto reproducido desde las ventas y movimientos del período (para un BORRADOR)."""
+    """Detalle de un BORRADOR reproducido desde las ventas y movimientos de ahora, con sus totales al día
+    (no se guardan: eso lo hacen generar y aprobar)."""
     lineas = _lineas_del_borrador(liquidacion.especialista_id, liquidacion.periodo_inicio, liquidacion.periodo_fin)
     movimientos = _movimientos_del_periodo(liquidacion.especialista_id, liquidacion.periodo_inicio, liquidacion.periodo_fin)
+    totales = _totales(_especialista(liquidacion.especialista_id), lineas, movimientos)
+    for campo, valor in _valores(totales).items():
+        setattr(liquidacion, campo, valor)
     return Detalle(liquidacion, lineas, movimientos, sum(1 for l in lineas if l.comision is None))
