@@ -30,3 +30,7 @@ class FlujoN8nTests(SimpleTestCase):
         self.assertNotIn("credentials", self.texto)
         self.assertNotRegex(self.texto, r"[\w.]+@[\w-]+\.\w+")
         self.assertEqual(re.findall(r"https?://", self.texto), [])
+
+    def test_el_webhook_lleva_webhook_id_o_n8n_no_registra_la_url_de_produccion(self):
+        webhook = next(n for n in self.flujo["nodes"] if n["type"].endswith(".webhook"))
+        self.assertTrue(webhook.get("webhookId"))
