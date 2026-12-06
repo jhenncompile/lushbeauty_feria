@@ -77,6 +77,28 @@ El ciclo central de caja y nómina funciona de extremo a extremo en el backend: 
 
 Sobre ese núcleo se construyó el ciclo de decisión: contribución por servicio $\rightarrow$ tres escenarios What-If $\rightarrow$ matriz multicriterio con sensibilidad $\rightarrow$ recomendación explicable $\rightarrow$ aprobación humana y seguimiento. Existen casos de decisión de demostración con datos sintéticos y la pantalla de la administradora los consume. La inteligencia artificial no escribe datos financieros: el asistente Lush Insight responde con reglas sobre consultas autorizadas, sin proveedor de IA externo, y Lush Guard genera alertas por reglas fijas con estados de revisión.
 
+\subsection{Capturas de las pantallas}
+
+Las Figuras~\ref{fig:impl_panel}, \ref{fig:impl_dec} y \ref{fig:impl_reg} muestran pantallas reales de la aplicación consumiendo el API local con el salón de demostración (datos ficticios, 6 de diciembre de 2026).
+
+\begin{figure}[H]
+\caption{Panel financiero de la administradora}\label{fig:impl_panel}
+\centering\includegraphics[width=0.85\linewidth]{img/cap_panel.png}
+\end{figure}
+\nota{Captura propia. Importes de la demo: dos ventas confirmadas; lo anulado y lo pendiente no se suma.}
+
+\begin{figure}[H]
+\caption{Decision Studio: escenarios What-If y matriz con sensibilidad}\label{fig:impl_dec}
+\centering\includegraphics[width=0.85\linewidth]{img/cap_decisiones.png}
+\end{figure}
+\nota{Captura propia. Cantidades, costos y puntajes son supuestos de demostración; la contribución no es utilidad neta.}
+
+\begin{figure}[H]
+\caption{Registro rápido de un servicio en la PWA (vista de especialista)}\label{fig:impl_reg}
+\centering\includegraphics[height=9cm]{img/cap_registro.png}
+\end{figure}
+\nota{Captura propia en una ventana de 390 píxeles de ancho.}
+
 \subsection{Estado por funcionalidad}
 
 La Tabla~\ref{tab:impl_3} distingue lo implementado de lo que sigue pendiente. Se toma del backlog del repositorio (\texttt{odd/tasks/INDEX.md}) y se contrastó con el código y las pruebas.
