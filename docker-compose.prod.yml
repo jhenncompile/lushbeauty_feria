@@ -1,0 +1,98 @@
+# Producción: `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build`
+# Guía completa en docs/despliegue.md. Nada de esto abre puertos salvo 80 y 443.
+name: lushbeauty-prod
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?define POSTGRES_SUPERUSER_PASSWORD en .env.prod}
+      APP_DB_NAME: ${POSTGRES_DB:-lushbeauty}
+      APP_DB_USER: ${POSTGRES_USER:-lushbeauty}
+      APP_DB_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env.prod}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./Backend/lushbeauty/docker/postgres-init.sh:/docker-entrypoint-initdb.d/01-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./Backend/lushbeauty
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             exec gunicorn config.wsgi:application --bind 0.0.0.0:8010 --workers 2 --threads 4
+             --access-logfile - --forwarded-allow-ips='*'"
+    environment:
+      DJANGO_DEBUG: "false"
+      LUSH_ENTORNO: ${LUSH_ENTORNO:-piloto}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?define DJANGO_SECRET_KEY en .env.prod}
+      DJANGO_ALLOWED_HOSTS: ${DOMINIO:?define DOMINIO en .env.prod},api
+      CONFIAR_EN_PROXY: "true"
+      LOGIN_RATE: ${LOGIN_RATE:-10/min}
+      POSTGRES_DB: ${POSTGRES_DB:-lushbeauty}
+      POSTGRES_USER: ${POSTGRES_USER:-lushbeauty}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+      N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:-}
+      ENLACE_COMPROBANTE_HORAS: ${ENLACE_COMPROBANTE_HORAS:-72}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8010/api/auth/me', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Publica los avisos a n8n. Solo corre con `--profile avisos` y con N8N_WEBHOOK_URL y N8N_WEBHOOK_SECRET definidos.
+  avisos:
+    profiles: ["avisos"]
+    build: ./Backend/lushbeauty
+    restart: unless-stopped
+    command: python manage.py publicar_outbox
+    environment:
+      DJANGO_DEBUG: "false"
+      LUSH_ENTORNO: ${LUSH_ENTORNO:-piloto}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?define DJANGO_SECRET_KEY en .env.prod}
+      DJANGO_ALLOWED_HOSTS: ${DOMINIO},api
+      POSTGRES_DB: ${POSTGRES_DB:-lushbeauty}
+      POSTGRES_USER: ${POSTGRES_USER:-lushbeauty}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+      N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:-}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./Frontend/lushbeauty
+      dockerfile: Dockerfile.prod
+    restart: unless-stopped
+    environment:
+      DOMINIO: ${DOMINIO}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

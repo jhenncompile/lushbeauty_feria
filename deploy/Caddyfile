@@ -1,0 +1,29 @@
+# DOMINIO viene del entorno. Con un dominio público, Caddy pide y renueva el certificado solo.
+{$DOMINIO:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "same-origin"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy api:8010
+	}
+
+	handle {
+		root * /srv
+		# La PWA es de una sola página: cualquier ruta que no sea un archivo vuelve a index.html.
+		try_files {path} /index.html
+		file_server
+	}
+
+	# El service worker y el shell deben revalidarse siempre, o una versión vieja se queda en los teléfonos.
+	@sin_cache path /sw.js /index.html /manifest.webmanifest
+	header @sin_cache Cache-Control "no-cache"
+	@inmutable path /assets/*
+	header @inmutable Cache-Control "public, max-age=31536000, immutable"
+}
