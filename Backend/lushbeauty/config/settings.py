@@ -95,6 +95,17 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
 }
 
+# --- Servidor público (ver docs/despliegue.md) ---
+# Detrás de un proxy propio que termina HTTPS (Caddy): confiar en sus cabeceras para el esquema y la IP del cliente.
+CONFIAR_EN_PROXY = _bool("CONFIAR_EN_PROXY", False)
+if CONFIAR_EN_PROXY:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Intentos de ingreso por dirección y por minuto. En desarrollo no limita, para no estorbar a las pruebas.
+LOGIN_RATE = os.environ.get("LOGIN_RATE", "" if DEBUG else "10/min")
+if not DEBUG:
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "same-origin"
+
 # Descuento (fracción del precio de lista de la línea) que una especialista puede aplicar sin
 # aprobación. Valor ilustrativo del diseño; pendiente de la decisión 8 con la administradora.
 # --- Outbox / n8n: sin URL o secreto el publicador no corre; los eventos quedan pendientes ---

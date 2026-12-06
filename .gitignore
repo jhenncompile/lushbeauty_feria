@@ -1,3 +1,4 @@
 .env
+.env.prod
 respaldos/
 Backend/lushbeauty/planilla-demo.xlsx

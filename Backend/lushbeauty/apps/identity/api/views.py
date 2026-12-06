@@ -7,7 +7,9 @@ from rest_framework.views import APIView
 from apps.audit.contracts import historial
 from apps.identity.api.permissions import TienePermiso
 from apps.identity.api.serializers import LoginSerializer, usuario_publico
+from apps.identity.api.throttling import LimiteDeInicioDeSesion
 from apps.identity.services import consultas, sesion
+from shared.red import ip_del_cliente
 
 
 def _perfil(usuario) -> dict:
@@ -18,13 +20,14 @@ def _perfil(usuario) -> dict:
 class LoginView(APIView):
     authentication_classes: list = []
     permission_classes = [AllowAny]
+    throttle_classes = [LimiteDeInicioDeSesion]
 
     def post(self, request):
         datos = LoginSerializer(data=request.data)
         datos.is_valid(raise_exception=True)
         resultado = sesion.iniciar_sesion(
             datos.validated_data["email"], datos.validated_data["password"],
-            direccion_ip=request.META.get("REMOTE_ADDR"),
+            direccion_ip=ip_del_cliente(request),
         )
         if resultado is None:
             return Response({"detail": "Credenciales incorrectas."}, status=401)
