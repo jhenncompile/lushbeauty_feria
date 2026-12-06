@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.18)  6 DEC 2026 16:21
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.18)  6 DEC 2026 16:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -886,9 +886,9 @@ File: img/fig_servicios_especialista.png Graphic file (type bmp)
  [4
 
 ] [5] [6] [7])
-(./chapters/04_objetivos.tex [8] [9
+(./chapters/04_objetivos.tex [8]) (./chapters/05_justificacion.tex [9
 
-]) (./chapters/05_justificacion.tex [10]
+] [10]
 [11
 
 ]) (./chapters/06_marco_teorico.tex [12] [13] [14
@@ -1173,12 +1173,12 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E692E77851CDF5450322AC791FAA07E7;38403.
+(rerunfilecheck)             Checksum: BE886C84323A448BA5A8CFF707B80552;38411.
  ) 
 Here is how much of TeX's memory you used:
  19672 strings out of 469972
  373262 string characters out of 5474469
- 944168 words of memory out of 6000000
+ 944177 words of memory out of 6000000
  48087 multiletter control sequences out of 15000+600000
  636197 words of font info for 101 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
