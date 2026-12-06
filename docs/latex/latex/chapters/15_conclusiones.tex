@@ -17,18 +17,11 @@ Al 6 de diciembre de 2026 el sistema está construido y verificado de forma auto
 \midrule\endhead
 \bottomrule\endfoot
 \bottomrule\endlastfoot
-Describir el proceso actual e identificar inconsistencias de la planilla & Documentado & Capítulo~\ref{cap:problema}; la cuantificación del impacto depende de registros reales anonimizados. \\
-Comparar sistemas similares & Cumplido & Capítulo~\ref{cap:benchmarking}. \\
-Establecer requisitos, datos y arquitectura & Cumplido & Capítulo~\ref{cap:arquitectura} y esquema de base de datos implementado (23 tablas, 20 políticas RLS). \\
-Núcleo transaccional con decimal, reglas versionadas, roles y auditoría & Cumplido & Ventas, comisiones, caja y nómina con RLS y auditoría; la interfaz web los consume. \\
-PWA con registro sin conexión y sin duplicados & Cumplido en entorno de prueba & Cola local, sincronizador e idempotencia por UUID; probado con un teléfono por USB, no en uso real. \\
-Importador de Excel & Cumplido & Vista previa, revisión y planilla sintética; sin planillas reales. \\
-Lush Insight & Parcial & Consultas por reglas, sin proveedor de IA externo (decisión de alcance). \\
-Lush Guard & Cumplido & Reglas, estados de revisión y pantalla de alertas; falta la tarea opcional T5. \\
-Automatización con n8n & Parcial & Flujo probado en local con buzón de prueba; faltan SMTP real y la instancia de producción. \\
-Modelo de contribución y simulador What-If & Cumplido con datos sintéticos & Faltan los costos directos reales (decisión 3). \\
-Decision Studio, motor de recomendación y registro de decisiones & Cumplido & Ciclo completo reproducible con casos de demostración; pesos sin validar (decisión 4). \\
-Evaluar el efecto y la calidad de las decisiones & Pendiente & Requiere pilotaje y mediciones posteriores. \\
+Análisis: describir el proceso actual, identificar inconsistencias y comparar sistemas similares & Documentado & Capítulos~\ref{cap:problema} y~\ref{cap:benchmarking}; la cuantificación del impacto depende de registros reales anonimizados. \\
+Diseño: arquitectura, modelo de datos y reglas de negocio & Cumplido & Capítulo~\ref{cap:arquitectura} y esquema de base de datos implementado (23 tablas, 20 políticas RLS). \\
+Implementación del núcleo: ventas, pagos, comisiones, caja, nómina y PWA sin conexión & Cumplido en entorno de prueba & Decimal, reglas versionadas, roles, auditoría, RLS y sincronización idempotente por UUID; la PWA se probó con un teléfono por USB, no en uso real. \\
+Implementación del soporte para decisiones: Decision Studio, importador, Lush Insight, Lush Guard y n8n & Cumplido con salvedades & Ciclo de decisión completo con datos sintéticos (pesos y costos directos sin validar). Lush Insight opera por reglas, sin proveedor de IA externo; n8n se probó en local con buzón de prueba, sin SMTP real ni instancia de producción. \\
+Pruebas: conciliación, seguridad, sincronización, usabilidad y calidad de las decisiones & Parcial & Pruebas automáticas aprobadas (Capítulo~\ref{cap:implementacion}); la evaluación con usuarias y las mediciones contra la línea base requieren pilotaje. \\
 \end{longtable}}
 \nota{Elaboración propia con base en el Capítulo~\ref{cap:implementacion} y en el backlog del repositorio.}
 
