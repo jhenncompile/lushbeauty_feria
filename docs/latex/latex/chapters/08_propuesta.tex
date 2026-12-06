@@ -7,6 +7,14 @@ Este capítulo describe la propuesta funcional Lush Beauty Smart, que conserva e
 Se reconocen tres roles funcionales. La administradora configura catálogo, reglas, descuentos autorizados, cierres y liquidaciones; la especialista registra servicios y consulta exclusivamente el detalle que le corresponde; y el contador o lector de reportes, si es habilitado, accede a informes agregados o exportaciones autorizadas. Una misma persona puede cumplir más de un rol, conservándose los permisos por operación y el historial de sus acciones.
 
 
+La Figura~\ref{fig:uml_cu} resume los casos de uso por rol. La administradora hereda los permisos de la especialista y del lector, y concentra las aprobaciones (descuentos, cierres, liquidaciones y decisiones).
+
+\begin{figure}[H]
+\caption{Diagrama de casos de uso de Lush Beauty Smart}\label{fig:uml_cu}
+\centering\includegraphics[width=0.97\linewidth]{img/uml/uml_01_casos_de_uso.png}
+\end{figure}
+\nota{Elaboración propia a partir de los permisos definidos en el módulo \texttt{identity}.}
+
 \subsection{Módulo de caja y nómina}
 
 El núcleo financiero incluye catálogo de servicios, agrupaciones de combos, ventas con una o varias líneas, pagos por medio, propinas, descuentos motivados, cancelaciones, reglas de comisión con fecha de vigencia y deducciones de nómina. El cierre registra importe esperado, importe declarado, diferencias y justificación. La liquidación semanal se genera como borrador, se verifica y se aprueba; únicamente después se emite el comprobante definitivo y se habilitan automatizaciones.
