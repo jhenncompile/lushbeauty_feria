@@ -72,9 +72,15 @@ def comprobante_pdf(*, salon: str, especialista: str, liquidacion, lineas, movim
         for m in movimientos:
             linea(f"{m.fecha:%d/%m} · {m.tipo.capitalize()} · {m.motivo}"[:95] + f"   {bs(m.monto)}", 9, sangria=4 * mm, avance=5 * mm)
         y -= 3 * mm
-    if lineas:
-        linea("Servicios del período", 11, True)
-        for l in lineas:
+    secciones = (
+        ("Servicios de semanas anteriores", [l for l in lineas if l.dia < liquidacion.periodo_inicio]),
+        ("Servicios del período", [l for l in lineas if l.dia >= liquidacion.periodo_inicio]),
+    )
+    for titulo, grupo in secciones:
+        if not grupo:
+            continue
+        linea(titulo, 11, True)
+        for l in grupo:
             nombre = servicios.get(l.servicio_id, "Servicio")
             comision = "—" if l.comision is None else bs(l.comision)
             extra = f" · propina {bs(l.propina)}" if l.propina else ""

@@ -21,6 +21,7 @@ RF-06, RF-07, RF-09 · RN-05, RN-06, RN-08 · HU-04, HU-09
 - [x] **F03-T5 [WEB]** La administradora genera y revisa un borrador por especialista, consulta importes y movimientos del servidor, registra deducciones con motivo, aprueba y registra un pago ya efectuado. Descarga el PDF y el resumen XLSX. Ventas registra propinas por línea con su método de pago para incluirlas en nómina.
 - [x] **F03-T6 [MOB]** «Mi liquidación» consulta solo los endpoints de la destinataria en la PWA, muestra las semanas aprobadas o pagadas y permite descargar su PDF autorizado. CP-06 devuelve 403 y registra `ACCESO_DENEGADO` ante una consulta ajena. Flutter conserva sus datos sintéticos.
 - [x] **F03-T7 [TRANS]** La vista de administración permite iniciar y detener un cronómetro. Exporta C.1 con inicio, fin y duración, y C.2 con el identificador de cada línea, la comisión guardada y columnas para completar la referencia manual. Pendiente aplicar las fichas a la línea base y al piloto.
+- [x] **F03-T8 [BE+WEB]** *(añadida, 2026-12-05)* Ventas que llegan tarde. *RED:* venta registrada con su semana ya aprobada; el borrador siguiente no la trae y su comisión no se paga nunca. *Acept.:* entra en la siguiente liquidación, en «Servicios de semanas anteriores» (pantalla y PDF), se paga una sola vez y la semana aprobada no cambia. Decisión del usuario.
 
 ## Dependencias
 F01, F02. **Validación antes del piloto:** confirmar corte semanal, propinas, periodicidad del sueldo fijo y ajustes con la administradora. La interfaz usa períodos e importes del servidor.
@@ -47,5 +48,9 @@ Documentos (`feat/f03-t4-pdf-xlsx`): 16 pruebas nuevas (`payroll/tests/test_docu
 
 **Flujo integrado.** Chromium ejecutó la compilación de producción contra un salón sintético. Se registró una venta de Bs 120 más Bs 5 de propina, se generó el borrador y se registró Bs 2,50 de deducción. Se verificaron la aprobación, el registro del pago, el PDF de administración, el XLSX del período y el contenido de los CSV C.1 y C.2. La PWA a 390 px mostró solo la liquidación propia y descargó su PDF. El API devolvió 403 al solicitar otra liquidación del mismo salón. El cronómetro se reinicia al salir de la vista.
 
+Ventas tardías (`fix/f03-ventas-tardias`, 2026-12-05): el fallo se halló probando a mano (Bs 126 sin liquidar en datos de prueba). RED observado en API y web; `apps.payroll` 88 pruebas OK; `pnpm test` 172, lint y build OK. En Brave, el borrador recalculado de la semana siguiente mostró los Bs 126. No verificado: PDF a la vista, teléfono. La revisión visual la hizo quien escribió el cambio.
+
 ## Siguiente paso
+Pendientes observados, sin arreglar: (a) un borrador guardado muestra totales antiguos hasta «Recalcular» (aprobar sí recalcula, pero la confirmación enseña el neto viejo); (b) por lectura de código, un `AJUSTE` o `EXCEDENTE` fechado en una semana cuyo borrador nunca se aprueba podría no entrar en semanas posteriores; falta reproducirlo.
+
 Completar F04-T4 con la aprobación del cierre de caja desde la web. En el piloto, confirmar las reglas de negocio y levantar las fichas C.1/C.2 para comparar duración e importes con la línea base. La administración genera una especialista por vez. F13 usará los comprobantes para el envío autorizado.

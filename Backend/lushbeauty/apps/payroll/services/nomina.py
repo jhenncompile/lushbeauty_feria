@@ -101,6 +101,17 @@ def _movimientos_del_periodo(especialista_id, inicio: date, fin: date) -> list[M
                                                 liquidacion_id__isnull=True).order_by("fecha", "id"))
 
 
+def _lineas_del_borrador(especialista_id, inicio: date, fin: date) -> list:
+    """Líneas sin pagar de la semana, precedidas por las que llegaron tarde: ventas de una semana anterior que ya
+    estaba aprobada (registro posterior, importación o envío sin conexión). Al aprobar quedan ligadas a esta
+    liquidación, así que se pagan una sola vez; la semana aprobada no cambia."""
+    cerradas = Liquidacion.objects.filter(especialista_id=especialista_id, periodo_fin__lt=inicio) \
+        .exclude(estado=Liquidacion.Estado.BORRADOR).order_by("periodo_inicio")
+    atrasadas = [linea for semana in cerradas
+                 for linea in ventas.lineas_para_liquidar(especialista_id, semana.periodo_inicio, semana.periodo_fin)]
+    return atrasadas + ventas.lineas_para_liquidar(especialista_id, inicio, fin)
+
+
 def generar_borrador(*, especialista_id, fecha: date) -> Detalle:
     """Crea o recalcula el borrador de la semana que contiene `fecha`. Idempotente mientras sea BORRADOR;
     una semana ya aprobada se rechaza. No toca ventas: la aprobación (F03-T3) es la que las congela."""
@@ -113,7 +124,7 @@ def generar_borrador(*, especialista_id, fecha: date) -> Detalle:
             raise NominaRechazada("ya_aprobada", "Esa semana ya está aprobada; no se recalcula.", 409)
         _arrastrar_excedente(especialista_id, inicio)
         _ajustar_ventas_anuladas(especialista_id, inicio)
-        lineas = ventas.lineas_para_liquidar(especialista_id, inicio, fin)
+        lineas = _lineas_del_borrador(especialista_id, inicio, fin)
         movimientos = _movimientos_del_periodo(especialista_id, inicio, fin)
         totales = dominio.calcular(
             especialista.sueldo_fijo,
@@ -251,6 +262,6 @@ def listar(*, especialista_id=None, desde: date | None = None, hasta: date | Non
 
 def detalle_de_borrador(liquidacion: Liquidacion) -> Detalle:
     """Detalle por concepto reproducido desde las ventas y movimientos del período (para un BORRADOR)."""
-    lineas = ventas.lineas_para_liquidar(liquidacion.especialista_id, liquidacion.periodo_inicio, liquidacion.periodo_fin)
+    lineas = _lineas_del_borrador(liquidacion.especialista_id, liquidacion.periodo_inicio, liquidacion.periodo_fin)
     movimientos = _movimientos_del_periodo(liquidacion.especialista_id, liquidacion.periodo_inicio, liquidacion.periodo_fin)
     return Detalle(liquidacion, lineas, movimientos, sum(1 for l in lineas if l.comision is None))
