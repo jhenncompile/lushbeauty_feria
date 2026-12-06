@@ -1,11 +1,13 @@
 import { useId, useState } from 'react'
 import { ROUTES, WebScreen } from '../../../shared/layout'
 import { Button } from '../../../shared/ui'
+import { useSession } from '../../identity'
+import { HistorialConectado } from '../components/HistorialConectado'
 import { ENTRIES } from '../fixtures'
 
 const unique = (values: string[]) => Array.from(new Set(values))
 
-export function WebAuditoriaPage() {
+function AuditoriaDemo() {
   const [user, setUser] = useState('Todas')
   const [action, setAction] = useState('Todas')
   const ids = { user: useId(), action: useId(), period: useId() }
@@ -13,15 +15,7 @@ export function WebAuditoriaPage() {
     (entry) => (user === 'Todas' || entry.user === user) && (action === 'Todas' || entry.action === action),
   )
   return (
-    <WebScreen>
-      <div className="stack" style={{ gap: 'var(--space-2)' }}>
-        <Button variant="link" to={ROUTES.webPanel} style={{ alignSelf: 'flex-start' }}>Volver al panel</Button>
-        <p className="eyebrow">Historial de cambios</p>
-        <h1 className="display-lg">Auditoría</h1>
-        <p className="t-body muted measure">
-          Cada acción guarda quién la hizo, cuándo y el valor anterior. Este historial no se puede editar ni borrar.
-        </p>
-      </div>
+    <>
       <div className="toolbar">
         <div>
           <label className="eyebrow" htmlFor={ids.user}>Usuaria</label>
@@ -73,6 +67,23 @@ export function WebAuditoriaPage() {
         </table>
         <p className="t-caption" style={{ marginTop: 'var(--space-3)' }}>Registros ilustrativos.</p>
       </div>
+    </>
+  )
+}
+
+export function WebAuditoriaPage() {
+  const token = useSession().session?.token
+  return (
+    <WebScreen>
+      <div className="stack" style={{ gap: 'var(--space-2)' }}>
+        <Button variant="link" to={ROUTES.webPanel} style={{ alignSelf: 'flex-start' }}>Volver al panel</Button>
+        <p className="eyebrow">Historial de cambios</p>
+        <h1 className="display-lg">Auditoría</h1>
+        <p className="t-body muted measure">
+          Cada acción guarda quién la hizo, cuándo y el valor anterior. Este historial no se puede editar ni borrar.
+        </p>
+      </div>
+      {token ? <HistorialConectado key={token} token={token} /> : <AuditoriaDemo />}
     </WebScreen>
   )
 }

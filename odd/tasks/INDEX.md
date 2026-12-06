@@ -41,7 +41,7 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 
 **Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres, ciclo de decisiones (escenarios, matriz, recomendación, aprobación y seguimiento), importación de planillas, panel financiero, alertas y consultas de Insight y estado de los avisos. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
 
-**Integraciones web pendientes:** `/api/auth/me`, `/api/identity/usuarios`, `/api/identity/historial`, gestión de catálogo.
+**Integraciones web pendientes:** `/api/auth/me` (restaurar sesión) y edición del catálogo.
 
 ## Revisión contra el esquema de BD (`db/LushBeauty_feria_postgresql.sql`)
 
