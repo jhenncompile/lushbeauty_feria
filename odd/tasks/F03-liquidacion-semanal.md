@@ -50,7 +50,9 @@ Documentos (`feat/f03-t4-pdf-xlsx`): 16 pruebas nuevas (`payroll/tests/test_docu
 
 Ventas tardías (`fix/f03-ventas-tardias`, 2026-12-05): el fallo se halló probando a mano (Bs 126 sin liquidar en datos de prueba). RED observado en API y web; `apps.payroll` 88 pruebas OK; `pnpm test` 172, lint y build OK. En Brave, el borrador recalculado de la semana siguiente mostró los Bs 126. No verificado: PDF a la vista, teléfono. La revisión visual la hizo quien escribió el cambio.
 
+Movimientos pendientes (`fix/f03-movimientos-pendientes`, 2026-12-05): reproducido con 4 pruebas en rojo (ajuste y excedente perdidos al saltar una semana; totales viejos en el detalle del borrador). Corregido; `manage.py test` 428 OK.
+
 ## Siguiente paso
-Pendientes observados, sin arreglar: (a) un borrador guardado muestra totales antiguos hasta «Recalcular» (aprobar sí recalcula, pero la confirmación enseña el neto viejo); (b) por lectura de código, un `AJUSTE` o `EXCEDENTE` fechado en una semana cuyo borrador nunca se aprueba podría no entrar en semanas posteriores; falta reproducirlo.
+Revisar con la administradora el arrastre de ajustes y excedentes entre semanas saltadas.
 
 Completar F04-T4 con la aprobación del cierre de caja desde la web. En el piloto, confirmar las reglas de negocio y levantar las fichas C.1/C.2 para comparar duración e importes con la línea base. La administración genera una especialista por vez. F13 usará los comprobantes para el envío autorizado.
