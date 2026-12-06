@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useConnection } from '../../../shared/connection'
-import { ROUTES, WebScreen } from '../../../shared/layout'
+import { MobileScreen, ROUTES, WebScreen } from '../../../shared/layout'
 import { formatBs, toCents } from '../../../shared/money'
 import { Button, Field, Panel } from '../../../shared/ui'
 import * as api from '../api/insight'
@@ -16,7 +16,7 @@ const SUGERIDAS = [
   '¿Hay alertas pendientes de este mes?',
 ]
 
-export function InsightConectado({ token }: { token: string }) {
+export function InsightConectado({ token, mobile }: { token: string; mobile?: boolean }) {
   const { online } = useConnection()
   const [pregunta, setPregunta] = useState('')
   const [charla, setCharla] = useState<Array<{ pregunta: string; respuesta: Respuesta }>>([])
@@ -48,11 +48,11 @@ export function InsightConectado({ token }: { token: string }) {
 
   const disabled = busy || !online
 
-  return (
-    <WebScreen>
+  const contenido = (
+    <>
       <div className="stack" style={{ gap: 'var(--space-2)' }}>
         <p className="eyebrow">Asistente financiero</p>
-        <h1 className="display-lg">Lush Insight</h1>
+        {!mobile && <h1 className="display-lg">Lush Insight</h1>}
         <p className="t-body muted measure">
           Responde cinco tipos de consulta con cifras de sus reportes. No modifica registros ni autoriza pagos.
         </p>
@@ -93,6 +93,9 @@ export function InsightConectado({ token }: { token: string }) {
           ))}
         </aside>
       </div>
-    </WebScreen>
+    </>
   )
+  return mobile
+    ? <MobileScreen title="Lush Insight" backTo={ROUTES.home}>{contenido}</MobileScreen>
+    : <WebScreen>{contenido}</WebScreen>
 }

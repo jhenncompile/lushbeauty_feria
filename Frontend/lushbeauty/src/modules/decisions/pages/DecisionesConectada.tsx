@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useConnection } from '../../../shared/connection'
-import { WebScreen } from '../../../shared/layout'
+import { ADMIN_TABS, MobileScreen, ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Tag } from '../../../shared/ui'
 import * as api from '../api/decisiones'
 import type { Bitacora, Decision, Demanda, Matriz, Pesos, Recomendacion, Resumen, Servicio } from '../api/decisiones'
@@ -21,7 +21,7 @@ async function cargar(token: string, id: string, referencia?: string): Promise<D
   return { decision, referencia: elegida, matriz, recomendacion }
 }
 
-export function DecisionesConectada({ token }: { token: string }) {
+export function DecisionesConectada({ token, mobile }: { token: string; mobile?: boolean }) {
   const { online } = useConnection()
   const [lista, setLista] = useState<Resumen[] | null>(null)
   const [registro, setRegistro] = useState<Bitacora | null>(null)
@@ -91,11 +91,11 @@ export function DecisionesConectada({ token }: { token: string }) {
   const id = detalle?.decision.id ?? ''
   const key = `${id}-${version}`
 
-  return (
-    <WebScreen>
+  const contenido = (
+    <>
       <div className="stack" style={{ gap: 'var(--space-2)' }}>
         <p className="eyebrow">Lush Decision Studio</p>
-        <h1 className="display-lg">Decisiones</h1>
+        {!mobile && <h1 className="display-lg">Decisiones</h1>}
         <p className="t-body muted measure">
           Compare alternativas con escenarios hipotéticos. Nada de lo que simule modifica ventas, nóminas ni
           políticas de comisión.
@@ -142,7 +142,7 @@ export function DecisionesConectada({ token }: { token: string }) {
       )}
       {detalle && (
         <>
-          <h2 className="display-lg">{detalle.decision.titulo}</h2>
+          <h2 className={mobile ? 't-headline' : 'display-lg'}>{detalle.decision.titulo}</h2>
           <p className="t-body muted">{detalle.decision.supuestos}</p>
           <Escenarios key={`e-${key}`} decision={detalle.decision} referencia={detalle.referencia} disabled={disabled}
             onReference={(referencia) => void run(() => mostrar(id, referencia))}
@@ -214,6 +214,9 @@ export function DecisionesConectada({ token }: { token: string }) {
           </div>
         </section>
       )}
-    </WebScreen>
+    </>
   )
+  return mobile
+    ? <MobileScreen title="Decisiones" backTo={ROUTES.home} tabs={ADMIN_TABS}>{contenido}</MobileScreen>
+    : <WebScreen>{contenido}</WebScreen>
 }

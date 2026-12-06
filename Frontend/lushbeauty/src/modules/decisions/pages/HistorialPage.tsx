@@ -1,8 +1,15 @@
+import { useSession } from '../../identity'
+import { DecisionesConectada } from './DecisionesConectada'
 import { ADMIN_TABS, MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button, Tag } from '../../../shared/ui'
 import { DECISIONS } from '../fixtures'
 
 export function HistorialPage() {
+  const token = useSession().session?.token
+  return token ? <DecisionesConectada key={token} token={token} mobile /> : <HistorialPageDemo />
+}
+
+function HistorialPageDemo() {
   return (
     <MobileScreen
       title="Decision Studio"

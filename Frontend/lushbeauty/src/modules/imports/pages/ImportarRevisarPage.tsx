@@ -1,9 +1,16 @@
+import { useSession } from '../../identity'
+import { ImportarConectada } from './ImportarConectada'
 import { MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button } from '../../../shared/ui'
 import { ReviewActions } from '../components/ReviewActions'
 import { useReview } from '../components/useReview'
 
 export function ImportarRevisarPage() {
+  const token = useSession().session?.token
+  return token ? <ImportarConectada key={token} token={token} mobile /> : <ImportarRevisarPageDemo />
+}
+
+function ImportarRevisarPageDemo() {
   const review = useReview()
   const { counts } = review
   return (

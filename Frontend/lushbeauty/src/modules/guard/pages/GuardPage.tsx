@@ -1,8 +1,15 @@
+import { useSession } from '../../identity'
+import { GuardConectado } from './GuardConectado'
 import { MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button, Tag } from '../../../shared/ui'
 import { useAlerts } from '../components/useAlerts'
 
 export function GuardPage() {
+  const token = useSession().session?.token
+  return token ? <GuardConectado key={token} token={token} mobile /> : <GuardPageDemo />
+}
+
+function GuardPageDemo() {
   const { alerts, pending, review } = useAlerts()
   return (
     <MobileScreen title="Lush Guard" backTo={ROUTES.home}>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useConnection } from '../../../shared/connection'
-import { WebScreen } from '../../../shared/layout'
+import { MobileScreen, ROUTES, WebScreen } from '../../../shared/layout'
 import { Button, Dialog, Panel, Stat, Tag } from '../../../shared/ui'
 import * as api from '../api/importar'
 import type { Carga, HojaPropuesta, Opcion, Revision } from '../api/importar'
@@ -21,7 +21,7 @@ function sinReconocer(revision: Revision, especialistas: Opcion[]) {
   return [...new Set(nombres)]
 }
 
-export function ImportarConectada({ token }: { token: string }) {
+export function ImportarConectada({ token, mobile }: { token: string; mobile?: boolean }) {
   const { online } = useConnection()
   const [cargas, setCargas] = useState<Carga[] | null>(null)
   const [servicios, setServicios] = useState<Opcion[]>([])
@@ -95,11 +95,11 @@ export function ImportarConectada({ token }: { token: string }) {
   const marcadas = conPrecio.filter((id) =>
     revision?.filas.some((f) => f.id === id && f.estado === 'ACEPTADA' && !f.venta_id && f.precio_distinto))
 
-  return (
-    <WebScreen>
+  const contenido = (
+    <>
       <div className="stack" style={{ gap: 'var(--space-2)' }}>
         <p className="eyebrow">Importador inteligente</p>
-        <h1 className="display-lg">Importar planilla</h1>
+        {!mobile && <h1 className="display-lg">Importar planilla</h1>}
         <p className="t-body muted measure">Nada se registra como venta hasta que usted confirme.</p>
       </div>
       {!online && <p role="status">Conéctese a internet para importar planillas.</p>}
@@ -233,6 +233,9 @@ export function ImportarConectada({ token }: { token: string }) {
         <p>Se intentará crear {porImportar} ventas. Una venta no se borra: solo se puede anular con motivo.</p>
         {marcadas.length > 0 && <p>{marcadas.length} con el precio de la planilla, distinto del catálogo. Queda registrado.</p>}
       </Dialog>
-    </WebScreen>
+    </>
   )
+  return mobile
+    ? <MobileScreen title="Importar planilla" backTo={ROUTES.home}>{contenido}</MobileScreen>
+    : <WebScreen>{contenido}</WebScreen>
 }

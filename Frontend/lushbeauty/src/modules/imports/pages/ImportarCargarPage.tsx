@@ -1,8 +1,15 @@
+import { useSession } from '../../identity'
+import { ImportarConectada } from './ImportarConectada'
 import { MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button } from '../../../shared/ui'
 import { FILE, MAPPING } from '../fixtures'
 
 export function ImportarCargarPage() {
+  const token = useSession().session?.token
+  return token ? <ImportarConectada key={token} token={token} mobile /> : <ImportarCargarPageDemo />
+}
+
+function ImportarCargarPageDemo() {
   return (
     <MobileScreen
       title="Importar planilla"

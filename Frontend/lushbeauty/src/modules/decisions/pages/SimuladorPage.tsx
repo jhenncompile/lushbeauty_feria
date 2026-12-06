@@ -1,8 +1,15 @@
+import { useSession } from '../../identity'
+import { DecisionesConectada } from './DecisionesConectada'
 import { ADMIN_TABS, MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button } from '../../../shared/ui'
 import { Scenario } from '../components/Scenario'
 
 export function SimuladorPage() {
+  const token = useSession().session?.token
+  return token ? <DecisionesConectada key={token} token={token} mobile /> : <SimuladorPageDemo />
+}
+
+function SimuladorPageDemo() {
   return (
     <MobileScreen
       title="Decision Studio"

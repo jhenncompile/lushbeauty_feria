@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useConnection } from '../../../shared/connection'
-import { WebScreen } from '../../../shared/layout'
+import { MobileScreen, ROUTES, WebScreen } from '../../../shared/layout'
 import { formatBs, toCents } from '../../../shared/money'
 import { Button, Field, Tag } from '../../../shared/ui'
 import * as api from '../api/alertas'
@@ -22,7 +22,7 @@ function dato(tipo: Alerta['tipo'], valor: string) {
   return valor
 }
 
-export function GuardConectado({ token }: { token: string }) {
+export function GuardConectado({ token, mobile }: { token: string; mobile?: boolean }) {
   const { online } = useConnection()
   const [alertas, setAlertas] = useState<Alerta[] | null>(null)
   const [filtro, setFiltro] = useState<Filtro>('PENDIENTE')
@@ -78,11 +78,11 @@ export function GuardConectado({ token }: { token: string }) {
     ['TODAS', 'Todas'],
   ]
 
-  return (
-    <WebScreen>
+  const contenido = (
+    <>
       <div className="stack" style={{ gap: 'var(--space-2)' }}>
         <p className="eyebrow">Alertas y control de calidad</p>
-        <h1 className="display-lg">Lush Guard</h1>
+        {!mobile && <h1 className="display-lg">Lush Guard</h1>}
         <p className="t-body muted measure">
           Las alertas siguen reglas fijas. Una alerta pide una revisión y no cambia ventas, cierres ni liquidaciones.
         </p>
@@ -158,6 +158,9 @@ export function GuardConectado({ token }: { token: string }) {
           </div>
         </>
       )}
-    </WebScreen>
+    </>
   )
+  return mobile
+    ? <MobileScreen title="Lush Guard" backTo={ROUTES.home}>{contenido}</MobileScreen>
+    : <WebScreen>{contenido}</WebScreen>
 }
