@@ -40,7 +40,9 @@ return $input.all();"""
 
 nodos = [
     nodo("Webhook", "webhook", 2, 0, 0, {"httpMethod": "POST", "path": "lush-eventos",
-                                         "responseMode": "responseNode", "options": {"rawBody": True}}),
+                                         "responseMode": "responseNode", "options": {"rawBody": True}},
+         # Sin `webhookId` n8n importa el flujo pero no registra la URL de producción (responde 404).
+         webhookId="7c1f0a52-3d0e-4b8a-9a77-5e2f6c1d0a11"),
     codigo("Verificar firma", 220, 0, (AQUI / "verificar.js").read_text()),
     nodo("Elegir ruta", "switch", 3, 440, 0, {"rules": {"values": [regla(r) for r in RUTAS]}, "options": {}}),
     correo("E1 Cierre", -300, "={{ $env.LUSH_ADMIN_EMAIL }}", "Cierre de caja aprobado",

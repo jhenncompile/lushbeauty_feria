@@ -53,6 +53,32 @@ services:
     ports:
       - "5180:5180"
 
+  # Solo para probar los avisos (F13): `docker compose --profile n8n up -d`. Mailpit atrapa los correos: no sale ninguno.
+  # Interfaz de n8n en :5678 y de los correos atrapados en :8025. Ver Backend/lushbeauty/apps/notifications/n8n/README.md.
+  n8n:
+    profiles: ["n8n"]
+    image: n8nio/n8n:latest
+    environment:
+      LUSH_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:-secreto-solo-local}
+      LUSH_ADMIN_EMAIL: administradora@lush.test
+      LUSH_REMITENTE: avisos@lush.test
+      LUSH_WEB_URL: http://localhost:5180
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_SECURE_COOKIE: "false"
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./Backend/lushbeauty/apps/notifications/n8n:/flujos:ro
+
+  mailpit:
+    profiles: ["n8n"]
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+
 volumes:
   pgdata:
   web_node_modules:
+  n8n_data:
