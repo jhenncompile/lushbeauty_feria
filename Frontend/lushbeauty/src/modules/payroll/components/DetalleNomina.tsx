@@ -14,6 +14,17 @@ export function DetalleNomina({ item, nombres }: { item: Detalle; nombres: Reado
     ...(toCents(item.excedente) > 0 ? [['Excedente', item.excedente]] : []),
     ['Neto a pagar', item.neto],
   ]
+  const atrasadas = item.lineas.filter((line) => line.dia < item.periodo_inicio)
+  const delPeriodo = item.lineas.filter((line) => line.dia >= item.periodo_inicio)
+  const fila = (line: Detalle['lineas'][number]) => (
+    <div className="line" key={line.linea_id}>
+      <div>
+        <p>{nombres.get(line.servicio_id) ?? 'Servicio'} · {fechaBolivia(line.dia)}</p>
+        <p className="t-caption">Cobrado {bs(line.importe_cobrado)} · Propina {bs(line.propina)}</p>
+      </div>
+      <span className="t-caption">Comisión {line.comision === null ? 'sin registro' : bs(line.comision)}</span>
+    </div>
+  )
   return (
     <div className="stack">
       <dl>
@@ -24,20 +35,19 @@ export function DetalleNomina({ item, nombres }: { item: Detalle; nombres: Reado
           </div>
         ))}
       </dl>
+      {atrasadas.length > 0 && (
+        <>
+          <h3 className="t-headline">Servicios de semanas anteriores</h3>
+          <p className="t-caption">Llegaron después de aprobar su semana; se pagan en esta liquidación.</p>
+          {atrasadas.map(fila)}
+        </>
+      )}
       <h3 className="t-headline">Servicios</h3>
       {item.lineas_sin_comision > 0 && (
         <p className="t-caption">{item.lineas_sin_comision} líneas carecen de comisión guardada. Revise esas ventas.</p>
       )}
-      {item.lineas.length === 0 && <p className="t-caption">Sin servicios en el período.</p>}
-      {item.lineas.map((line) => (
-        <div className="line" key={line.linea_id}>
-          <div>
-            <p>{nombres.get(line.servicio_id) ?? 'Servicio'} · {fechaBolivia(line.dia)}</p>
-            <p className="t-caption">Cobrado {bs(line.importe_cobrado)} · Propina {bs(line.propina)}</p>
-          </div>
-          <span className="t-caption">Comisión {line.comision === null ? 'sin registro' : bs(line.comision)}</span>
-        </div>
-      ))}
+      {delPeriodo.length === 0 && <p className="t-caption">Sin servicios en el período.</p>}
+      {delPeriodo.map(fila)}
       <h3 className="t-headline">Movimientos</h3>
       {item.movimientos.length === 0 && <p className="t-caption">Sin movimientos en el período.</p>}
       {item.movimientos.map((movement) => (
