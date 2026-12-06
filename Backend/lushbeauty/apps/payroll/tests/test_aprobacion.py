@@ -251,3 +251,61 @@ class VentaAnuladaTrasLiquidarseTests(AprobarTestCase):
         self.aprobar(admin, self.borrador(admin)["id"])
         self.anular(admin, str(v.id))
         self.assertEqual(self.borrador(admin, fecha=SIGUIENTE)["movimientos"], [])
+
+
+class VentasTardiasTests(AprobarTestCase):
+    """Una venta que llega cuando su semana ya está aprobada se paga en la siguiente liquidación, una sola vez."""
+
+    def aprobar_semana(self, auth, fecha=None):
+        r = self.aprobar(auth, self.borrador(auth, fecha=fecha)["id"])
+        self.assertEqual(r.status_code, 200, r.content)
+        return r.json()
+
+    def anular(self, auth, venta_id):
+        return self.post(auth, {"motivo": "Error de registro"}, ruta=f"/api/v1/ventas/{venta_id}/anular/")
+
+    def test_entra_en_la_siguiente_liquidacion_y_se_paga_una_sola_vez(self):
+        admin = self.login("admin@a.test")
+        self.vender(admin)
+        primera = self.aprobar_semana(admin)
+        tardia = self.vender(admin, propina="10.00")
+
+        borrador = self.borrador(admin, fecha=SIGUIENTE)
+        self.assertEqual([l["venta_id"] for l in borrador["lineas"]], [tardia["id"]])
+        self.assertEqual((borrador["total_comision"], borrador["total_propina"]), ("42.00", "10.00"))
+        leido = self.client.get(f"{LIST}{borrador['id']}/", **admin).json()
+        self.assertEqual([l["venta_id"] for l in leido["lineas"]], [tardia["id"]])
+
+        segunda = self.aprobar(admin, borrador["id"]).json()
+        self.assertEqual((segunda["estado"], segunda["neto"]), ("APROBADA", "1552.00"))  # 1500 + 42 + 10
+        with tenancy.en_salon(self.salon_a):
+            self.assertEqual(str(LineaVenta.objects.get(venta_id=tardia["id"]).liquidacion_id), segunda["id"])
+        self.assertEqual(self.client.get(f"{LIST}{primera['id']}/", **admin).json()["neto"], primera["neto"])
+        tercera = self.borrador(admin, fecha=SIGUIENTE + timedelta(days=7))
+        self.assertEqual((tercera["lineas"], tercera["total_comision"]), ([], "0.00"))
+
+    def test_una_semana_sin_aprobar_no_se_arrastra(self):
+        admin = self.login("admin@a.test")
+        self.vender(admin)
+        self.borrador(admin)  # sigue en borrador: la venta es de esa semana
+        self.assertEqual(self.borrador(admin, fecha=SIGUIENTE)["lineas"], [])
+
+    def test_una_tardia_anulada_antes_de_pagarse_no_entra(self):
+        admin = self.login("admin@a.test")
+        self.aprobar_semana(admin)
+        tardia = self.vender(admin)
+        self.anular(admin, tardia["id"])
+        borrador = self.borrador(admin, fecha=SIGUIENTE)
+        self.assertEqual((borrador["lineas"], borrador["movimientos"]), ([], []))
+
+    def test_el_comprobante_separa_las_semanas_anteriores(self):
+        admin = self.login("admin@a.test")
+        self.aprobar_semana(admin)
+        self.vender(admin)
+        segunda = self.aprobar_semana(admin, fecha=SIGUIENTE)
+        pdf = self.client.get(f"{LIST}{segunda['id']}/pdf/", **admin).content
+        from apps.payroll.tests.test_documentos import texto_del_pdf  # ese módulo importa de este
+
+        texto = texto_del_pdf(pdf)
+        self.assertIn("Servicios de semanas anteriores", texto)
+        self.assertNotIn("Servicios del período", texto)
