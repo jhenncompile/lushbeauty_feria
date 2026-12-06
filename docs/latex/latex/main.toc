@@ -102,48 +102,48 @@
 \contentsline {subsection}{\numberline {13.1}Alcance construido}{62}{subsection.13.1}%
 \contentsline {subsection}{\numberline {13.2}Verificación ejecutada}{63}{subsection.13.2}%
 \contentsline {subsection}{\numberline {13.3}Ciclo operativo demostrable}{64}{subsection.13.3}%
-\contentsline {subsection}{\numberline {13.4}Estado por funcionalidad}{64}{subsection.13.4}%
-\contentsline {subsection}{\numberline {13.5}Decisiones abiertas con valor provisional}{65}{subsection.13.5}%
-\contentsline {subsection}{\numberline {13.6}Limitaciones del avance}{65}{subsection.13.6}%
-\contentsline {section}{\numberline {14}Cronograma de Actividades, Demostración y Riesgos}{66}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Cronograma general — Diagrama de Gantt}{66}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Plan técnico complementario de ocho semanas}{68}{subsection.14.2}%
-\contentsline {subsubsection}{\numberline {14.2.1}Hitos y condiciones de salida}{68}{subsubsection.14.2.1}%
-\contentsline {subsection}{\numberline {14.3}Guion de demostración ante el jurado}{69}{subsection.14.3}%
-\contentsline {subsection}{\numberline {14.4}Riesgos y mitigaciones}{69}{subsection.14.4}%
-\contentsline {subsection}{\numberline {14.5}Estrategia de recorte y definición de terminado}{70}{subsection.14.5}%
-\contentsline {section}{\numberline {15}Conclusiones y Recomendaciones}{71}{section.15}%
-\contentsline {subsection}{\numberline {15.1}Conclusiones}{71}{subsection.15.1}%
-\contentsline {subsection}{\numberline {15.2}Limitaciones}{72}{subsection.15.2}%
-\contentsline {subsection}{\numberline {15.3}Recomendaciones}{73}{subsection.15.3}%
-\contentsline {section}{\numberline {16}Referencias}{74}{section.16}%
-\contentsline {section}{\numberline {17}Anexos}{78}{section.17}%
-\contentsline {section}{Anexo A. Cuestionario de requerimientos}{79}{section*.7}%
-\contentsline {subsection}{I. Datos generales}{79}{section*.8}%
-\contentsline {subsection}{II. Registro de servicios y caja}{79}{section*.9}%
-\contentsline {subsection}{III. Comisiones y liquidación}{80}{section*.10}%
-\contentsline {subsection}{IV. Propinas}{80}{section*.11}%
-\contentsline {subsection}{V. Clientes}{81}{section*.12}%
-\contentsline {subsection}{VI. Catálogo y precios}{81}{section*.13}%
-\contentsline {subsection}{VII. Reportes, importación y exportación}{81}{section*.14}%
-\contentsline {subsection}{VIII. Uso, conectividad y seguridad}{82}{section*.15}%
-\contentsline {subsection}{IX. Priorización de necesidades}{82}{section*.16}%
-\contentsline {subsection}{X. Observaciones}{82}{section*.17}%
-\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{83}{section*.18}%
-\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{85}{section*.19}%
-\contentsline {subsection}{C.1 Ficha de observación cronometrada}{85}{section*.20}%
-\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{85}{section*.21}%
-\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{86}{section*.22}%
-\contentsline {section}{Anexo E. Formato de consentimiento informado}{87}{section*.23}%
-\contentsline {section}{Anexo F. Planilla de ejemplo anonimizada}{88}{section*.24}%
-\contentsline {section}{Anexo G. Ejemplo de cuestionario de requerimientos respondido}{89}{section*.25}%
-\contentsline {section}{Anexo H. Matriz inicial de requisitos funcionales}{91}{section*.26}%
-\contentsline {section}{Anexo I. Historias de usuario para el backlog inicial}{92}{section*.27}%
-\contentsline {section}{Anexo J. Casos de prueba de aceptación}{94}{section*.28}%
-\contentsline {section}{Anexo K. Diseño inicial de API y eventos}{95}{section*.29}%
-\contentsline {section}{Anexo L. Diseño operativo de los flujos n8n}{96}{section*.30}%
-\contentsline {section}{Anexo M. Instrumentos adicionales para el piloto}{97}{section*.31}%
-\contentsline {section}{Anexo N. Lista de preparación para la feria}{98}{section*.32}%
-\contentsline {section}{Anexo O. Fichas de decisión para el caso de feria}{99}{section*.33}%
-\contentsline {section}{Anexo P. Casos de prueba de soporte para decisiones}{100}{section*.34}%
-\contentsline {section}{Anexo Q. Instrumento de evaluación de decisiones}{101}{section*.35}%
+\contentsline {subsection}{\numberline {13.4}Estado por funcionalidad}{65}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Decisiones abiertas con valor provisional}{66}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Limitaciones del avance}{66}{subsection.13.6}%
+\contentsline {section}{\numberline {14}Cronograma de Actividades, Demostración y Riesgos}{67}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Cronograma general — Diagrama de Gantt}{67}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Plan técnico complementario de ocho semanas}{69}{subsection.14.2}%
+\contentsline {subsubsection}{\numberline {14.2.1}Hitos y condiciones de salida}{69}{subsubsection.14.2.1}%
+\contentsline {subsection}{\numberline {14.3}Guion de demostración ante el jurado}{70}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Riesgos y mitigaciones}{70}{subsection.14.4}%
+\contentsline {subsection}{\numberline {14.5}Estrategia de recorte y definición de terminado}{71}{subsection.14.5}%
+\contentsline {section}{\numberline {15}Conclusiones y Recomendaciones}{72}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Conclusiones}{72}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Limitaciones}{73}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Recomendaciones}{74}{subsection.15.3}%
+\contentsline {section}{\numberline {16}Referencias}{75}{section.16}%
+\contentsline {section}{\numberline {17}Anexos}{79}{section.17}%
+\contentsline {section}{Anexo A. Cuestionario de requerimientos}{80}{section*.7}%
+\contentsline {subsection}{I. Datos generales}{80}{section*.8}%
+\contentsline {subsection}{II. Registro de servicios y caja}{80}{section*.9}%
+\contentsline {subsection}{III. Comisiones y liquidación}{81}{section*.10}%
+\contentsline {subsection}{IV. Propinas}{81}{section*.11}%
+\contentsline {subsection}{V. Clientes}{82}{section*.12}%
+\contentsline {subsection}{VI. Catálogo y precios}{82}{section*.13}%
+\contentsline {subsection}{VII. Reportes, importación y exportación}{82}{section*.14}%
+\contentsline {subsection}{VIII. Uso, conectividad y seguridad}{83}{section*.15}%
+\contentsline {subsection}{IX. Priorización de necesidades}{83}{section*.16}%
+\contentsline {subsection}{X. Observaciones}{83}{section*.17}%
+\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{84}{section*.18}%
+\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{86}{section*.19}%
+\contentsline {subsection}{C.1 Ficha de observación cronometrada}{86}{section*.20}%
+\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{86}{section*.21}%
+\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{87}{section*.22}%
+\contentsline {section}{Anexo E. Formato de consentimiento informado}{88}{section*.23}%
+\contentsline {section}{Anexo F. Planilla de ejemplo anonimizada}{89}{section*.24}%
+\contentsline {section}{Anexo G. Ejemplo de cuestionario de requerimientos respondido}{90}{section*.25}%
+\contentsline {section}{Anexo H. Matriz inicial de requisitos funcionales}{92}{section*.26}%
+\contentsline {section}{Anexo I. Historias de usuario para el backlog inicial}{93}{section*.27}%
+\contentsline {section}{Anexo J. Casos de prueba de aceptación}{95}{section*.28}%
+\contentsline {section}{Anexo K. Diseño inicial de API y eventos}{96}{section*.29}%
+\contentsline {section}{Anexo L. Diseño operativo de los flujos n8n}{97}{section*.30}%
+\contentsline {section}{Anexo M. Instrumentos adicionales para el piloto}{98}{section*.31}%
+\contentsline {section}{Anexo N. Lista de preparación para la feria}{99}{section*.32}%
+\contentsline {section}{Anexo O. Fichas de decisión para el caso de feria}{100}{section*.33}%
+\contentsline {section}{Anexo P. Casos de prueba de soporte para decisiones}{101}{section*.34}%
+\contentsline {section}{Anexo Q. Instrumento de evaluación de decisiones}{102}{section*.35}%
