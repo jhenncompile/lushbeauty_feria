@@ -20,6 +20,7 @@ RF-19, RF-20 · RN-06, RN-08 · CP-06 · Anexo N · cap. 14 (guion, riesgos, def
 - [x] **F14-T4 [TRANS]** Ejecución completa de CP-01..10 y DSS-CP01..07 con evidencia. *Acept.:* informe con aprobado/fallido y causas. **Hecho:** `scripts/informe_casos.py` → `docs/pruebas/informe-casos.md`; 17 casos aprobados con sus límites. Es evidencia automática, no prueba con usuarias.
 - [~] **F14-T5 [TRANS]** Guion de 5 minutos (Excel → importar → venta offline → dashboard → What-If → matriz → Insight → aprobación), video de contingencia, teléfono con PWA y cola verificada. *Acept.:* ensayo completo cronometrado. **Parcial:** guion en `docs/demo/guion.md` y planilla de demo. **Falta (requiere personas):** ensayo cronometrado, video, teléfono y responsables.
 - [~] **F14-T6 [TRANS]** Definición de terminado por función: UI usable, validaciones, pruebas, permisos y documentación. *Acept.:* checklist firmado por feature. **Parcial:** `docs/pruebas/definicion-de-terminado.md`. **Falta:** las firmas.
+- [x] **F14-T7 [WEB+MOB]** *(añadida, 2026-12-05)* Con sesión, el celular de la administradora no muestra datos de maqueta. *RED:* `/hoy`, `/guard`, `/insight`, `/importar` y `/decisiones*` mostraban cifras de ejemplo. *Acept.:* usan el servidor; sin sesión se conserva la maqueta.
 
 ## Dependencias
 Todas las anteriores. Plan sin IA: la caja funciona aunque Insight esté caído.
@@ -28,6 +29,8 @@ Todas las anteriores. Plan sin IA: la caja funciona aunque Insight esté caído.
 `feat/f14-seguridad` (2026-12-05): ver `docs/pruebas/informe-casos.md`. No verificado: ensayo, teléfono físico, restauración en otro equipo.
 
 Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 pruebas OK. La UI web solo consume `POST /api/auth/login`; Flutter no llama a la red.
+
+Pantallas conectadas (`feat/f14-t7-pantallas-conectadas`, 2026-12-05): RED observado; `pnpm test` 183, lint y build OK; vistas a 390 px en Brave contra datos de prueba. Límites: las rutas de Decisiones comparten una sola vista; la tabla de Guard se desplaza en horizontal; sin revisor aparte ni teléfono físico.
 
 ## Siguiente paso
 Ensayar el guion, grabar el video, probar el teléfono y firmar el checklist.
