@@ -149,3 +149,6 @@ body { background: var(--surface); }
   .foot-mark { order: 2; position: relative; right: auto; bottom: auto; z-index: 0; display: flex; justify-content: center; padding-top: var(--space-8); }
   .foot-mark .lb-draw { width: min(70vw, 420px); }
 }
+
+/* Ventas: la tabla ocupa todo el ancho para que se vea la columna Estado; el detalle va debajo. */
+.cols--pila { grid-template-columns: minmax(0, 1fr); }

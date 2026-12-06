@@ -23,6 +23,7 @@ RF-19, RF-20 · RN-06, RN-08 · CP-06 · Anexo N · cap. 14 (guion, riesgos, def
 - [x] **F14-T7 [WEB+MOB]** *(añadida, 2026-12-05)* Con sesión, el celular de la administradora no muestra datos de maqueta. *RED:* `/hoy`, `/guard`, `/insight`, `/importar` y `/decisiones*` mostraban cifras de ejemplo. *Acept.:* usan el servidor; sin sesión se conserva la maqueta.
 - [x] **F14-T8 [WEB]** *(añadida, 2026-12-05)* Auditoría, servicios del Catálogo y usuarias de Ajustes salen del servidor; sin botones que no hagan nada. *RED:* mostraban datos de ejemplo. *Acept.:* con sesión no queda dato de maqueta en esas secciones.
 - [x] **F14-T9 [TRANS]** *(añadida, 2026-12-05)* Despliegue en servidor con dominio: Compose de producción, Caddy con HTTPS, gunicorn, límite de intentos de ingreso, IP real tras el proxy y `crear_cuenta`. *Acept.:* `docs/despliegue.md` permite levantar y crear la primera cuenta.
+- [x] **F14-T10 [WEB]** *(añadida, 2026-12-05)* Ventas muestra la columna «Estado» completa y la sesión sobrevive a recargar la página (se revalida con `/api/auth/me`). *RED:* sin la sesión guardada, la prueba de restaurar fallaba. *Acept.:* F5 no pide ingresar de nuevo.
 
 ## Dependencias
 Todas las anteriores. Plan sin IA: la caja funciona aunque Insight esté caído.
@@ -37,6 +38,8 @@ Pantallas conectadas (`feat/f14-t7-pantallas-conectadas`, 2026-12-05): RED obser
 Auditoría, catálogo y ajustes (`feat/f14-t8-auditoria-catalogo-ajustes`, 2026-12-05): RED observado; `pnpm test` 187, lint y build OK; auditoría y ajustes vistos en Brave; la lista de servicios del catálogo solo por prueba. Límites: sin edición de catálogo; auditoría sin filtro de período (últimos 100) y con nombres de campo técnicos; tope de descuento y combos ocultos con sesión (no hay endpoint).
 
 Despliegue (`feat/f14-t9-despliegue`): RED observado; 437 pruebas de backend OK; compose y Caddyfile validados; imágenes de producción construyen. Sin probar en un servidor real (certificado, reinicio, PWA instalada desde el dominio).
+
+Detalles de demo (`feat/f14-t10-detalles-demo`, 2026-12-05): RED observado; `pnpm test` 190, lint y build OK; Ventas y recarga vistas en Brave. La sesión se guarda en `sessionStorage` (solo la pestaña), no en disco. El botón «Simular sin conexión» solo existe en desarrollo (`import.meta.env.DEV`), no en el build de producción. Sin probar: recarga sin conexión en el celular.
 
 ## Siguiente paso
 Ensayar el guion, grabar el video, probar el teléfono y firmar el checklist.

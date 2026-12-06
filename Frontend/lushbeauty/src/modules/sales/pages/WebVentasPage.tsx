@@ -112,7 +112,7 @@ export function WebVentasPage() {
           </select>
         </div>
       </div>
-      <div className="cols cols--21">
+      <div className="cols cols--pila">
         <div className="scroll">
           <table className="tbl tbl--web">
             <thead>

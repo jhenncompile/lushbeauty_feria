@@ -34,4 +34,4 @@ Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 p
 2026-12-05 (`feat/f07-filtro-servicio`): filtro por servicio en API y web, pedido por la usuaria. RED y GREEN.
 
 ## Siguiente paso
-Filtro por servicio y «Requiere atención», si se quieren.
+El filtro por servicio ya está integrado (`feat/f07-filtro-servicio`). Sin pendientes de código.
