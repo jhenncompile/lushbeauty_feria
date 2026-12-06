@@ -61,6 +61,14 @@ Automatización & n8n, webhooks, eventos & Notificaciones y distribución contro
 Despliegue & Docker Compose, HTTPS & Reproducibilidad y entorno de feria \\
 \end{longtable}}
 
+La Figura~\ref{fig:uml_cmp} muestra los módulos del backend y sus dependencias. Cada flecha es una llamada a través de \texttt{contracts.py}; ningún módulo accede a tablas ajenas. El grupo de soporte para decisiones no escribe en ventas, caja ni nómina.
+
+\begin{figure}[H]
+\caption{Diagrama de componentes del monolito modular}\label{fig:uml_cmp}
+\centering\includegraphics[width=0.97\linewidth]{img/uml/uml_03_componentes.png}
+\end{figure}
+\nota{Elaboración propia a partir de las dependencias reales entre \texttt{contracts} de \texttt{Backend/lushbeauty/apps/}; se omiten identity, catalog y audit por claridad.}
+
 \subsection{Modelo conceptual de datos}
 
 Para mantener la trazabilidad se propone modelar cada transacción y cada regla en entidades explícitas. Las relaciones entre servicios, líneas de venta y pagos permitirán representar combos y pagos divididos sin fórmulas incrustadas en el frontend. Una liquidación aprobada conservará su versión y un detalle reproducible de cada concepto.
@@ -91,6 +99,14 @@ Auditoria / EventoOutbox & id, actor, antes/después, evento & Trazabilidad y au
 Importacion / Incidencia & id, archivo, fila, estado & Correcciones supervisadas \\
 \end{longtable}}
 
+La Figura~\ref{fig:uml_cls} presenta el modelo de clases del dominio principal. Entre módulos no hay claves foráneas: la relación se expresa por identificador, y las composiciones (venta con sus líneas y pagos) se mantienen dentro de un mismo módulo.
+
+\begin{figure}[H]
+\caption{Diagrama de clases de ventas, comisiones, nómina y caja}\label{fig:uml_cls}
+\centering\includegraphics[width=0.97\linewidth,height=0.88\textheight,keepaspectratio]{img/uml/uml_02_clases.png}
+\end{figure}
+\nota{Elaboración propia a partir de los modelos de persistencia; se omite \texttt{salon\_id}.}
+
 \subsection{Reglas de negocio críticas}
 
 \begin{vinetas}
@@ -104,6 +120,20 @@ Importacion / Incidencia & id, archivo, fila, estado & Correcciones supervisadas
 \item RN-08. Toda exportación o entrega de información salarial se limita al destinatario autorizado.
 \end{vinetas}
 
+El ciclo de vida de las dos entidades con estado se ilustra en las Figuras~\ref{fig:uml_ev} y~\ref{fig:uml_el}. Una venta anulada conserva sus líneas y su motivo, y una liquidación aprobada solo admite pasar a pagada.
+
+\begin{figure}[H]
+\caption{Diagrama de estados de una venta}\label{fig:uml_ev}
+\centering\includegraphics[width=0.97\linewidth]{img/uml/uml_07_estados_venta.png}
+\end{figure}
+\nota{Elaboración propia. \texttt{PENDIENTE} y \texttt{REQUIERE\_REVISION} existen en el modelo pero no intervienen en el flujo implementado.}
+
+\begin{figure}[H]
+\caption{Diagrama de estados de una liquidación}\label{fig:uml_el}
+\centering\includegraphics[width=0.97\linewidth]{img/uml/uml_08_estados_liquidacion.png}
+\end{figure}
+\nota{Elaboración propia, notación UML 2.5.1.}
+
 \subsection{Sincronización offline e idempotencia}
 
 Al registrar una venta, la PWA guarda una copia estructurada en IndexedDB y asigna un identificador idempotente. El proceso de sincronización transmite registros pendientes cuando hay red. El servidor verifica permisos, integridad, versiones del catálogo y presencia previa de la clave; confirma la transacción en un bloque atómico y devuelve su identificador. Si la red falla después de persistir la operación pero antes de recibir la respuesta, la repetición retorna el resultado original, evitando duplicidad.
@@ -111,6 +141,14 @@ Al registrar una venta, la PWA guarda una copia estructurada en IndexedDB y asig
 
 Los conflictos se registran para resolución visible: por ejemplo, un precio que cambió mientras la venta estaba fuera de línea o un descuento no autorizado. El cliente no debe convertir un conflicto en una venta confirmada sin intervención. Las pruebas contemplan pérdida de red antes y después de enviar, dos intentos consecutivos y reinicio del teléfono.
 
+
+La Figura~\ref{fig:uml_sv} detalla el registro idempotente de una venta: si el identificador ya existe se devuelve la venta original; si es nuevo se valida, se calcula la comisión por \textit{snapshot} y se persiste todo en una sola transacción.
+
+\begin{figure}[H]
+\caption{Diagrama de secuencia: registrar una venta idempotente}\label{fig:uml_sv}
+\centering\includegraphics[width=0.97\linewidth,height=0.88\textheight,keepaspectratio]{img/uml/uml_04_secuencia_registrar_venta.png}
+\end{figure}
+\nota{Elaboración propia, notación UML 2.5.1.}
 
 \subsection{Diseño de Lush Insight}
 
@@ -125,6 +163,20 @@ Ejemplo de contrato: obtener\_impacto\_descuentos(fecha\_inicio, fecha\_fin) dev
 Un patrón outbox transaccional permite insertar, junto con la operación aprobada, un evento pendiente de entrega. Un proceso posterior publica al webhook de n8n, que valida el mensaje y ejecuta acciones idempotentes. Si se produce un error temporal en el correo, el flujo puede reintentarse sin volver a contabilizar la nómina. El evento no contendrá más información de la necesaria; para documentos individuales se utilizarán enlaces de expiración corta con control de autorización.
 
 
+La liquidación semanal se resume en la Figura~\ref{fig:uml_act} y su aprobación, con la publicación asíncrona del aviso a n8n, en la Figura~\ref{fig:uml_sl}. El evento viaja por el \textit{outbox} y no incluye importes.
+
+\begin{figure}[H]
+\caption{Diagrama de actividad: liquidación semanal de una especialista}\label{fig:uml_act}
+\centering\includegraphics[height=0.86\textheight,keepaspectratio]{img/uml/uml_06_actividad_liquidacion.png}
+\end{figure}
+\nota{Elaboración propia, notación UML 2.5.1.}
+
+\begin{figure}[H]
+\caption{Diagrama de secuencia: aprobar una liquidación semanal}\label{fig:uml_sl}
+\centering\includegraphics[width=0.97\linewidth,height=0.88\textheight,keepaspectratio]{img/uml/uml_05_secuencia_aprobar_liquidacion.png}
+\end{figure}
+\nota{Elaboración propia, notación UML 2.5.1.}
+
 \subsection{Seguridad, privacidad y observabilidad}
 
 El despliegue debe utilizar HTTPS, autenticación robusta, roles, validación de entrada, control de acceso por salón en todas las consultas y registro de eventos críticos. El diseño plantea seguridad a nivel de fila (RLS); su implementación necesita pruebas que demuestren aislamiento efectivo, no solo la presencia de tenant\_id. La copia de seguridad deberá verificarse mediante restauración en un entorno de prueba. Los secretos de n8n y del proveedor de IA no se incluirán en el repositorio.
@@ -136,4 +188,12 @@ Los datos enviados a servicios de IA externos, si se utilizan, deben minimizarse
 \subsection{Estrategia de despliegue y mantenimiento}
 
 Para la feria, Docker Compose puede levantar API, base de datos, frontend y n8n en un entorno reproducible. Se separan ambientes de desarrollo, demostración y piloto; no se reutiliza la base real en una demostración pública. Se documentan variables de entorno, copias de seguridad, migraciones, cuentas de prueba y un plan de funcionamiento sin servicio de IA: la caja, las comisiones y los reportes deben seguir operando cuando no esté disponible el asistente.
+
+La Figura~\ref{fig:uml_dep} muestra el despliegue de producción: solo el contenedor web expone los puertos 80 y 443, y el servicio de avisos se activa únicamente cuando hay un webhook configurado.
+
+\begin{figure}[H]
+\caption{Diagrama de despliegue de producción (Docker Compose)}\label{fig:uml_dep}
+\centering\includegraphics[width=0.97\linewidth]{img/uml/uml_09_despliegue.png}
+\end{figure}
+\nota{Elaboración propia a partir de \texttt{docker-compose.prod.yml} y \texttt{deploy/Caddyfile}.}
 
