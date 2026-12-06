@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" viewBox="0 0 1080 400" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs>
+<marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#FFFFFF" stroke="#000" stroke-width="1"/></marker>
+<marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#000" stroke-width="1"/></marker>
+<marker id="solid" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000" stroke="#000" stroke-width="1"/></marker>
+<marker id="dia" viewBox="0 0 16 12" refX="0" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,6 L8,0 L16,6 L8,12 z" fill="#FFFFFF" stroke="#000" stroke-width="1"/></marker>
+<marker id="diaf" viewBox="0 0 16 12" refX="0" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,6 L8,0 L16,6 L8,12 z" fill="#000" stroke="#000" stroke-width="1"/></marker>
+</defs>
+<rect x="6" y="6" width="1068" height="388" rx="0" fill="none" stroke="#000000" stroke-width="1"/>
+<polygon points="6,6 269.2832,6 269.2832,22 260.2832,31 6,31" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<text x="14" y="24" font-size="11" text-anchor="start" fill="#000000" font-weight="bold">stm Ciclo de vida de una liquidación</text>
+<circle cx="40" cy="175" r="8" fill="#000000" stroke="#000000" stroke-width="1"/>
+<polyline points="48,175 100,175" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#open)"/>
+<text x="52" y="147" font-size="9.5" text-anchor="start" fill="#000000">generar_</text>
+<text x="52" y="159" font-size="9.5" text-anchor="start" fill="#000000">borrador()</text>
+<rect x="100" y="95" width="220" height="115" rx="12" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="210.0" y="111" font-size="11" text-anchor="middle" fill="#000000" font-weight="bold">BORRADOR</text>
+<polyline points="100,117 320,117" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="108" y="132.0" font-size="10" text-anchor="start" fill="#000000">entry / calcular totales y neto</text>
+<text x="108" y="145.5" font-size="10" text-anchor="start" fill="#000000">registrar_deduccion / recalcular</text>
+<text x="108" y="159.0" font-size="10" text-anchor="start" fill="#000000">generar_borrador / recalcular</text>
+<text x="108" y="172.5" font-size="10" text-anchor="start" fill="#000000">           (idempotente)</text>
+<text x="108" y="186.0" font-size="10" text-anchor="start" fill="#000000">do / arrastrar excedente previo</text>
+<polyline points="320,175 540,175" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#open)"/>
+<text x="430" y="128" font-size="9.5" text-anchor="middle" fill="#000000">aprobar(usuario)</text>
+<text x="430" y="142" font-size="9" text-anchor="middle" fill="#000000">[LIQUIDACION_APROBAR ∧ BORRADOR]</text>
+<text x="430" y="156" font-size="9" text-anchor="middle" fill="#000000">/ ligar líneas y movimientos;</text>
+<text x="430" y="198" font-size="9" text-anchor="middle" fill="#000000">auditar; publicar</text>
+<text x="430" y="210" font-size="9" text-anchor="middle" fill="#000000">liquidacion.aprobada</text>
+<rect x="540" y="150" width="140" height="50" rx="12" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="610.0" y="179.0" font-size="11" text-anchor="middle" fill="#000000" font-weight="bold">APROBADA</text>
+<polyline points="680,175 850,175" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#open)"/>
+<text x="765" y="150" font-size="9.5" text-anchor="middle" fill="#000000">marcar_pagada(url?)</text>
+<text x="765" y="164" font-size="9" text-anchor="middle" fill="#000000">[estado = APROBADA]</text>
+<text x="765" y="198" font-size="9" text-anchor="middle" fill="#000000">/ guardar comprobante</text>
+<rect x="850" y="150" width="120" height="50" rx="12" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="910.0" y="179.0" font-size="11" text-anchor="middle" fill="#000000" font-weight="bold">PAGADA</text>
+<polyline points="970,175 1010,175" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#open)"/>
+<circle cx="1020" cy="175" r="10" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<circle cx="1020" cy="175" r="6" fill="#000000" stroke="#000000" stroke-width="1"/>
+<polygon points="100,290 788,290 800,302 800,342 100,342" fill="#FFFFE1" stroke="#000000" stroke-width="1"/>
+<polyline points="788,290 788,302 800,302" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="106" y="305" font-size="10" text-anchor="start" fill="#000000">Una liquidación aprobada es inmutable (RN-05): la base de datos rechaza modificarla;</text>
+<text x="106" y="319" font-size="10" text-anchor="start" fill="#000000">solo admite pasar a PAGADA y fijar el comprobante. Las correcciones entran como ajuste</text>
+<text x="106" y="333" font-size="10" text-anchor="start" fill="#000000">auditado en la siguiente liquidación abierta.</text>
+</svg>
