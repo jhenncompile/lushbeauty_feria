@@ -1,8 +1,15 @@
+import { useSession } from '../../identity'
+import { DecisionesConectada } from './DecisionesConectada'
 import { ADMIN_TABS, MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button } from '../../../shared/ui'
 import { MatrixTable, Sensitivity, WeightsCheck } from '../components/Matrix'
 
 export function ComparacionPage() {
+  const token = useSession().session?.token
+  return token ? <DecisionesConectada key={token} token={token} mobile /> : <ComparacionPageDemo />
+}
+
+function ComparacionPageDemo() {
   return (
     <MobileScreen
       title="Decision Studio"

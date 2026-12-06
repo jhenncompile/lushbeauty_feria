@@ -1,9 +1,16 @@
+import { useSession } from '../../identity'
+import { DecisionesConectada } from './DecisionesConectada'
 import { MobileScreen, ROUTES } from '../../../shared/layout'
 import { Button } from '../../../shared/ui'
 import { AssumptionList } from '../components/Recommendation'
 import { recommendation } from '../domain/recommendation'
 
 export function RecomendacionPage() {
+  const token = useSession().session?.token
+  return token ? <DecisionesConectada key={token} token={token} mobile /> : <RecomendacionPageDemo />
+}
+
+function RecomendacionPageDemo() {
   const { headline, reason } = recommendation()
   return (
     <MobileScreen title="Decision Studio" backTo={ROUTES.comparison}>
