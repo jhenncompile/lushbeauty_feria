@@ -22,6 +22,7 @@ RF-19, RF-20 · RN-06, RN-08 · CP-06 · Anexo N · cap. 14 (guion, riesgos, def
 - [~] **F14-T6 [TRANS]** Definición de terminado por función: UI usable, validaciones, pruebas, permisos y documentación. *Acept.:* checklist firmado por feature. **Parcial:** `docs/pruebas/definicion-de-terminado.md`. **Falta:** las firmas.
 - [x] **F14-T7 [WEB+MOB]** *(añadida, 2026-12-05)* Con sesión, el celular de la administradora no muestra datos de maqueta. *RED:* `/hoy`, `/guard`, `/insight`, `/importar` y `/decisiones*` mostraban cifras de ejemplo. *Acept.:* usan el servidor; sin sesión se conserva la maqueta.
 - [x] **F14-T8 [WEB]** *(añadida, 2026-12-05)* Auditoría, servicios del Catálogo y usuarias de Ajustes salen del servidor; sin botones que no hagan nada. *RED:* mostraban datos de ejemplo. *Acept.:* con sesión no queda dato de maqueta en esas secciones.
+- [x] **F14-T9 [TRANS]** *(añadida, 2026-12-05)* Despliegue en servidor con dominio: Compose de producción, Caddy con HTTPS, gunicorn, límite de intentos de ingreso, IP real tras el proxy y `crear_cuenta`. *Acept.:* `docs/despliegue.md` permite levantar y crear la primera cuenta.
 
 ## Dependencias
 Todas las anteriores. Plan sin IA: la caja funciona aunque Insight esté caído.
@@ -34,6 +35,8 @@ Auditoría 2026-11-26: estado contrastado con el código; suite de backend 202 p
 Pantallas conectadas (`feat/f14-t7-pantallas-conectadas`, 2026-12-05): RED observado; `pnpm test` 183, lint y build OK; vistas a 390 px en Brave contra datos de prueba. Límites: las rutas de Decisiones comparten una sola vista; la tabla de Guard se desplaza en horizontal; sin revisor aparte ni teléfono físico.
 
 Auditoría, catálogo y ajustes (`feat/f14-t8-auditoria-catalogo-ajustes`, 2026-12-05): RED observado; `pnpm test` 187, lint y build OK; auditoría y ajustes vistos en Brave; la lista de servicios del catálogo solo por prueba. Límites: sin edición de catálogo; auditoría sin filtro de período (últimos 100) y con nombres de campo técnicos; tope de descuento y combos ocultos con sesión (no hay endpoint).
+
+Despliegue (`feat/f14-t9-despliegue`): RED observado; 437 pruebas de backend OK; compose y Caddyfile validados; imágenes de producción construyen. Sin probar en un servidor real (certificado, reinicio, PWA instalada desde el dominio).
 
 ## Siguiente paso
 Ensayar el guion, grabar el video, probar el teléfono y firmar el checklist.
