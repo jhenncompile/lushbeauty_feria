@@ -116,3 +116,5 @@
 \contentsline {section}{Anexo E. Formato de consentimiento informado}{79}{section*.33}%
 \contentsline {section}{Anexo F. Casos de prueba de aceptación}{80}{section*.34}%
 \contentsline {section}{Anexo G. Instrumento de evaluación de decisiones}{81}{section*.35}%
+\contentsline {section}{Anexo H. Currículum vitae de Alan Fabian Melgar Alvis}{82}{section*.36}%
+\contentsline {section}{Anexo I. Currículum vitae de Jhenny Michelle Solis Herrera}{83}{section*.37}%
