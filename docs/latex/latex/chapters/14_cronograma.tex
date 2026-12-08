@@ -1,4 +1,4 @@
-\section{Cronograma de Actividades, Demostración y Riesgos}\label{cap:cronograma}
+\section{Cronograma de Actividades y Riesgos}\label{cap:cronograma}
 
 \subsection{Cronograma general — Diagrama de Gantt}
 
@@ -35,35 +35,6 @@ El cronograma abarca dieciocho semanas, desde el lunes 2 de noviembre de 2026 ha
 \nota{Elaboración propia. S = semana; * semana en curso al 6 de diciembre de 2026. Gris muy oscuro: actividad planificada; gris medio: en curso; gris claro: completada; gris muy claro: margen para imprevistos.}
 \end{landscape}
 
-\subsection{Plan técnico complementario de ocho semanas}
-
-Como ampliación para la materia de Soporte para la Toma de Decisiones, se plantea una ruta técnica complementaria de ocho semanas. Esta ruta no sustituye automáticamente el cronograma académico general de dieciocho semanas (Tabla~\ref{tab:v4_6}). Debe revisarse según la fecha real de la feria, el estado del repositorio y la disponibilidad de los integrantes. El alcance protege primero la exactitud financiera y después implementa un único ciclo DSS completo, antes de ampliar IA y automatizaciones.
-
-
-\begin{figure}[H]
-\caption{Cronograma técnico de ocho semanas para el MVP DSS}\label{fig:dss_3}
-\centering\includegraphics[width=0.9\linewidth]{img/fig_gantt_8sem.png}
-\end{figure}
-\nota{Elaboración propia. S = semana; las fechas exactas y la disponibilidad están por confirmar.}
-
-\subsubsection{Hitos y condiciones de salida}
-
-\begin{vinetas}
-\item S1: confirmar reglas, costos variables, casos de prueba, procedencia y restricciones de datos.
-\item S2: asegurar motor de caja, ventas, cierres, comisiones y liquidación auditables.
-\item S3: completar PWA offline e importación asistida con revisión humana.
-\item S4: implementar contribución por servicio y escenarios What-If con cálculos de referencia.
-\item S5: construir matriz multicriterio, ponderación, reglas de exclusión y sensibilidad.
-\item S6: incorporar recomendaciones explicables, aprobación y seguimiento de decisiones.
-\item S7: conectar notificaciones n8n a eventos aprobados y completar pruebas de permisos y seguridad.
-\item S8: validar tareas decisionales, preparar datos sintéticos, documentar evidencia y ensayar demostración.
-\end{vinetas}
-
-\subsection{Guion de demostración ante el jurado}
-
-La demostración ante el jurado seguirá una decisión central: ¿conviene aplicar una promoción del 10~\%? (1) Se muestra el Excel original con servicios inconsistentes; (2) se importa y valida información; (3) se registra una venta offline y se sincroniza sin duplicados; (4) el tablero calcula ingresos, comisiones y contribución; (5) el operador abre tres escenarios What-If y observa el volumen necesario para compensar el descuento; (6) Lush Decision Studio compara alternativas con criterios y sensibilidad; (7) Lush Insight explica la recomendación con evidencias y límites; y (8) la administradora aprueba o rechaza la propuesta y registra una revisión posterior. Como cierre opcional se muestra n8n generando una notificación de decisión aprobada, nunca una modificación automática de pagos.
-
-
 \subsection{Riesgos y mitigaciones}
 
 \vspace{8pt}{\small\setstretch{1.0}
@@ -79,7 +50,7 @@ La demostración ante el jurado seguirá una decisión central: ¿conviene aplic
 \bottomrule\endlastfoot
 Alcance excesivo & MVP incompleto & Bloquear alcance crítico y priorizar vertical funcional \\
 Pocos datos para ML & Predicciones inestables & Reglas primero; ML etiquetado experimental \\
-LLM inventa cifras & Decisiones equivocadas & Herramientas cerradas, sin escritura, pruebas de referencia \\
+El asistente informa cifras erróneas & Decisiones equivocadas & Herramientas cerradas, sin escritura, pruebas de referencia \\
 Pérdida de conectividad & Ventas pendientes & Cola local, idempotencia y recuperación manual \\
 Datos de nómina expuestos & Daño reputacional & Permisos, datos sintéticos, enlaces efímeros \\
 Fallo de automatización & Avisos no entregados & Outbox, reintentos y seguimiento de errores \\
@@ -91,8 +62,4 @@ Falta de costos de materiales & Medio & Mostrar contribución parcial y marcar f
 Demasiados módulos DSS & Medio & Priorizar un solo caso de decisión completo con pruebas. \\
 \end{longtable}}
 \nota{Elaboración propia.}
-
-\subsection{Estrategia de recorte y definición de terminado}
-
-Si el tiempo disponible no permite terminar todas las funciones, se protegerá el ciclo de decisión completo: (a) exactitud del núcleo financiero; (b) cálculo de contribución; (c) simulación de tres escenarios; (d) matriz ponderada con sensibilidad y supuestos visibles; (e) recomendación explicable y aprobación humana; (f) historial de decisiones; (g) registro móvil, importación y un flujo n8n que apoyen la demostración. La IA generativa avanzada, las predicciones con ML y la optimización de capacidad podrán aplazarse. Una funcionalidad estará terminada solo cuando incluya interfaz usable, validación en backend, control de permisos, pruebas reproducibles y documentación suficiente para explicarla al jurado.
 

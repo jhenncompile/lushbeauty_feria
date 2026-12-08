@@ -31,7 +31,13 @@ La contribución de inteligencia artificial debe ser explicable y limitada: pued
 
 \subsection{Limitaciones}
 
-Las principales limitaciones son cuatro: todo se probó con datos sintéticos, sin registros reales del salón; varias reglas de negocio operan con valores provisionales sin validar con la administradora (comisiones, costos directos, redondeo, umbral de descuento, semana de liquidación y pesos de decisión); el despliegue de producción, el correo con SMTP real y la prueba de campo sin conexión no se han verificado fuera del entorno local; y la aplicación Flutter sigue con datos sintéticos. Además, no se ha medido cobertura de código ni carga, y Lush Insight funciona con reglas, sin inteligencia artificial generativa.
+\begin{vinetas}
+\item Todo se probó con datos sintéticos; no hay registros reales del salón ni mediciones de tiempo, errores o usabilidad, por lo que las hipótesis siguen sin contrastarse.
+\item Varias reglas usan valores provisionales sin validar con la administradora (comisiones, costos directos, redondeo, umbral de descuento, semana de liquidación y pesos de decisión).
+\item El despliegue de producción, el correo con SMTP real, la restauración de respaldos en otro equipo y el uso sin conexión en condiciones reales no se han verificado.
+\item No se midió cobertura de código, carga ni concurrencia; la aplicación Flutter usa datos sintéticos y Lush Insight funciona con reglas, sin IA generativa.
+\item Faltan el ensayo de la demostración y las firmas de la definición de terminado, que requieren personas.
+\end{vinetas}
 
 \subsection{Recomendaciones}
 
