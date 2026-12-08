@@ -89,7 +89,7 @@ Ejemplo exclusivamente didáctico. Se supone un servicio con precio de lista Bs~
 
 \vspace{8pt}{\footnotesize\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1429\dimexpr\linewidth-14\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.1429\dimexpr\linewidth-14\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.1429\dimexpr\linewidth-14\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.1429\dimexpr\linewidth-14\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.1429\dimexpr\linewidth-14\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.1429\dimexpr\linewidth-14\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.1429\dimexpr\linewidth-14\tabcolsep\relax}}
-\caption{Simulación ilustrativa de tres decisiones comerciales; todos los volúmenes son hipotéticos}\label{tab:dss_11}\\
+\caption{Simulación ilustrativa de tres decisiones comerciales}\label{tab:dss_11}\\
 \toprule
 \textbf{Escenario} & \textbf{Cobro unit.} & \textbf{Comisión} & \textbf{Materiales} & \textbf{Contrib./serv.} & \textbf{Q supuesto} & \textbf{Contrib. mes} \\
 \midrule\endfirsthead
@@ -102,6 +102,7 @@ A. Sin descuento & Bs~120 & Bs~42 & Bs~20 & Bs~58 & 100 & Bs~5.800 \\
 B. Descuento 5~\% & Bs~114 & Bs~42 & Bs~20 & Bs~52 & 110 & Bs~5.720 \\
 C. Descuento 10~\% & Bs~108 & Bs~42 & Bs~20 & Bs~46 & 130 & Bs~5.980 \\
 \end{longtable}}
+\nota{Elaboración propia. Todos los volúmenes (Q) son hipotéticos.}
 
 La alternativa C arroja la mayor contribución mensual bajo el supuesto de 130 servicios. No obstante, para igualar los Bs~5.800 de A con una contribución de Bs~46 por servicio, C necesitaría al menos 127 servicios completos (5.800 / 46 ≈ 126,09), es decir, aproximadamente 27~\% más que los 100 servicios de A. Con una demanda menor podría ser inferior. La comparación no demuestra que un descuento atraiga clientas; esa relación debe estudiarse por separado.
 
@@ -119,7 +120,7 @@ Como primer mecanismo de selección, el equipo desarrollará una matriz de puntu
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2000\dimexpr\linewidth-10\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.2000\dimexpr\linewidth-10\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.2000\dimexpr\linewidth-10\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.2000\dimexpr\linewidth-10\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.2000\dimexpr\linewidth-10\tabcolsep\relax}}
-\caption{Matriz ponderada de ejemplo; la puntuación es ilustrativa, dependiente de los criterios y pesos definidos}\label{tab:dss_12}\\
+\caption{Matriz ponderada de ejemplo}\label{tab:dss_12}\\
 \toprule
 \textbf{Criterio} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} \\
 \midrule\endfirsthead
@@ -134,6 +135,7 @@ Riesgo de demanda & 20~\% & 5 & 4 & 2 \\
 Facilidad de operación & 15~\% & 5 & 4 & 3 \\
 Puntaje ponderado & 100~\% & 4,60 & 3,60 & 3,60 \\
 \end{longtable}}
+\nota{Elaboración propia. La puntuación es ilustrativa y depende de los criterios y pesos definidos.}
 
 Con la ponderación del ejemplo, A ocupa el primer lugar por su menor incertidumbre, aunque C genere más contribución bajo el escenario de volumen asumido. Si el peso de la contribución pasa del 40~\% al 75~\% y se reducen proporcionalmente los demás criterios, C podría pasar a ser preferida. Esta sensibilidad deberá calcularse automáticamente y visualizarse, no ocultarse. Cuando existan criterios de exclusión (por ejemplo, incumplimiento de límites aprobados de descuentos), las alternativas no elegibles se descartan antes del ranking.
 
@@ -148,7 +150,7 @@ Cada recomendación expondrá seis elementos obligatorios: problema de decisión
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
-\caption{Trazabilidad de una recomendación desde la información hasta su aprobación}\label{tab:dss_13}\\
+\caption{Trazabilidad de una recomendación}\label{tab:dss_13}\\
 \toprule
 \textbf{Entrada} & \textbf{Proceso controlado} & \textbf{Salida} \\
 \midrule\endfirsthead
@@ -163,6 +165,7 @@ Criterios y pesos & Matriz y sensibilidad & Orden condicional de alternativas \\
 Datos, límites y resultados & Plantilla + explicación LLM opcional & Texto con trazas y advertencias \\
 Aprobación humana & Bitácora de decisión & Registro y fecha de revisión \\
 \end{longtable}}
+\nota{Elaboración propia. Recorrido desde la información de entrada hasta la aprobación humana.}
 
 \subsection{Proyección de caja y análisis de riesgo}
 
@@ -184,7 +187,7 @@ Modelo orientativo: maximizar $\sum$ $U_i$ × $x_i$ sujeto a $\sum$ $t_i$ × $x_
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.5000\dimexpr\linewidth-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.5000\dimexpr\linewidth-4\tabcolsep\relax}}
-\caption{Modelo mínimo de auditoría de decisiones (registro propuesto)}\label{tab:dss_14}\\
+\caption{Modelo mínimo de auditoría de decisiones}\label{tab:dss_14}\\
 \toprule
 \textbf{Campo} & \textbf{Descripción} \\
 \midrule\endfirsthead
@@ -201,6 +204,7 @@ recomendación / decisión final & Propuesta del sistema y elección efectiva \\
 resultado esperado / fecha de revisión & Meta verificable y periodo de seguimiento \\
 resultado observado / comentario & Evidencia posterior y explicación de diferencias \\
 \end{longtable}}
+\nota{Elaboración propia. Registro propuesto.}
 
 El historial servirá para mejorar la calidad del proceso, no para automatizar atribuciones causales. Por ejemplo, si después de un descuento aumentan las ventas, el sistema registrará la coincidencia temporal pero no concluirá que el descuento causó el cambio sin evidencia apropiada.
 
@@ -215,7 +219,7 @@ El historial servirá para mejorar la calidad del proceso, no para automatizar a
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
-\caption{Requisitos del módulo de soporte para decisiones; deben validarse con el negocio}\label{tab:dss_15}\\
+\caption{Requisitos del módulo de soporte para decisiones}\label{tab:dss_15}\\
 \toprule
 \textbf{Código} & \textbf{Requisito verificable} & \textbf{Prioridad} \\
 \midrule\endfirsthead
@@ -235,3 +239,4 @@ DSS-08 & Proyectar saldo de caja con escenarios de entradas y salidas & Extensi�
 DSS-09 & Optimizar capacidad usando restricciones de tiempo y disponibilidad & Experimental \\
 DSS-10 & Entrenar y validar pronósticos con historial suficiente & Futuro \\
 \end{longtable}}
+\nota{Elaboración propia. Los requisitos deben validarse con el negocio.}
