@@ -108,13 +108,13 @@
 \contentsline {subsection}{VIII. Uso, conectividad y seguridad}{67}{section*.29}%
 \contentsline {subsection}{IX. Priorización de necesidades}{67}{section*.30}%
 \contentsline {subsection}{X. Observaciones}{67}{section*.31}%
-\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{69}{section*.32}%
-\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{70}{section*.33}%
-\contentsline {subsection}{C.1 Ficha de observación cronometrada}{70}{section*.34}%
-\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{70}{section*.35}%
-\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{71}{section*.36}%
-\contentsline {section}{Anexo E. Formato de consentimiento informado}{72}{section*.37}%
-\contentsline {section}{Anexo F. Casos de prueba de aceptación}{73}{section*.38}%
-\contentsline {section}{Anexo G. Instrumento de evaluación de decisiones}{74}{section*.39}%
-\contentsline {section}{Anexo H. Currículum vitae de Alan Fabian Melgar Alvis}{75}{section*.40}%
-\contentsline {section}{Anexo I. Currículum vitae de Jhenny Michelle Solis Herrera}{76}{section*.41}%
+\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{68}{section*.32}%
+\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{69}{section*.33}%
+\contentsline {subsection}{C.1 Ficha de observación cronometrada}{69}{section*.34}%
+\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{69}{section*.35}%
+\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{70}{section*.36}%
+\contentsline {section}{Anexo E. Formato de consentimiento informado}{71}{section*.37}%
+\contentsline {section}{Anexo F. Casos de prueba de aceptación}{72}{section*.38}%
+\contentsline {section}{Anexo G. Instrumento de evaluación de decisiones}{73}{section*.39}%
+\contentsline {section}{Anexo H. Currículum vitae de Alan Fabian Melgar Alvis}{74}{section*.40}%
+\contentsline {section}{Anexo I. Currículum vitae de Jhenny Michelle Solis Herrera}{75}{section*.41}%
