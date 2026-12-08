@@ -35,12 +35,13 @@ criteria\_evaluation & Alternativas, escalas, pesos, restricciones & Puntuacione
 recommendations & Resultados DSS ya calculados & Explicación trazable y estado de evidencia \\
 decision\_outcomes & Aprobaciones y revisión posterior & Historial auditable y control por roles \\
 \end{longtable}}
+\nota{Elaboración propia.}
 
 \subsection{Componentes y responsabilidades}
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
-\caption{Selección tecnológica propuesta; versiones concretas deben fijarse al iniciar el repositorio}\label{tab:dss_5}\\
+\caption{Selección tecnológica propuesta}\label{tab:dss_5}\\
 \toprule
 \textbf{Componente} & \textbf{Tecnología recomendada} & \textbf{Responsabilidad} \\
 \midrule\endfirsthead
@@ -60,6 +61,7 @@ Lush Guard & Reglas; scikit-learn opcional & Detección y clasificación de inci
 Automatización & n8n, webhooks, eventos & Notificaciones y distribución controlada \\
 Despliegue & Docker Compose, HTTPS & Reproducibilidad y entorno de feria \\
 \end{longtable}}
+\nota{Elaboración propia. Las versiones concretas deben fijarse al iniciar el repositorio.}
 
 La Figura~\ref{fig:uml_cmp} muestra los módulos del backend y sus dependencias. Cada flecha es una llamada a través de \texttt{contracts.py}; ningún módulo accede a tablas ajenas. El grupo de soporte para decisiones no escribe en ventas, caja ni nómina.
 
@@ -76,7 +78,7 @@ Para mantener la trazabilidad se propone modelar cada transacción y cada regla 
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
-\caption{Modelo conceptual inicial; los tipos de datos, índices y cardinalidades se especificarán en el diseño físico}\label{tab:dss_6}\\
+\caption{Modelo conceptual inicial}\label{tab:dss_6}\\
 \toprule
 \textbf{Entidad} & \textbf{Campos fundamentales} & \textbf{Relación principal} \\
 \midrule\endfirsthead
@@ -98,6 +100,7 @@ CierreCaja & id, fecha, diferencias, aprobador & Conciliación diaria \\
 Auditoria / EventoOutbox & id, actor, antes/después, evento & Trazabilidad y automatización \\
 Importacion / Incidencia & id, archivo, fila, estado & Correcciones supervisadas \\
 \end{longtable}}
+\nota{Elaboración propia. Los tipos de datos, índices y cardinalidades se especificarán en el diseño físico.}
 
 La Figura~\ref{fig:uml_cls} presenta el modelo de clases del dominio principal. Entre módulos no hay claves foráneas: la relación se expresa por identificador, y las composiciones (venta con sus líneas y pagos) se mantienen dentro de un mismo módulo.
 
