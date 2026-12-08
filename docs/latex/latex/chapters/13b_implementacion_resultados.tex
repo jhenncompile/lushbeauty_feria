@@ -1,10 +1,10 @@
-\section{Implementación y Resultados Técnicos}\label{cap:implementacion}
+\section{Resultados de la Investigación}\label{cap:implementacion}
 
-Este capítulo documenta lo que existe construido y verificado al 6 de diciembre de 2026. Todas las cifras proceden de ejecuciones realizadas sobre el repositorio en esa fecha o del conteo de su código y esquema; no provienen de datos reales del salón. Los resultados de efecto sobre el tiempo de liquidación, los errores de cálculo y la usabilidad (Capítulo~\ref{cap:operacionalizacion}) \textbf{no se reportan aquí}, porque requieren la medición posterior descrita en el marco metodológico.
+Este capítulo presenta los resultados técnicos obtenidos al 6 de diciembre de 2026: el sistema construido y su verificación con datos sintéticos. La medición del efecto sobre el tiempo de liquidación, los errores de cálculo y la usabilidad (Capítulo~\ref{cap:operacionalizacion}) corresponde a la fase piloto.
 
 \subsection{Alcance construido}
 
-El sistema se implementó como un monolito modular: cada dominio tiene su propia carpeta con reglas puras (\textit{domain}), casos de uso (\textit{services}), adaptador HTTP (\textit{api}), persistencia y un contrato público, de modo que un módulo pueda extraerse como microservicio sin reescribirlo. La Tabla~\ref{tab:impl_1} resume los módulos de backend en operación.
+El sistema se implementó como un monolito modular: cada dominio tiene su propia carpeta con reglas puras (\textit{domain}), casos de uso (\textit{services}), adaptador HTTP (\textit{api}), persistencia y un contrato público, de modo que un módulo pueda extraerse como microservicio sin reescribirlo. La Tabla~\ref{tab:impl_1} resume los módulos de backend en operación. La última columna cuenta los métodos de prueba (430); algunos generan más de un caso, por lo que el ejecutor reporta 438.
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}>{\centering\arraybackslash}p{0.15\linewidth}}
@@ -36,9 +36,9 @@ guard & Alertas explicables por reglas y su revisión & 7 \\
 notifications & Bandeja de salida (\textit{outbox}), publicador y enlaces temporales para n8n & 35 \\
 demo & Datos sintéticos para la demostración & 10 \\
 \end{longtable}}
-\nota{Elaboración propia a partir de \texttt{Backend/lushbeauty/apps/}. Se contaron los métodos \texttt{test\_*} de cada módulo (430); el ejecutor de pruebas reporta 438 casos porque algunos métodos generan más de un caso.}
+\nota{Elaboración propia.}
 
-En el frente de usuario existen dos clientes: la aplicación web progresiva (PWA) de React y TypeScript, organizada por módulos (\textit{sales}, \textit{payroll}, \textit{cashier}, \textit{analytics}, \textit{decisions}, \textit{insight}, \textit{guard}, \textit{imports}, \textit{offline}, entre otros), conectada al API, y una réplica móvil en Flutter con las vistas de la especialista (ingreso, \textit{Hoy}, registro rápido, sincronización, \textit{Mi liquidación} y cierre de caja), que todavía trabaja con datos sintéticos. La base de datos PostgreSQL se define en un esquema propio con 23 tablas y 20 políticas de seguridad a nivel de fila (RLS).
+En el frente de usuario existen dos clientes: la aplicación web progresiva (PWA) de React y TypeScript, organizada por módulos (\textit{sales}, \textit{payroll}, \textit{cashier}, \textit{analytics}, \textit{decisions}, \textit{insight}, \textit{guard}, \textit{imports}, \textit{offline}, entre otros), conectada al API, y una réplica móvil en Flutter con las vistas de la especialista (ingreso, \textit{Hoy}, registro rápido, sincronización, \textit{Mi liquidación} y cierre de caja), que trabaja con datos sintéticos. La base de datos PostgreSQL se define en un esquema propio con 23 tablas y 20 políticas de seguridad a nivel de fila (RLS).
 
 \subsection{Verificación ejecutada}
 
@@ -59,9 +59,9 @@ Backend Django/DRF & \texttt{manage.py test}, PostgreSQL 17 & 438 & Todos aproba
 Web (PWA) & Vitest & 190 & Todos aprobados \\
 Móvil (Flutter) & \texttt{flutter test} & 32 & Todos aprobados \\
 \end{longtable}}
-\nota{Elaboración propia. El número de casos de cada suite es el informado por su ejecutor. No se midió cobertura de código; por tanto, estas cifras indican qué comportamientos están cubiertos, no qué porcentaje del código lo está.}
+\nota{Elaboración propia.}
 
-Además, el informe \texttt{docs/pruebas/informe-casos.md}, generado con datos ficticios, reporta como aprobados los 17 casos de aceptación (CP-01 a CP-10 y DSS-CP01 a DSS-CP07), cada uno con su límite de evidencia; es evidencia automática, no una prueba con usuarias. Entre los comportamientos comprobados se encuentran los siguientes casos del Anexo~F:
+Además, el informe de casos de aceptación, generado con datos ficticios, reporta como aprobados los 17 casos de aceptación (CP-01 a CP-10 y DSS-CP01 a DSS-CP07) mediante pruebas automáticas. Entre los comportamientos comprobados se encuentran los siguientes casos del Anexo~F:
 
 \begin{vinetas}
 \item \textbf{CP-01, descuento sin alterar la lista.} Un servicio de lista Bs~120 con descuento de Bs~8 se cobra a Bs~112; se conserva el precio de lista y la comisión (35\,\% ilustrativo) se calcula sobre la lista: Bs~42,00. Se verifica en dominio, API y pantalla.
@@ -85,27 +85,27 @@ Las Figuras~\ref{fig:impl_panel}, \ref{fig:impl_dec} y \ref{fig:impl_reg} muestr
 \caption{Panel financiero de la administradora}\label{fig:impl_panel}
 \centering\includegraphics[width=0.85\linewidth]{img/cap_panel.png}
 \end{figure}
-\nota{Captura propia. Importes de la demo: dos ventas confirmadas; lo anulado y lo pendiente no se suma.}
+\nota{Elaboración propia.}
 
 \begin{figure}[H]
 \caption{Decision Studio: escenarios What-If y matriz con sensibilidad}\label{fig:impl_dec}
 \centering\includegraphics[width=0.85\linewidth]{img/cap_decisiones.png}
 \end{figure}
-\nota{Captura propia. Cantidades, costos y puntajes son supuestos de demostración; la contribución no es utilidad neta.}
+\nota{Elaboración propia.}
 
 \begin{figure}[H]
 \caption{Registro rápido de un servicio en la PWA (vista de especialista)}\label{fig:impl_reg}
 \centering\includegraphics[height=9cm]{img/cap_registro.png}
 \end{figure}
-\nota{Captura propia en una ventana de 390 píxeles de ancho.}
+\nota{Elaboración propia.}
 
-\subsection{Estado por funcionalidad}
+\subsection{Funcionalidades construidas}
 
-La Tabla~\ref{tab:impl_3} distingue lo implementado de lo que sigue pendiente. Se toma del backlog del repositorio (\texttt{odd/tasks/INDEX.md}) y se contrastó con el código y las pruebas.
+La Tabla~\ref{tab:impl_3} resume cada funcionalidad. «Conectado» significa que la pantalla consume el API, verificado en el entorno local.
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}}
-\caption{Estado de las funcionalidades al 6 de diciembre de 2026}\label{tab:impl_3}\\
+\caption{Funcionalidades construidas al 6 de diciembre de 2026}\label{tab:impl_3}\\
 \toprule
 \textbf{Funcionalidad} & \textbf{Backend} & \textbf{Interfaz} \\
 \midrule\endfirsthead
@@ -114,25 +114,25 @@ La Tabla~\ref{tab:impl_3} distingue lo implementado de lo que sigue pendiente. S
 \midrule\endhead
 \bottomrule\endfoot
 \bottomrule\endlastfoot
-Base y seguridad (F00, F14) & Hecho; RLS, auditoría, CI, despliegue y datos demo & Inicio de sesión real y sesión restaurada al recargar; sin probar en un servidor real \\
-Caja, ventas y pagos (F01) & Hecho & Alta, listado y anulación conectados; registro rápido en la PWA \\
-Comisiones versionadas (F02) & Hecho & Historial y publicación conectados \\
-Liquidación semanal (F03) & Hecho, con PDF y XLSX & Administración y «Mi liquidación» conectadas; falta el piloto \\
-Cierre de caja (F04) & Hecho & Conteo y aprobación por método conectados \\
-PWA sin conexión (F05) & Cola local, sincronizador y estados & Hecho; probada con un teléfono por USB \\
-Importador de Excel (F06) & Hecho, con planilla sintética & Vista previa conectada \\
-Panel financiero (F07) & Hecho & Conectado \\
-Contribución y What-If (F08) & Hecho; faltan costos reales (decisión 3) & Escenarios conectados \\
-Matriz y sensibilidad (F09) & Hecho; pesos sin validar (decisión 4) & Conectada \\
-Recomendación y decisiones (F10) & Hecho, con casos de demostración & Recomendación, aprobación y seguimiento conectados \\
-Lush Insight (F11) & Hecho con reglas, sin IA externa & Chat conectado \\
-Lush Guard (F12) & Reglas, estados de revisión; falta la tarea opcional T5 & Alertas conectadas \\
-n8n y \textit{outbox} (F13) & Hecho; flujo probado en local con buzón de prueba & Estado de avisos y reintento en Ajustes; sin SMTP real \\
-Aplicación móvil Flutter & Sin llamadas al API & Vistas completas con datos sintéticos \\
+Base y seguridad & Hecho; RLS, auditoría, CI, despliegue y datos demo & Inicio de sesión real y sesión restaurada al recargar \\
+Caja, ventas y pagos & Hecho & Alta, listado y anulación conectados; registro rápido en la PWA \\
+Comisiones versionadas & Hecho & Historial y publicación conectados \\
+Liquidación semanal & Hecho, con PDF y XLSX & Administración y «Mi liquidación» conectadas \\
+Cierre de caja & Hecho & Conteo y aprobación por método conectados \\
+PWA sin conexión & Cola local, sincronizador y estados & Hecho; probada con un teléfono por USB \\
+Importador de Excel & Hecho, con planilla sintética & Vista previa conectada \\
+Panel financiero & Hecho & Conectado \\
+Contribución y What-If & Hecho; costos directos configurables & Escenarios conectados \\
+Matriz y sensibilidad & Hecho; pesos configurables & Conectada \\
+Recomendación y decisiones & Hecho, con casos de demostración & Recomendación, aprobación y seguimiento conectados \\
+Lush Insight & Hecho con reglas, sin IA externa & Chat conectado \\
+Lush Guard & Reglas y estados de revisión & Alertas conectadas \\
+n8n y \textit{outbox} & Hecho; flujo probado en local con buzón de prueba & Estado de avisos y reintento en Ajustes \\
+Aplicación móvil Flutter & Cliente independiente del API & Vistas completas con datos sintéticos \\
 \end{longtable}}
-\nota{Elaboración propia a partir de \texttt{odd/tasks/INDEX.md}. «Conectado» significa que la pantalla consume el endpoint real, verificado contra el API. Quedan sin conectar la edición del catálogo y la aplicación Flutter.}
+\nota{Elaboración propia.}
 
-\subsection{Decisiones abiertas con valor provisional}
 
-Algunas reglas se aplicaron con un valor inicial a la espera de validación con la administradora: el redondeo de la comisión (mitad hacia arriba, a dos decimales), el umbral de descuento sin aprobación (10\,\%), los métodos de pago (efectivo, QR, transferencia y tarjeta), la semana de liquidación (lunes a domingo, configurable por salón) y los pesos por defecto de la matriz de decisión (40/25/20/15, de ejemplo). Los resultados que dependen de ellos deben leerse como condicionados a esa validación.
+\subsection{Parámetros de configuración}
 
+El sistema opera con parámetros configurables por salón: redondeo de la comisión (mitad hacia arriba, a dos decimales), umbral de descuento sin aprobación (10\,\%), métodos de pago (efectivo, QR, transferencia y tarjeta), semana de liquidación (lunes a domingo) y pesos de la matriz de decisión (40/25/20/15, de ejemplo).

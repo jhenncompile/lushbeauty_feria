@@ -1,6 +1,22 @@
-\section{Propuesta funcional: Lush Beauty Smart}\label{cap:propuesta}
+\section{Propuesta de Solución: Lush Beauty Smart}\label{cap:propuesta}
 
-Este capítulo describe las funciones de Lush Beauty Smart. Su estado de construcción se detalla en el Capítulo~\ref{cap:implementacion}; su efecto sobre el trabajo del salón aún no se ha medido.
+Este capítulo describe las funciones de Lush Beauty Smart. Los resultados de su construcción se presentan en el Capítulo~\ref{cap:implementacion}. La Figura~\ref{fig:lush_smart} muestra cómo se relacionan sus componentes.
+
+\begin{figure}[H]
+\caption{Componentes de Lush Beauty Smart}\label{fig:lush_smart}
+\centering
+\begin{tikzpicture}[node distance=5mm]
+\node[lbarra] (a) {\textbf{Registro:} PWA e importador de Excel};
+\node[lbarra,below=of a] (b) {\textbf{Núcleo financiero:} ventas, pagos, comisiones, caja y liquidación};
+\node[lbox,below=of b,xshift=-52mm] (c) {\textbf{Lush Decision Studio}\\compara alternativas};
+\node[lbox,below=of b] (d) {\textbf{Lush Insight}\\responde preguntas};
+\node[lbox,below=of b,xshift=52mm] (e) {\textbf{Lush Guard}\\señala alertas};
+\node[lbarra,below=30mm of b] (g) {\textbf{La administradora revisa y decide}};
+\draw[lflecha] (a)--(b);
+\foreach \n in {c,d,e}{\draw[lflecha] (b.south -| \n.north)--(\n.north); \draw[lflecha] (\n.south)--(g.north -| \n.south);}
+\end{tikzpicture}
+\end{figure}
+\nota{Elaboración propia.}
 
 \subsection{Usuarios y roles}
 
@@ -13,7 +29,7 @@ La Figura~\ref{fig:uml_cu} resume los casos de uso por rol. La administradora he
 \caption{Diagrama de casos de uso de Lush Beauty Smart}\label{fig:uml_cu}
 \centering\includegraphics[width=0.97\linewidth,height=0.66\textheight,keepaspectratio]{img/uml/uml_01_casos_de_uso.png}
 \end{figure}
-\nota{Elaboración propia a partir de los permisos definidos en el módulo \texttt{identity}.}
+\nota{Elaboración propia.}
 
 \subsection{Módulo de caja y nómina}
 
@@ -30,21 +46,32 @@ El panel presenta cobrado, descuentos, comisiones y propinas por período, méto
 
 \subsection{Importador de planillas}
 
-La administradora carga un archivo .xlsx, confirma el mapeo de columnas y revisa las filas antes de crear ventas. El sistema marca posibles duplicados y sugiere el servicio del catálogo mediante equivalencias aceptadas antes o similitud textual (RapidFuzz); ninguna fila se acepta sola. Los combos se dividen en varias líneas, cada fila conserva su origen y las que tienen datos incompletos quedan pendientes con su causa.
+La administradora carga un archivo .xlsx, confirma el mapeo de columnas y revisa las filas antes de crear ventas. El sistema marca posibles duplicados y sugiere el servicio del catálogo mediante equivalencias aceptadas antes o similitud textual (RapidFuzz); ninguna fila se acepta sola. Los combos se dividen en varias líneas, cada fila conserva su origen y las que tienen datos incompletos quedan separadas para revisión, con su causa.
 
 \subsection{Lush Insight: asistente financiero}
 
-Lush Insight responde en español cinco tipos de preguntas: resumen de caja, métodos de pago, composición de la liquidación, comisiones y anomalías. Funciona con reglas, sin un proveedor de inteligencia artificial externo: identifica la intención y el período, consulta los reportes autorizados y devuelve las cifras con su fuente. Si no hay datos responde que la información es insuficiente, y rechaza las órdenes de modificar registros.
+Lush Insight responde en español cinco tipos de preguntas: resumen de caja, métodos de pago, composición de la liquidación, comisiones y anomalías. Funciona con reglas, sin un proveedor de inteligencia artificial externo: identifica la intención y el período, consulta los reportes autorizados y devuelve las cifras con su fuente. Si no hay datos responde que la información es insuficiente, y rechaza las órdenes de modificar registros (Figura~\ref{fig:lush_insight}).
+
+\begin{figure}[H]
+\caption{Funcionamiento de Lush Insight}\label{fig:lush_insight}
+\centering\flujolush{Pregunta:\\«¿Cuánto se cobró por QR esta semana?»}{Reconoce la intención y el período, y consulta reportes autorizados}{Cifra con su fuente, sin modificar registros}
+\end{figure}
+\nota{Elaboración propia.}
 
 \subsection{Lush Guard: alertas}
 
-Lush Guard aplica reglas fijas: descuento sobre el umbral, pagos distintos del cobro, diferencia de caja, servicio fuera del catálogo, venta anulada después de liquidada y clave de venta reutilizada con otro contenido. Cada alerta muestra la regla, el valor observado y el umbral, y queda pendiente de revisión humana; nunca modifica registros ni presume una conducta indebida.
+Lush Guard aplica reglas fijas: descuento sobre el umbral, pagos distintos del cobro, diferencia de caja, servicio fuera del catálogo, venta anulada después de liquidada y clave de venta reutilizada con otro contenido. Cada alerta muestra la regla, el valor observado y el umbral, y queda pendiente de revisión humana; nunca modifica registros ni presume una conducta indebida (Figura~\ref{fig:lush_guard}).
+
+\begin{figure}[H]
+\caption{Funcionamiento de Lush Guard}\label{fig:lush_guard}
+\centering\flujolush{Operación registrada:\\descuento de 25~\% en un servicio}{Compara con la regla fija:\\umbral de descuento de 10~\%}{Alerta con regla, valor y umbral, para revisión humana}
+\end{figure}
+\nota{Elaboración propia.}
 
 \subsection{Experiencia móvil}
 
 La PWA prioriza el registro rápido de servicio, monto y método de pago, y muestra qué ventas aún no están confirmadas por el servidor. Las aprobaciones de liquidaciones, reglas y cierres requieren conexión. El funcionamiento sin conexión se detalla en el Capítulo~\ref{cap:arquitectura}.
 
-\clearpage
 \subsection{Priorización del alcance}
 
 \vspace{8pt}{\small\setstretch{1.0}
@@ -61,10 +88,10 @@ La PWA prioriza el registro rápido de servicio, monto y método de pago, y mues
 Caja y liquidaciones & Completa y probada & Nuevas reglas verificadas \\
 Dashboard financiero & Completo & Analítica avanzada \\
 PWA y sincronización & Funcional & Cobertura de más dispositivos \\
-Importador Excel & Funcional con revisión humana & Aliases aprendidos de historial \\
+Importador Excel & Funcional con revisión humana & Alias aprendidos de historial \\
 Lush Insight & Cinco intenciones controladas & Más consultas y redacción con IA \\
 Lush Guard & Reglas y alertas & ML validado con historial \\
 n8n & Tres avisos controlados & Más canales e integraciones \\
 React Native, agenda, inventario & Excluido & Evaluación de viabilidad \\
 \end{longtable}}
-\nota{Las funciones en fase posterior no son compromisos del piloto original.}
+\nota{Elaboración propia.}

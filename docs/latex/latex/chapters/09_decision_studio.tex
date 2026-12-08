@@ -1,7 +1,21 @@
-\section{Lush Decision Studio: Modelo de Soporte para Decisiones}\label{cap:decision}
+\section{Modelo de Soporte para Decisiones: Lush Decision Studio}\label{cap:decision}
 
 Lush Decision Studio constituye el núcleo distintivo de la propuesta. La gestión transaccional responde cuánto se cobró y cuánto se debe liquidar; el módulo DSS responde qué alternativas son posibles, qué resultado podría generar cada una, bajo qué hipótesis y con qué riesgos. Se organiza en cinco capacidades; la proyección de caja y la optimización de capacidad quedan como extensiones. Toda cifra derivada de un supuesto se rotulará como simulación y se mantendrá separada de los registros operativos.
 
+
+La Figura~\ref{fig:lush_studio} resume su recorrido.
+
+\begin{figure}[H]
+\caption{Funcionamiento de Lush Decision Studio}\label{fig:lush_studio}
+\centering\flujolush{Precios, comisión, materiales y supuestos de cantidad}{Calcula contribución, simula escenarios y pondera criterios}{Recomendación explicada que la administradora aprueba o rechaza}
+\end{figure}
+\nota{Elaboración propia.}
+
+\subsection{Escenarios What-If: qué pasaría si}
+
+Un escenario What-If responde a la pregunta «¿qué pasaría si…?» antes de cambiar algo en el salón. La administradora copia la situación actual, modifica uno o varios supuestos (precio, descuento, comisión, materiales o cantidad de servicios) y el sistema calcula cuánto quedaría para el salón. Nada de lo simulado altera las ventas, los precios ni los sueldos reales.
+
+Por ejemplo: ¿qué pasaría si un servicio de Bs~120 se ofrece con 10~\% de descuento? La clienta paga Bs~108; con Bs~42 de comisión y Bs~20 de materiales quedan Bs~46 por servicio, en lugar de Bs~58. Para ganar lo mismo que con 100 servicios sin descuento se necesitarían al menos 127.
 
 \subsection{Tipos de decisiones y responsables}
 
@@ -22,9 +36,9 @@ Analizar política de comisión & Precio de lista/cobrado y reglas históricas &
 Revisar cierre de caja & Ventas, métodos de pago, devoluciones, ajustes & Alertas de diferencias; resuelve administradora \\
 Programar capacidad & Duración del servicio y horas disponibles & Alternativas de asignación; fase experimental \\
 \end{longtable}}
-\nota{Propuesta de diseño.}
+\nota{Elaboración propia.}
 
-El DSS ofrece sugerencias, nunca cambios automáticos en remuneraciones o condiciones laborales. Antes de interpretar como utilidad una diferencia, el motor distingue la contribución de costos directos, gastos fijos no distribuidos e impuestos. Si falta un costo necesario, muestra la limitación.
+El DSS ofrece sugerencias, nunca cambios automáticos en remuneraciones o condiciones laborales. Antes de interpretar como utilidad una diferencia, el motor distingue la contribución de costos directos, gastos fijos no distribuidos e impuestos. Cuando un costo necesario no está registrado, lo advierte en el resultado.
 
 
 \subsection{Lush Decision Studio y sus cinco capacidades principales}
@@ -33,7 +47,7 @@ El DSS ofrece sugerencias, nunca cambios automáticos en remuneraciones o condic
 \item \textbf{Contribución por servicio:} precio cobrado menos comisión y costos variables directos; no equivale a la utilidad neta.
 \item \textbf{Simulación What-If:} escenarios que cambian precio, descuento, comisión, materiales y cantidad, rotulados como simulación.
 \item \textbf{Comparación multicriterio:} contribución, liquidez, riesgo y facilidad, con pesos que suman 100~\% y análisis de sensibilidad.
-\item \textbf{Recomendaciones explicables:} indican qué criterios favorecen cada opción y qué supuestos o datos faltan.
+\item \textbf{Recomendaciones explicables:} indican qué criterios favorecen cada opción y qué supuestos y datos usan.
 \item \textbf{Historial de decisiones:} guarda responsable, supuestos, resultado esperado y revisión posterior, sin atribuir causalidad.
 \end{vinetas}
 
@@ -60,7 +74,7 @@ Contribución unitaria & U & R − (c × B) − M \\
 Cantidad de servicios & Q & Observada o supuesta según tipo de escenario \\
 Contribución total & CT & U × Q, bajo hipótesis de costos unitarios constantes \\
 \end{longtable}}
-\nota{El sistema usa importes decimales, no coma flotante para dinero.}
+\nota{Elaboración propia.}
 
 Para dos alternativas A y B con contribución unitaria positiva y costos comparables, el volumen mínimo para que B iguale la contribución de A se estima como $Q_B$ = ($U_A$ × $Q_A$) / $U_B$. Esta fórmula omite efectos no lineales y restricciones de capacidad: el motor debe comprobarlos antes de presentar una equivalencia como factible. Las comisiones históricas nunca se recalculan retroactivamente a partir de una nueva política.
 
@@ -85,7 +99,7 @@ A. Sin descuento & Bs~120 & Bs~42 & Bs~20 & Bs~58 & 100 & Bs~5.800 \\
 B. Descuento 5~\% & Bs~114 & Bs~42 & Bs~20 & Bs~52 & 110 & Bs~5.720 \\
 C. Descuento 10~\% & Bs~108 & Bs~42 & Bs~20 & Bs~46 & 130 & Bs~5.980 \\
 \end{longtable}}
-\nota{Elaboración propia. Todos los volúmenes (Q) son hipotéticos.}
+\nota{Elaboración propia.}
 
 La alternativa C arroja la mayor contribución mensual bajo el supuesto de 130 servicios. No obstante, para igualar los Bs~5.800 de A con una contribución de Bs~46 por servicio, C necesitaría al menos 127 servicios completos (5.800 / 46 ≈ 126,09), es decir, aproximadamente 27~\% más que los 100 servicios de A. Con una demanda menor podría ser inferior. La comparación no demuestra que un descuento atraiga clientas; esa relación debe estudiarse por separado.
 
@@ -94,11 +108,11 @@ La alternativa C arroja la mayor contribución mensual bajo el supuesto de 130 s
 \caption{Contribución hipotética por alternativa}\label{fig:dss_4}
 \centering\includegraphics[width=0.9\linewidth]{img/fig_contribucion.png}
 \end{figure}
-\nota{Los volúmenes de servicios son supuestos, no pronósticos.}
+\nota{Elaboración propia.}
 
 \subsection{Matriz de alternativas, criterios y sensibilidad}
 
-Como primer mecanismo de selección se usa una matriz de puntuación ponderada exploratoria. Se proponen cuatro criterios con puntuaciones del 1 al 5 (5 representa mejor desempeño), normalizadas antes de sumar. Los pesos son una configuración de ejemplo que requiere validación de la propietaria. Los valores cualitativos de riesgo y facilidad deben justificarse con evidencia o juicio explícito, sin aparecer como resultados objetivos.
+Como primer mecanismo de selección se usa una matriz de puntuación ponderada exploratoria. Se proponen cuatro criterios con puntuaciones del 1 al 5 (5 representa mejor desempeño), normalizadas antes de sumar. Los pesos son una configuración de ejemplo ajustable por la propietaria. Los valores cualitativos de riesgo y facilidad deben justificarse con evidencia o juicio explícito, sin aparecer como resultados objetivos.
 
 
 \vspace{8pt}{\small\setstretch{1.0}
@@ -118,7 +132,7 @@ Riesgo de demanda & 20~\% & 5 & 4 & 2 \\
 Facilidad de operación & 15~\% & 5 & 4 & 3 \\
 Puntaje ponderado & 100~\% & 4,60 & 3,60 & 3,60 \\
 \end{longtable}}
-\nota{Elaboración propia. La puntuación es ilustrativa y depende de los criterios y pesos definidos.}
+\nota{Elaboración propia.}
 
 Con la ponderación del ejemplo, A ocupa el primer lugar por su menor incertidumbre y B y C empatan en 3,60, aunque C genere más contribución bajo el escenario de volumen asumido. Si el peso de la contribución pasa del 40~\% al 75~\% y se reducen proporcionalmente los demás criterios, C podría pasar a ser preferida. El sistema calcula y muestra esta sensibilidad. Cuando existan criterios de exclusión (por ejemplo, incumplimiento de límites aprobados de descuentos), las alternativas no elegibles se descartan antes del ranking.
 
@@ -127,7 +141,7 @@ La matriz es una herramienta didáctica; no equivale a un análisis multicriteri
 
 \subsection{Motor prescriptivo y protocolo de explicación}
 
-Cada recomendación expone el problema, las alternativas y criterios, el origen de los datos, las operaciones realizadas, los supuestos y la alternativa sugerida, que requiere aprobación. Si faltan precios, costos o cantidades confiables, indica «evidencia insuficiente» en lugar de inventar una conclusión.
+Cada recomendación expone el problema, las alternativas y criterios, el origen de los datos, las operaciones realizadas, los supuestos y la alternativa sugerida, que requiere aprobación. Sin precios, costos o cantidades confiables, indica «evidencia insuficiente» en lugar de inventar una conclusión.
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
@@ -146,7 +160,7 @@ Criterios y pesos & Matriz y sensibilidad & Orden condicional de alternativas \\
 Datos, límites y resultados & Plantilla de explicación & Texto con trazas y advertencias \\
 Aprobación humana & Bitácora de decisión & Registro y fecha de revisión \\
 \end{longtable}}
-\nota{Elaboración propia. Recorrido desde la información de entrada hasta la aprobación humana.}
+\nota{Elaboración propia.}
 
 \subsection{Extensiones: proyección de caja y optimización}
 
@@ -173,7 +187,7 @@ recomendación / decisión final & Propuesta del sistema y elección efectiva \\
 resultado esperado / fecha de revisión & Meta verificable y periodo de seguimiento \\
 resultado observado / comentario & Evidencia posterior y explicación de diferencias \\
 \end{longtable}}
-\nota{Elaboración propia. Registro propuesto.}
+\nota{Elaboración propia.}
 
 El historial sirve para mejorar el proceso, no para atribuir causas: si tras un descuento suben las ventas, se registra la coincidencia sin concluir que el descuento la produjo.
 
@@ -181,7 +195,7 @@ El historial sirve para mejorar el proceso, no para atribuir causas: si tras un 
 \caption{Diagrama de actividad: ciclo para transformar datos financieros en decisiones revisables}\label{fig:dss_5}
 \centering\includegraphics[width=0.85\linewidth]{img/uml/uml_10_actividad_decision.png}
 \end{figure}
-\nota{Elaboración propia, notación UML 2.5.1.}
+\nota{Elaboración propia.}
 
 \subsection{Requisitos funcionales adicionales del DSS}
 
@@ -207,4 +221,4 @@ DSS-08 & Proyectar saldo de caja con escenarios de entradas y salidas & Extensi�
 DSS-09 & Optimizar capacidad usando restricciones de tiempo y disponibilidad & Experimental \\
 DSS-10 & Entrenar y validar pronósticos con historial suficiente & Futuro \\
 \end{longtable}}
-\nota{Elaboración propia. Los requisitos deben validarse con el negocio.}
+\nota{Elaboración propia.}

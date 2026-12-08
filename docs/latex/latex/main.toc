@@ -2,119 +2,119 @@
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 
 \contentsline {section}{\numberline {1}Introducción}{1}{section.1}%
-\contentsline {section}{\numberline {2}Planteamiento del Problema}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Descripción del problema}{3}{subsection.2.1}%
+\contentsline {section}{\numberline {2}Planteamiento del Problema}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Descripción del problema}{2}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Delimitación}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Formulación del problema}{6}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Sistematización del problema}{6}{subsection.2.4}%
-\contentsline {section}{\numberline {3}Objetivos de la Investigación}{8}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Objetivo general}{8}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Objetivos específicos}{8}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Criterios de aceptación globales}{8}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Justificación}{10}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Justificación teórica}{10}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Justificación práctica}{10}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Justificación metodológica}{10}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Justificación social}{11}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Justificación tecnológica}{11}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}Justificación de innovación}{11}{subsection.4.6}%
-\contentsline {section}{\numberline {5}Marco Teórico}{12}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Antecedentes de la investigación}{12}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.1.1}Sistemas web para la gestión de salones de belleza}{12}{subsubsection.5.1.1}%
-\contentsline {subsubsection}{\numberline {5.1.2}Vacío identificado}{12}{subsubsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.2}Bases teóricas}{13}{subsection.5.2}%
-\contentsline {subsubsection}{\numberline {5.2.1}Sistemas de información y procesamiento de transacciones}{13}{subsubsection.5.2.1}%
-\contentsline {subsubsection}{\numberline {5.2.2}Ingeniería de requisitos y técnicas de obtención}{13}{subsubsection.5.2.2}%
-\contentsline {subsubsection}{\numberline {5.2.3}Calidad del producto y calidad en uso}{14}{subsubsection.5.2.3}%
-\contentsline {subsubsection}{\numberline {5.2.4}Errores en hojas de cálculo y control de cálculos}{14}{subsubsection.5.2.4}%
-\contentsline {subsubsection}{\numberline {5.2.5}Arquitectura multi-inquilino}{15}{subsubsection.5.2.5}%
-\contentsline {subsubsection}{\numberline {5.2.6}Diseño móvil primero y aplicaciones web progresivas}{15}{subsubsection.5.2.6}%
-\contentsline {subsubsection}{\numberline {5.2.7}Modelos de éxito y aceptación de sistemas de información}{16}{subsubsection.5.2.7}%
-\contentsline {subsubsection}{\numberline {5.2.8}Asistentes restringidos, detección de anomalías y automatización}{16}{subsubsection.5.2.8}%
-\contentsline {subsubsection}{\numberline {5.2.9}Sistemas de soporte para decisiones (DSS)}{16}{subsubsection.5.2.9}%
-\contentsline {subsubsection}{\numberline {5.2.10}Análisis de escenarios What-If y sensibilidad}{18}{subsubsection.5.2.10}%
-\contentsline {subsubsection}{\numberline {5.2.11}Análisis multicriterio y recomendaciones prescriptivas}{18}{subsubsection.5.2.11}%
-\contentsline {subsubsection}{\numberline {5.2.12}Evaluación de artefactos y calidad de la explicación}{18}{subsubsection.5.2.12}%
-\contentsline {subsection}{\numberline {5.3}Definición de términos clave}{19}{subsection.5.3}%
-\contentsline {section}{\numberline {6}Benchmarking de Sistemas Similares}{20}{section.6}%
-\contentsline {section}{\numberline {7}Propuesta funcional: Lush Beauty Smart}{23}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Usuarios y roles}{23}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Módulo de caja y nómina}{25}{subsection.7.2}%
-\contentsline {subsubsection}{\numberline {7.2.1}Política de cálculo y conservación de evidencia}{25}{subsubsection.7.2.1}%
-\contentsline {subsection}{\numberline {7.3}Panel financiero}{25}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}Importador de planillas}{25}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}Lush Insight: asistente financiero}{26}{subsection.7.5}%
-\contentsline {subsection}{\numberline {7.6}Lush Guard: alertas}{26}{subsection.7.6}%
-\contentsline {subsection}{\numberline {7.7}Experiencia móvil}{26}{subsection.7.7}%
-\contentsline {subsection}{\numberline {7.8}Priorización del alcance}{27}{subsection.7.8}%
-\contentsline {section}{\numberline {8}Lush Decision Studio: Modelo de Soporte para Decisiones}{28}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Tipos de decisiones y responsables}{28}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Lush Decision Studio y sus cinco capacidades principales}{29}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Variables de decisión, restricciones y ecuaciones}{29}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}Caso trabajado: comparación de descuentos en un servicio}{30}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}Matriz de alternativas, criterios y sensibilidad}{31}{subsection.8.5}%
-\contentsline {subsection}{\numberline {8.6}Motor prescriptivo y protocolo de explicación}{32}{subsection.8.6}%
-\contentsline {subsection}{\numberline {8.7}Extensiones: proyección de caja y optimización}{33}{subsection.8.7}%
-\contentsline {subsection}{\numberline {8.8}Registro y aprendizaje de las decisiones}{33}{subsection.8.8}%
-\contentsline {subsection}{\numberline {8.9}Requisitos funcionales adicionales del DSS}{34}{subsection.8.9}%
-\contentsline {section}{\numberline {9}Diseño y Arquitectura de Software}{36}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Principios de arquitectura}{36}{subsection.9.1}%
-\contentsline {subsubsection}{\numberline {9.1.1}Incorporación de la capa de modelos DSS}{36}{subsubsection.9.1.1}%
-\contentsline {subsection}{\numberline {9.2}Componentes y responsabilidades}{37}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}Modelo conceptual de datos}{38}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Reglas de negocio críticas}{40}{subsection.9.4}%
-\contentsline {subsection}{\numberline {9.5}Sincronización offline e idempotencia}{42}{subsection.9.5}%
-\contentsline {subsection}{\numberline {9.6}Arquitectura de eventos y n8n}{43}{subsection.9.6}%
-\contentsline {subsection}{\numberline {9.7}Seguridad, privacidad y observabilidad}{45}{subsection.9.7}%
-\contentsline {subsection}{\numberline {9.8}Estrategia de despliegue}{46}{subsection.9.8}%
-\contentsline {section}{\numberline {10}Hipótesis}{47}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Hipótesis para el soporte a decisiones}{47}{subsection.10.1}%
-\contentsline {section}{\numberline {11}Operacionalización de la Hipótesis}{49}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Variables e indicadores del soporte para decisiones}{50}{subsection.11.1}%
-\contentsline {section}{\numberline {12}Marco Metodológico}{51}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Tipo y diseño de investigación}{51}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Población y muestra}{51}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Técnicas e instrumentos}{52}{subsection.12.3}%
-\contentsline {subsubsection}{\numberline {12.3.1}Evaluación experimental de decisiones}{53}{subsubsection.12.3.1}%
-\contentsline {subsubsection}{\numberline {12.3.2}Evaluación específica de IA y automatización}{53}{subsubsection.12.3.2}%
-\contentsline {subsubsection}{\numberline {12.3.3}Indicadores y metas de prueba}{54}{subsubsection.12.3.3}%
-\contentsline {subsection}{\numberline {12.4}Metodología de desarrollo del producto}{54}{subsection.12.4}%
-\contentsline {subsection}{\numberline {12.5}Procedimiento de análisis}{55}{subsection.12.5}%
-\contentsline {subsection}{\numberline {12.6}Limitaciones del estudio}{55}{subsection.12.6}%
-\contentsline {section}{\numberline {13}Implementación y Resultados Técnicos}{57}{section.13}%
-\contentsline {subsection}{\numberline {13.1}Alcance construido}{57}{subsection.13.1}%
-\contentsline {subsection}{\numberline {13.2}Verificación ejecutada}{58}{subsection.13.2}%
-\contentsline {subsection}{\numberline {13.3}Ciclo operativo demostrable}{59}{subsection.13.3}%
-\contentsline {subsection}{\numberline {13.4}Capturas de las pantallas}{60}{subsection.13.4}%
-\contentsline {subsection}{\numberline {13.5}Estado por funcionalidad}{62}{subsection.13.5}%
-\contentsline {subsection}{\numberline {13.6}Decisiones abiertas con valor provisional}{63}{subsection.13.6}%
-\contentsline {section}{\numberline {14}Cronograma de Actividades y Riesgos}{64}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Cronograma general — Diagrama de Gantt}{64}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Riesgos y mitigaciones}{66}{subsection.14.2}%
-\contentsline {section}{\numberline {15}Conclusiones y Recomendaciones}{67}{section.15}%
-\contentsline {subsection}{\numberline {15.1}Conclusiones}{67}{subsection.15.1}%
-\contentsline {subsection}{\numberline {15.2}Limitaciones}{68}{subsection.15.2}%
-\contentsline {subsection}{\numberline {15.3}Recomendaciones}{69}{subsection.15.3}%
-\contentsline {section}{\numberline {16}Bibliografía}{70}{section.16}%
-\contentsline {section}{\numberline {17}Anexos}{73}{section.17}%
-\contentsline {section}{Anexo A. Cuestionario de requerimientos}{74}{section*.16}%
-\contentsline {subsection}{I. Datos generales}{74}{section*.17}%
-\contentsline {subsection}{II. Registro de servicios y caja}{74}{section*.18}%
-\contentsline {subsection}{III. Comisiones y liquidación}{74}{section*.19}%
-\contentsline {subsection}{IV. Propinas}{75}{section*.20}%
-\contentsline {subsection}{V. Clientes}{75}{section*.21}%
-\contentsline {subsection}{VI. Catálogo y precios}{75}{section*.22}%
-\contentsline {subsection}{VII. Reportes, importación y exportación}{75}{section*.23}%
-\contentsline {subsection}{VIII. Uso, conectividad y seguridad}{76}{section*.24}%
-\contentsline {subsection}{IX. Priorización de necesidades}{76}{section*.25}%
-\contentsline {subsection}{X. Observaciones}{76}{section*.26}%
-\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{77}{section*.27}%
-\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{78}{section*.28}%
-\contentsline {subsection}{C.1 Ficha de observación cronometrada}{78}{section*.29}%
-\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{78}{section*.30}%
-\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{79}{section*.31}%
-\contentsline {section}{Anexo E. Formato de consentimiento informado}{80}{section*.32}%
-\contentsline {section}{Anexo F. Casos de prueba de aceptación}{81}{section*.33}%
-\contentsline {section}{Anexo G. Instrumento de evaluación de decisiones}{82}{section*.34}%
-\contentsline {section}{Anexo H. Currículum vitae de Alan Fabian Melgar Alvis}{83}{section*.35}%
-\contentsline {section}{Anexo I. Currículum vitae de Jhenny Michelle Solis Herrera}{84}{section*.36}%
+\contentsline {subsection}{\numberline {2.3}Formulación del problema}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Sistematización del problema}{5}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Objetivos de la Investigación}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Objetivo general}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Objetivos específicos}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Criterios de aceptación globales}{6}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Justificación}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Justificación teórica}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Justificación práctica}{7}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Justificación metodológica}{7}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Justificación social}{8}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Justificación tecnológica}{8}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Justificación de innovación}{8}{subsection.4.6}%
+\contentsline {section}{\numberline {5}Marco Teórico}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Antecedentes de la investigación}{9}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Sistemas web para la gestión de salones de belleza}{9}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}Vacío identificado}{9}{subsubsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.2}Bases teóricas}{10}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Sistemas de información y procesamiento de transacciones}{10}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Ingeniería de requisitos y técnicas de obtención}{10}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.3}Calidad del producto y calidad en uso}{11}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.4}Errores en hojas de cálculo y control de cálculos}{11}{subsubsection.5.2.4}%
+\contentsline {subsubsection}{\numberline {5.2.5}Arquitectura multi-inquilino}{12}{subsubsection.5.2.5}%
+\contentsline {subsubsection}{\numberline {5.2.6}Diseño móvil primero y aplicaciones web progresivas}{12}{subsubsection.5.2.6}%
+\contentsline {subsubsection}{\numberline {5.2.7}Modelos de éxito y aceptación de sistemas de información}{13}{subsubsection.5.2.7}%
+\contentsline {subsubsection}{\numberline {5.2.8}Asistentes restringidos, detección de anomalías y automatización}{13}{subsubsection.5.2.8}%
+\contentsline {subsubsection}{\numberline {5.2.9}Sistemas de soporte para decisiones (DSS)}{13}{subsubsection.5.2.9}%
+\contentsline {subsubsection}{\numberline {5.2.10}Análisis de escenarios What-If y sensibilidad}{14}{subsubsection.5.2.10}%
+\contentsline {subsubsection}{\numberline {5.2.11}Análisis multicriterio y recomendaciones prescriptivas}{14}{subsubsection.5.2.11}%
+\contentsline {subsubsection}{\numberline {5.2.12}Evaluación de artefactos y calidad de la explicación}{14}{subsubsection.5.2.12}%
+\contentsline {subsection}{\numberline {5.3}Definición de términos clave}{15}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Benchmarking de Sistemas Similares}{16}{section.6}%
+\contentsline {section}{\numberline {7}Propuesta de Solución: Lush Beauty Smart}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Usuarios y roles}{18}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Módulo de caja y nómina}{20}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Política de cálculo y conservación de evidencia}{20}{subsubsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.3}Panel financiero}{20}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Importador de planillas}{20}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Lush Insight: asistente financiero}{21}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Lush Guard: alertas}{21}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Experiencia móvil}{22}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Priorización del alcance}{22}{subsection.7.8}%
+\contentsline {section}{\numberline {8}Modelo de Soporte para Decisiones: Lush Decision Studio}{23}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Escenarios What-If: qué pasaría si}{23}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Tipos de decisiones y responsables}{24}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Lush Decision Studio y sus cinco capacidades principales}{24}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Variables de decisión, restricciones y ecuaciones}{25}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Caso trabajado: comparación de descuentos en un servicio}{26}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Matriz de alternativas, criterios y sensibilidad}{27}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Motor prescriptivo y protocolo de explicación}{28}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Extensiones: proyección de caja y optimización}{29}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Registro y aprendizaje de las decisiones}{29}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}Requisitos funcionales adicionales del DSS}{30}{subsection.8.10}%
+\contentsline {section}{\numberline {9}Diseño y Arquitectura de Software}{32}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Principios de arquitectura}{32}{subsection.9.1}%
+\contentsline {subsubsection}{\numberline {9.1.1}Incorporación de la capa de modelos DSS}{32}{subsubsection.9.1.1}%
+\contentsline {subsection}{\numberline {9.2}Componentes y responsabilidades}{33}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Modelo conceptual de datos}{34}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Reglas de negocio críticas}{36}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Sincronización offline e idempotencia}{38}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Arquitectura de eventos y n8n}{39}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Seguridad, privacidad y observabilidad}{41}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}Estrategia de despliegue}{42}{subsection.9.8}%
+\contentsline {section}{\numberline {10}Hipótesis de la Investigación}{43}{section.10}%
+\contentsline {section}{\numberline {11}Variables y Operacionalización de la Hipótesis}{44}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Indicadores complementarios del soporte para decisiones}{45}{subsection.11.1}%
+\contentsline {section}{\numberline {12}Marco Metodológico}{46}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Tipo y diseño de investigación}{46}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Población y muestra}{46}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Técnicas e instrumentos}{47}{subsection.12.3}%
+\contentsline {subsubsection}{\numberline {12.3.1}Evaluación experimental de decisiones}{48}{subsubsection.12.3.1}%
+\contentsline {subsubsection}{\numberline {12.3.2}Evaluación específica de IA y automatización}{48}{subsubsection.12.3.2}%
+\contentsline {subsubsection}{\numberline {12.3.3}Indicadores y metas de prueba}{49}{subsubsection.12.3.3}%
+\contentsline {subsection}{\numberline {12.4}Metodología de desarrollo del producto}{49}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Procedimiento de análisis}{50}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}Alcance del estudio}{50}{subsection.12.6}%
+\contentsline {section}{\numberline {13}Resultados de la Investigación}{51}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Alcance construido}{51}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Verificación ejecutada}{52}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Ciclo operativo demostrable}{53}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Capturas de las pantallas}{54}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Funcionalidades construidas}{56}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Parámetros de configuración}{57}{subsection.13.6}%
+\contentsline {section}{\numberline {14}Cronograma de Actividades y Riesgos}{58}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Cronograma general: Diagrama de Gantt}{58}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Riesgos y mitigaciones}{59}{subsection.14.2}%
+\contentsline {section}{\numberline {15}Conclusiones y Recomendaciones}{60}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Conclusiones}{60}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Alcance de los resultados}{61}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Recomendaciones}{61}{subsection.15.3}%
+\contentsline {section}{\numberline {16}Bibliografía}{62}{section.16}%
+\contentsline {section}{\numberline {17}Anexos}{65}{section.17}%
+\contentsline {section}{Anexo A. Cuestionario de requerimientos}{65}{section*.21}%
+\contentsline {subsection}{I. Datos generales}{65}{section*.22}%
+\contentsline {subsection}{II. Registro de servicios y caja}{65}{section*.23}%
+\contentsline {subsection}{III. Comisiones y liquidación}{66}{section*.24}%
+\contentsline {subsection}{IV. Propinas}{66}{section*.25}%
+\contentsline {subsection}{V. Clientes}{66}{section*.26}%
+\contentsline {subsection}{VI. Catálogo y precios}{66}{section*.27}%
+\contentsline {subsection}{VII. Reportes, importación y exportación}{67}{section*.28}%
+\contentsline {subsection}{VIII. Uso, conectividad y seguridad}{67}{section*.29}%
+\contentsline {subsection}{IX. Priorización de necesidades}{67}{section*.30}%
+\contentsline {subsection}{X. Observaciones}{67}{section*.31}%
+\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{69}{section*.32}%
+\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{70}{section*.33}%
+\contentsline {subsection}{C.1 Ficha de observación cronometrada}{70}{section*.34}%
+\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{70}{section*.35}%
+\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{71}{section*.36}%
+\contentsline {section}{Anexo E. Formato de consentimiento informado}{72}{section*.37}%
+\contentsline {section}{Anexo F. Casos de prueba de aceptación}{73}{section*.38}%
+\contentsline {section}{Anexo G. Instrumento de evaluación de decisiones}{74}{section*.39}%
+\contentsline {section}{Anexo H. Currículum vitae de Alan Fabian Melgar Alvis}{75}{section*.40}%
+\contentsline {section}{Anexo I. Currículum vitae de Jhenny Michelle Solis Herrera}{76}{section*.41}%

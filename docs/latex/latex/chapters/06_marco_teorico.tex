@@ -45,13 +45,13 @@ Para esta investigación, la adecuación funcional corresponde a la exactitud de
 
 \subsubsection{Errores en hojas de cálculo y control de cálculos}
 
-Panko (1998) sintetizó auditorías de hojas de cálculo en uso y concluyó que los errores son frecuentes y difíciles de detectar para quien construyó el archivo. Los clasifica en mecánicos (fórmulas o referencias equivocadas), lógicos (reglas mal aplicadas) y de omisión (datos que faltan). La planilla del salón es una hoja de este tipo, con fórmulas repetidas, datos digitados a mano y sin validación.
+Panko (1998) sintetizó auditorías de hojas de cálculo en uso y concluyó que los errores son frecuentes y difíciles de detectar para quien construyó el archivo. Los clasifica en mecánicos (fórmulas o referencias equivocadas), lógicos (reglas mal aplicadas) y de omisión (datos ausentes). La planilla del salón es una hoja de este tipo, con fórmulas repetidas, datos digitados a mano y sin validación.
 
 Esta clasificación orienta los controles del sistema: un motor de cálculo único en el servidor contra los errores mecánicos; reglas de comisión con vigencia contra los lógicos; y validaciones de entrada y cuadre entre pagos, líneas y liquidaciones contra los de omisión. Los importes usan tipos decimales, cada línea conserva una copia (\textit{snapshot}) de la regla y del precio aplicados, y las operaciones compuestas se confirman o se revierten por completo (Django Software Foundation, s. f.).
 
 \subsubsection{Arquitectura multi-inquilino}
 
-Una arquitectura multi-inquilino (multi-tenant) es aquella en la que una misma instancia de la aplicación atiende a varios clientes —en este caso, salones— manteniendo sus datos aislados entre sí (Bezemer \& Zaidman, 2010). Aunque el estudio se centra en un único salón, el sistema incorpora desde su diseño un identificador de inquilino en cada entidad y un aislamiento por fila en la base de datos, de modo que la solución pueda ofrecerse más adelante a otros negocios sin reescribir el modelo de datos y sin que la información de un salón sea visible para otro. Esta decisión protege la confidencialidad de los sueldos y de las clientas, y se verifica mediante pruebas de aislamiento, no solo con la presencia del identificador.
+Una arquitectura multi-inquilino (multi-tenant) es aquella en la que una misma instancia de la aplicación atiende a varios clientes (en este caso, salones), manteniendo sus datos aislados entre sí (Bezemer \& Zaidman, 2010). Aunque el estudio se centra en un único salón, el sistema incorpora desde su diseño un identificador de inquilino en cada entidad y un aislamiento por fila en la base de datos, de modo que la solución pueda ofrecerse más adelante a otros negocios sin reescribir el modelo de datos y sin que la información de un salón sea visible para otro. Esta decisión protege la confidencialidad de los sueldos y de las clientas, y se verifica mediante pruebas de aislamiento, no solo con la presencia del identificador.
 
 \subsubsection{Diseño móvil primero y aplicaciones web progresivas}
 
@@ -74,11 +74,11 @@ Un asistente financiero no debe ser la fuente de verdad: solo puede traducir una
 
 \subsubsection{Sistemas de soporte para decisiones (DSS)}\label{sec:dss}
 
-Un sistema de soporte para decisiones integra datos, modelos analíticos y una interfaz de interacción para ayudar a una persona a evaluar problemas semiestructurados. En Lush Beauty Smart DSS, la base de datos proporciona hechos transaccionales; el componente de modelos produce escenarios, medidas de contribución y comparaciones; y la administradora aporta objetivos, límites y preferencias. El sistema no sustituye la responsabilidad de decidir.
+Un sistema de soporte para decisiones integra datos, modelos e interfaz para ayudar a una persona a evaluar problemas semiestructurados. En Lush Beauty Smart DSS, la base de datos aporta las transacciones; los modelos producen escenarios, contribución y comparaciones; y la administradora fija los límites y decide.
 
 \subsubsection{Análisis de escenarios What-If y sensibilidad}
 
-La simulación What-If modifica supuestos controlados para estimar el efecto de una alternativa. Se deben identificar variables independientes (precio, descuento, demanda hipotética, comisión y materiales), reglas de negocio fijas, variables de salida y restricciones. El análisis de sensibilidad repite la comparación con diferentes supuestos para evaluar si una recomendación es estable o depende de una hipótesis frágil.
+La simulación What-If («¿qué pasaría si…?») modifica supuestos controlados para estimar el efecto de una alternativa antes de aplicarla; por ejemplo, qué pasaría con la contribución del salón si un servicio se ofreciera con 10~\% de descuento. Se deben identificar variables independientes (precio, descuento, demanda hipotética, comisión y materiales), reglas de negocio fijas, variables de salida y restricciones. El análisis de sensibilidad repite la comparación con diferentes supuestos para evaluar si una recomendación es estable o depende de una hipótesis frágil.
 
 \subsubsection{Análisis multicriterio y recomendaciones prescriptivas}
 
