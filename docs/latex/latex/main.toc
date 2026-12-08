@@ -14,10 +14,10 @@
 \contentsline {section}{\numberline {4}Justificación}{11}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Justificación teórica}{11}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Justificación práctica}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Justificación metodológica}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.3}Justificación metodológica}{12}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Justificación social}{12}{subsection.4.4}%
 \contentsline {subsection}{\numberline {4.5}Justificación tecnológica}{12}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}Justificación de innovación}{12}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.6}Justificación de innovación}{13}{subsection.4.6}%
 \contentsline {section}{\numberline {5}Marco Teórico}{14}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Antecedentes de la investigación}{14}{subsection.5.1}%
 \contentsline {subsubsection}{\numberline {5.1.1}Estudios sobre errores en hojas de cálculo}{14}{subsubsection.5.1.1}%
@@ -38,8 +38,8 @@
 \contentsline {subsubsection}{\numberline {5.2.12}Análisis de escenarios What-If y sensibilidad}{21}{subsubsection.5.2.12}%
 \contentsline {subsubsection}{\numberline {5.2.13}Análisis multicriterio y recomendaciones prescriptivas}{21}{subsubsection.5.2.13}%
 \contentsline {subsubsection}{\numberline {5.2.14}Evaluación de artefactos y calidad de la explicación}{21}{subsubsection.5.2.14}%
-\contentsline {subsection}{\numberline {5.3}Definición de términos clave}{21}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Relación entre los fundamentos teóricos y los requisitos del sistema}{23}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.3}Definición de términos clave}{22}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Relación entre los fundamentos teóricos y los requisitos del sistema}{24}{subsection.5.4}%
 \contentsline {section}{\numberline {6}Benchmarking de Sistemas Similares}{26}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Comparación por problema y enfoque}{28}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Propuesta de valor}{29}{subsection.6.2}%
@@ -69,82 +69,71 @@
 \contentsline {subsection}{\numberline {8.6}Motor prescriptivo y protocolo de explicación}{41}{subsection.8.6}%
 \contentsline {subsection}{\numberline {8.7}Proyección de caja y análisis de riesgo}{42}{subsection.8.7}%
 \contentsline {subsection}{\numberline {8.8}Optimización de capacidad como funcionalidad experimental}{42}{subsection.8.8}%
-\contentsline {subsection}{\numberline {8.9}Registro y aprendizaje de las decisiones}{42}{subsection.8.9}%
-\contentsline {subsection}{\numberline {8.10}Requisitos funcionales adicionales del DSS}{43}{subsection.8.10}%
+\contentsline {subsection}{\numberline {8.9}Registro y aprendizaje de las decisiones}{43}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}Requisitos funcionales adicionales del DSS}{44}{subsection.8.10}%
 \contentsline {section}{\numberline {9}Diseño y Arquitectura de Software}{45}{section.9}%
 \contentsline {subsection}{\numberline {9.1}Principios de arquitectura}{45}{subsection.9.1}%
 \contentsline {subsubsection}{\numberline {9.1.1}Incorporación de la capa de modelos DSS}{46}{subsubsection.9.1.1}%
 \contentsline {subsection}{\numberline {9.2}Componentes y responsabilidades}{46}{subsection.9.2}%
 \contentsline {subsection}{\numberline {9.3}Modelo conceptual de datos}{48}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Reglas de negocio críticas}{49}{subsection.9.4}%
-\contentsline {subsection}{\numberline {9.5}Sincronización offline e idempotencia}{51}{subsection.9.5}%
-\contentsline {subsection}{\numberline {9.6}Diseño de Lush Insight}{52}{subsection.9.6}%
-\contentsline {subsection}{\numberline {9.7}Arquitectura de eventos y n8n}{53}{subsection.9.7}%
-\contentsline {subsection}{\numberline {9.8}Seguridad, privacidad y observabilidad}{55}{subsection.9.8}%
-\contentsline {subsection}{\numberline {9.9}Estrategia de despliegue y mantenimiento}{56}{subsection.9.9}%
-\contentsline {section}{\numberline {10}Hipótesis}{57}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Hipótesis para el soporte a decisiones}{57}{subsection.10.1}%
-\contentsline {section}{\numberline {11}Operacionalización de la Hipótesis}{59}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Variables e indicadores del soporte para decisiones}{59}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Precauciones de interpretación}{60}{subsection.11.2}%
-\contentsline {section}{\numberline {12}Marco Metodológico}{61}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Tipo y diseño de investigación}{61}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Población y muestra}{62}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Técnicas e instrumentos}{62}{subsection.12.3}%
-\contentsline {subsubsection}{\numberline {12.3.1}Instrumentos y procedimiento ampliados}{63}{subsubsection.12.3.1}%
-\contentsline {subsubsection}{\numberline {12.3.2}Evaluación experimental de decisiones}{64}{subsubsection.12.3.2}%
-\contentsline {subsubsection}{\numberline {12.3.3}Evaluación específica de IA y automatización}{64}{subsubsection.12.3.3}%
-\contentsline {subsubsection}{\numberline {12.3.4}Indicadores y metas de prueba}{65}{subsubsection.12.3.4}%
-\contentsline {subsection}{\numberline {12.4}Metodología de desarrollo del producto}{65}{subsection.12.4}%
-\contentsline {subsection}{\numberline {12.5}Procedimiento de análisis}{66}{subsection.12.5}%
-\contentsline {subsection}{\numberline {12.6}Limitaciones del estudio}{66}{subsection.12.6}%
-\contentsline {section}{\numberline {13}Implementación y Resultados Técnicos}{68}{section.13}%
-\contentsline {subsection}{\numberline {13.1}Alcance construido}{68}{subsection.13.1}%
-\contentsline {subsection}{\numberline {13.2}Verificación ejecutada}{69}{subsection.13.2}%
-\contentsline {subsection}{\numberline {13.3}Ciclo operativo demostrable}{70}{subsection.13.3}%
-\contentsline {subsection}{\numberline {13.4}Capturas de las pantallas}{71}{subsection.13.4}%
-\contentsline {subsection}{\numberline {13.5}Estado por funcionalidad}{73}{subsection.13.5}%
-\contentsline {subsection}{\numberline {13.6}Decisiones abiertas con valor provisional}{74}{subsection.13.6}%
-\contentsline {subsection}{\numberline {13.7}Limitaciones del avance}{74}{subsection.13.7}%
-\contentsline {section}{\numberline {14}Cronograma de Actividades, Demostración y Riesgos}{76}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Cronograma general — Diagrama de Gantt}{76}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Plan técnico complementario de ocho semanas}{78}{subsection.14.2}%
-\contentsline {subsubsection}{\numberline {14.2.1}Hitos y condiciones de salida}{78}{subsubsection.14.2.1}%
-\contentsline {subsection}{\numberline {14.3}Guion de demostración ante el jurado}{79}{subsection.14.3}%
-\contentsline {subsection}{\numberline {14.4}Riesgos y mitigaciones}{79}{subsection.14.4}%
-\contentsline {subsection}{\numberline {14.5}Estrategia de recorte y definición de terminado}{80}{subsection.14.5}%
-\contentsline {section}{\numberline {15}Conclusiones y Recomendaciones}{81}{section.15}%
-\contentsline {subsection}{\numberline {15.1}Conclusiones}{81}{subsection.15.1}%
-\contentsline {subsection}{\numberline {15.2}Limitaciones}{82}{subsection.15.2}%
-\contentsline {subsection}{\numberline {15.3}Recomendaciones}{82}{subsection.15.3}%
-\contentsline {section}{\numberline {16}Bibliografía}{84}{section.16}%
-\contentsline {section}{\numberline {17}Anexos}{88}{section.17}%
-\contentsline {section}{Anexo A. Cuestionario de requerimientos}{89}{section*.19}%
-\contentsline {subsection}{I. Datos generales}{89}{section*.20}%
-\contentsline {subsection}{II. Registro de servicios y caja}{89}{section*.21}%
-\contentsline {subsection}{III. Comisiones y liquidación}{90}{section*.22}%
-\contentsline {subsection}{IV. Propinas}{90}{section*.23}%
-\contentsline {subsection}{V. Clientes}{91}{section*.24}%
-\contentsline {subsection}{VI. Catálogo y precios}{91}{section*.25}%
-\contentsline {subsection}{VII. Reportes, importación y exportación}{91}{section*.26}%
-\contentsline {subsection}{VIII. Uso, conectividad y seguridad}{92}{section*.27}%
-\contentsline {subsection}{IX. Priorización de necesidades}{92}{section*.28}%
-\contentsline {subsection}{X. Observaciones}{92}{section*.29}%
-\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{93}{section*.30}%
-\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{95}{section*.31}%
-\contentsline {subsection}{C.1 Ficha de observación cronometrada}{95}{section*.32}%
-\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{95}{section*.33}%
-\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{96}{section*.34}%
-\contentsline {section}{Anexo E. Formato de consentimiento informado}{97}{section*.35}%
-\contentsline {section}{Anexo F. Planilla de ejemplo anonimizada}{98}{section*.36}%
-\contentsline {section}{Anexo G. Ejemplo de cuestionario de requerimientos respondido}{99}{section*.37}%
-\contentsline {section}{Anexo H. Matriz inicial de requisitos funcionales}{101}{section*.38}%
-\contentsline {section}{Anexo I. Historias de usuario para el backlog inicial}{102}{section*.39}%
-\contentsline {section}{Anexo J. Casos de prueba de aceptación}{104}{section*.40}%
-\contentsline {section}{Anexo K. Diseño inicial de API y eventos}{105}{section*.41}%
-\contentsline {section}{Anexo L. Diseño operativo de los flujos n8n}{106}{section*.42}%
-\contentsline {section}{Anexo M. Instrumentos adicionales para el piloto}{107}{section*.43}%
-\contentsline {section}{Anexo N. Lista de preparación para la feria}{108}{section*.44}%
-\contentsline {section}{Anexo O. Fichas de decisión para el caso de feria}{109}{section*.45}%
-\contentsline {section}{Anexo P. Casos de prueba de soporte para decisiones}{110}{section*.46}%
-\contentsline {section}{Anexo Q. Instrumento de evaluación de decisiones}{111}{section*.47}%
+\contentsline {subsection}{\numberline {9.4}Reglas de negocio críticas}{50}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Sincronización offline e idempotencia}{52}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Diseño de Lush Insight}{53}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Arquitectura de eventos y n8n}{54}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}Seguridad, privacidad y observabilidad}{56}{subsection.9.8}%
+\contentsline {subsection}{\numberline {9.9}Estrategia de despliegue y mantenimiento}{57}{subsection.9.9}%
+\contentsline {section}{\numberline {10}Hipótesis}{58}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Hipótesis para el soporte a decisiones}{58}{subsection.10.1}%
+\contentsline {section}{\numberline {11}Operacionalización de la Hipótesis}{60}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Variables e indicadores del soporte para decisiones}{61}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Precauciones de interpretación}{61}{subsection.11.2}%
+\contentsline {section}{\numberline {12}Marco Metodológico}{62}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Tipo y diseño de investigación}{62}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Población y muestra}{63}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Técnicas e instrumentos}{64}{subsection.12.3}%
+\contentsline {subsubsection}{\numberline {12.3.1}Instrumentos y procedimiento ampliados}{65}{subsubsection.12.3.1}%
+\contentsline {subsubsection}{\numberline {12.3.2}Evaluación experimental de decisiones}{65}{subsubsection.12.3.2}%
+\contentsline {subsubsection}{\numberline {12.3.3}Evaluación específica de IA y automatización}{66}{subsubsection.12.3.3}%
+\contentsline {subsubsection}{\numberline {12.3.4}Indicadores y metas de prueba}{66}{subsubsection.12.3.4}%
+\contentsline {subsection}{\numberline {12.4}Metodología de desarrollo del producto}{67}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Procedimiento de análisis}{67}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}Limitaciones del estudio}{68}{subsection.12.6}%
+\contentsline {section}{\numberline {13}Implementación y Resultados Técnicos}{69}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Alcance construido}{69}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Verificación ejecutada}{70}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Ciclo operativo demostrable}{71}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Capturas de las pantallas}{72}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Estado por funcionalidad}{74}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Decisiones abiertas con valor provisional}{75}{subsection.13.6}%
+\contentsline {subsection}{\numberline {13.7}Limitaciones del avance}{76}{subsection.13.7}%
+\contentsline {section}{\numberline {14}Cronograma de Actividades, Demostración y Riesgos}{77}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Cronograma general — Diagrama de Gantt}{77}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Plan técnico complementario de ocho semanas}{79}{subsection.14.2}%
+\contentsline {subsubsection}{\numberline {14.2.1}Hitos y condiciones de salida}{79}{subsubsection.14.2.1}%
+\contentsline {subsection}{\numberline {14.3}Guion de demostración ante el jurado}{80}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Riesgos y mitigaciones}{80}{subsection.14.4}%
+\contentsline {subsection}{\numberline {14.5}Estrategia de recorte y definición de terminado}{81}{subsection.14.5}%
+\contentsline {section}{\numberline {15}Conclusiones y Recomendaciones}{82}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Conclusiones}{82}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Limitaciones}{83}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Recomendaciones}{84}{subsection.15.3}%
+\contentsline {section}{\numberline {16}Bibliografía}{85}{section.16}%
+\contentsline {section}{\numberline {17}Anexos}{89}{section.17}%
+\contentsline {section}{Anexo A. Cuestionario de requerimientos}{90}{section*.19}%
+\contentsline {subsection}{I. Datos generales}{90}{section*.20}%
+\contentsline {subsection}{II. Registro de servicios y caja}{90}{section*.21}%
+\contentsline {subsection}{III. Comisiones y liquidación}{91}{section*.22}%
+\contentsline {subsection}{IV. Propinas}{91}{section*.23}%
+\contentsline {subsection}{V. Clientes}{92}{section*.24}%
+\contentsline {subsection}{VI. Catálogo y precios}{92}{section*.25}%
+\contentsline {subsection}{VII. Reportes, importación y exportación}{92}{section*.26}%
+\contentsline {subsection}{VIII. Uso, conectividad y seguridad}{93}{section*.27}%
+\contentsline {subsection}{IX. Priorización de necesidades}{93}{section*.28}%
+\contentsline {subsection}{X. Observaciones}{93}{section*.29}%
+\contentsline {section}{Anexo B. Cuestionario de usabilidad (SUS, versión en español)}{95}{section*.30}%
+\contentsline {section}{Anexo C. Fichas de observación y de conciliación}{97}{section*.31}%
+\contentsline {subsection}{C.1 Ficha de observación cronometrada}{97}{section*.32}%
+\contentsline {subsection}{C.2 Ficha de conciliación de cálculos}{97}{section*.33}%
+\contentsline {section}{Anexo D. Guía de entrevista semiestructurada}{98}{section*.34}%
+\contentsline {section}{Anexo E. Formato de consentimiento informado}{99}{section*.35}%
+\contentsline {section}{Anexo F. Casos de prueba de aceptación}{100}{section*.36}%
