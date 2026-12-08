@@ -1,17 +1,11 @@
 \section{Diseño y Arquitectura de Software}\label{cap:arquitectura}
 
-El sistema es un monolito modular (Figura~\ref{fig:dss_2}). Este capítulo detalla sus principios, paquetes, modelo de datos, reglas de negocio, mecanismos de sincronización, seguridad y despliegue.
+El sistema es un monolito modular (Figura~\ref{fig:uml_cmp}). Este capítulo detalla sus principios, paquetes, modelo de datos, reglas de negocio, mecanismos de sincronización, seguridad y despliegue.
 
 \subsection{Principios de arquitectura}
 
 La solución adopta un monolito modular con capas de presentación, aplicación, dominio y persistencia. Los módulos se comunican mediante interfaces de servicio declaradas y no acceden directamente a tablas ajenas. La API constituye la autoridad sobre autenticación, validación, cálculos, auditoría y permisos. La IA consulta datos a través de servicios explícitos, y n8n recibe eventos derivados de operaciones confirmadas. La separación permite incorporar un proveedor de IA o cambiar canales de notificación sin alterar la lógica contable.
 
-
-\begin{figure}[H]
-\caption{Arquitectura conceptual de Lush Beauty Smart}\label{fig:dss_2}
-\centering\includegraphics[width=0.9\linewidth]{img/fig_arquitectura_smart.png}
-\end{figure}
-\nota{Elaboración propia. Vista conceptual.}
 
 \subsubsection{Incorporación de la capa de modelos DSS}
 

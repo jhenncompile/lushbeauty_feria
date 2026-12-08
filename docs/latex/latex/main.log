@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.18)  7 DEC 2026 22:26
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.18)  7 DEC 2026 22:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1189,8 +1189,10 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [24] [25])
-(./chapters/09_decision_studio.tex [26] [27
+ [24] [25] [26])
+(./chapters/09_decision_studio.tex [27
+
+] [28
 
 ]
 Underfull \hbox (badness 2469) in paragraph at lines 36--37
@@ -1198,7 +1200,7 @@ Underfull \hbox (badness 2469) in paragraph at lines 36--37
 /m/n/12 indican qué criterios favorecen cada opción y qué
  []
 
-[28]
+[29]
 Overfull \hbox (3.76611pt too wide) in paragraph at lines 77--77
 []|\TU/TeXGyreTermes(0)/b/n/10 Contrib./serv.|  
  []
@@ -1235,58 +1237,55 @@ Overfull \hbox (0.11182pt too wide) in alignment at lines 83--87
 
 File: img/fig_contribucion.png Graphic file (type bmp)
 <img/fig_contribucion.png>
-[29] [30] [31]
-File: img/fig_ciclo_decision.png Graphic file (type bmp)
-<img/fig_ciclo_decision.png>
- [32] [33]) (./chapters/10_arquitectura.tex [34]
-File: img/fig_arquitectura_smart.png Graphic file (type bmp)
-<img/fig_arquitectura_smart.png>
- [35
+[30] [31] [32]
+File: img/uml/uml_10_actividad_decision.png Graphic file (type bmp)
+<img/uml/uml_10_actividad_decision.png>
+ [33] [34]) (./chapters/10_arquitectura.tex [35] [36
 
-] [36]
+]
 File: img/uml/uml_03_componentes.png Graphic file (type bmp)
 <img/uml/uml_03_componentes.png>
-
-Underfull \hbox (badness 10000) in paragraph at lines 72--72
+ [37]
+Underfull \hbox (badness 10000) in paragraph at lines 66--66
 \TU/TeXGyreTermes(0)/m/it/10.95 Nota. \TU/TeXGyreTermes(0)/m/n/10.95 Elaboració
 n propia a partir de las dependencias reales entre \TU/lmtt/m/n/10.95 contracts
  \TU/TeXGyreTermes(0)/m/n/10.95 de
  []
 
-[37]
+[38]
 File: img/uml/uml_02_clases.png Graphic file (type bmp)
 <img/uml/uml_02_clases.png>
- [38] [39]
+ [39] [40]
 File: img/uml/uml_07_estados_venta.png Graphic file (type bmp)
 <img/uml/uml_07_estados_venta.png>
 File: img/uml/uml_08_estados_liquidacion.png Graphic file (type bmp)
 <img/uml/uml_08_estados_liquidacion.png>
- [40]
+ [41]
 File: img/uml/uml_04_secuencia_registrar_venta.png Graphic file (type bmp)
 <img/uml/uml_04_secuencia_registrar_venta.png>
- [41] [42]
+ [42] [43]
 File: img/uml/uml_06_actividad_liquidacion.png Graphic file (type bmp)
 <img/uml/uml_06_actividad_liquidacion.png>
- [43]
+ [44]
 File: img/uml/uml_05_secuencia_aprobar_liquidacion.png Graphic file (type bmp)
 <img/uml/uml_05_secuencia_aprobar_liquidacion.png>
- [44]
+ [45]
 File: img/uml/uml_09_despliegue.png Graphic file (type bmp)
 <img/uml/uml_09_despliegue.png>
-) (./chapters/11_hipotesis.tex [45]
-[46
+) (./chapters/11_hipotesis.tex [46]
+[47
 
-]) (./chapters/12_operacionalizacion.tex [47]
+]) (./chapters/12_operacionalizacion.tex [48]
 Overfull \hbox (4.08104pt too wide) in paragraph at lines 17--17
 []|\TU/TeXGyreTermes(0)/b/n/10 Independiente 
  []
 
-[48
+[49
 
-]) (./chapters/13_metodologia.tex [49] [50
+]) (./chapters/13_metodologia.tex [50] [51
 
-] [51] [52] [53] [54])
-(./chapters/13b_implementacion_resultados.tex [55]
+] [52] [53] [54] [55])
+(./chapters/13b_implementacion_resultados.tex [56]
 Overfull \hbox (3.07773pt too wide) in paragraph at lines 30--30
 []|\TU/TeXGyreTermes(0)/m/n/10.95 decision_scenarios|  
  []
@@ -1301,7 +1300,7 @@ Overfull \hbox (4.08514pt too wide) in paragraph at lines 33--33
 []|\TU/TeXGyreTermes(0)/m/n/10.95 decision_outcomes|  
  []
 
-[56
+[57
 
 ]
 Overfull \hbox (1.02156pt too wide) in alignment at lines 48--52
@@ -1328,25 +1327,25 @@ Overfull \hbox (1.02156pt too wide) in alignment at lines 57--61
  [] [] [] [] 
  []
 
-[57] [58]
+[58] [59]
 File: img/cap_panel.png Graphic file (type bmp)
 <img/cap_panel.png>
 File: img/cap_decisiones.png Graphic file (type bmp)
 <img/cap_decisiones.png>
- [59]
+ [60]
 File: img/cap_registro.png Graphic file (type bmp)
 <img/cap_registro.png>
- [60] [61]) (./chapters/14_cronograma.tex [62] [63
+ [61] [62]) (./chapters/14_cronograma.tex [63] [64
 
-] [64
+] [65
 
 ])
-(./chapters/15_conclusiones.tex [65
+(./chapters/15_conclusiones.tex [66
 
-] [66
+] [67
 
-] [67]) (./chapters/16_referencias.tex
-[68] [69
+] [68]) (./chapters/16_referencias.tex
+[69] [70
 
 ]
 Underfull \hbox (badness 1533) in paragraph at lines 16--16
@@ -1354,32 +1353,32 @@ Underfull \hbox (badness 1533) in paragraph at lines 16--16
 ternational Electrotechnical Commission.
  []
 
-[70]) (./chapters/17_anexos.tex [71] [72
+[71]) (./chapters/17_anexos.tex [72] [73
 
-] [73
+] [74
 
-] [74] [75] [76
-
-] [77
+] [75] [76] [77
 
 ] [78
 
-]
-[79
+] [79
 
-] [80
+]
+[80
 
 ] [81
+
+] [82
 
 ]
 File: anexos/cv_alan.pdf Graphic file (type pdf)
 <use anexos/cv_alan.pdf>
- [82
+ [83
 
 ]
 File: anexos/cv_jhenny.pdf Graphic file (type pdf)
 <use anexos/cv_jhenny.pdf>
-) [83
+) [84
 
 ] (./main.aux
 LaTeX Info: Redefining \. on input line 7.
@@ -1392,15 +1391,15 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4BEF61CEE9FB30F015C0A989AB22AA51;29208.
+(rerunfilecheck)             Checksum: B4EB4EE010D0BC48A0C04B11187A764F;29208.
  ) 
 Here is how much of TeX's memory you used:
- 29706 strings out of 469972
- 593715 string characters out of 5474469
- 1126633 words of memory out of 6000000
- 57908 multiletter control sequences out of 15000+600000
+ 29696 strings out of 469972
+ 593485 string characters out of 5474469
+ 1126513 words of memory out of 6000000
+ 57899 multiletter control sequences out of 15000+600000
  636197 words of font info for 101 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  89i,13n,107p,1360b,727s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (93 pages).
+Output written on main.pdf (94 pages).

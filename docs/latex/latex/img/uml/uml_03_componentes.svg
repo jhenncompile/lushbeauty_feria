@@ -105,14 +105,11 @@
 <polyline points="415,95 380,95 380,255 440,255 440,300" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
 <polyline points="415,71 30,71 30,473 310,473" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
 <polyline points="520,226 520,300" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
-<polyline points="565,212 575,212 575,388" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3"/>
-<polyline points="565,198 790,198 790,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
-<polyline points="150,346 150,388" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3"/>
-<polyline points="320,346 320,388" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3"/>
-<polyline points="470,346 470,388" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3"/>
-<polyline points="640,346 640,388" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3"/>
-<polyline points="150,388 640,388" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3"/>
-<polyline points="385,388 385,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<polyline points="565,212 578,212 578,473 460,473" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<polyline points="150,346 150,430 325,430 325,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<polyline points="320,346 320,405 350,405 350,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<polyline points="455,346 455,405 410,405 410,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
+<polyline points="630,346 630,430 435,430 435,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
 <polyline points="545,346 545,420 830,420 830,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
 <polyline points="735,323 870,323 870,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>
 <polyline points="385,496 385,570" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#open)"/>

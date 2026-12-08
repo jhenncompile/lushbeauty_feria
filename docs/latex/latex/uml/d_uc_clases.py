@@ -2,67 +2,47 @@ from ea import Svg, FILL, tw
 
 
 def casos_de_uso() -> Svg:
-    s = Svg(1030, 790)
+    s = Svg(855, 960)
     s.frame("uc", "Casos de uso — Lush Beauty Smart")
-    # límite del sistema
-    s.rect(215, 44, 665, 700, fill="#FFFFFF")
-    s.text(225, 62, "Lush Beauty Smart", 11, bold=True)
-
-    # actores
-    s.actor(100, 70, "Lector")          # centro y ≈ 96
-    s.actor(100, 240, "Especialista")   # brazos y = 262
-    s.actor(960, 340, "Administradora")
-
-    RX, RY = 105, 19
-    izq = {}
-
-    def uc_izq(cx, cy, lineas, rx=95, ry=24):
-        s.elipse(cx, cy, rx, ry, lineas)
-        return (cx, cy, rx, ry)
-
-    panel = uc_izq(330, 100, ["Ver panel financiero"])
-    mi_liq = uc_izq(330, 200, ["Consultar mi liquidación", "y su comprobante"])
-    venta = uc_izq(330, 356, ["Registrar venta", "(idempotente)"])
-    pagos = uc_izq(285, 470, ["Registrar pagos", "por método"], rx=80)
-    comis = uc_izq(430, 560, ["Calcular comisión", "por snapshot"], rx=85)
-
-    # columna de la administradora
-    derecha = [
+    s.rect(305, 44, 525, 892, fill="#FFFFFF")
+    s.text(315, 60, "Lush Beauty Smart", 11, bold=True)
+    CX, RX = 440, 115
+    # una sola columna: lector, administradora y especialista, sin cruces de asociaciones
+    casos = [
+        "Ver panel financiero",
         "Gestionar usuarios y roles", "Gestionar catálogo y comisiones", "Importar planilla histórica",
-        "Consultar auditoría", "Revisar alertas de Guard", "Anular venta con ajuste", "Aprobar descuento",
-        "Simular escenario What-If", "Evaluar alternativas (matriz)", "Aprobar decisión",
-        "Cerrar caja del día", "Registrar deducción", "Generar borrador de liquidación", "Aprobar liquidación",
+        "Consultar auditoría", "Revisar alertas de Guard", "Anular venta con ajuste", "Simular escenario What-If",
+        "Evaluar alternativas (matriz)", "Aprobar decisión", "Cerrar caja del día", "Registrar deducción",
+        "Generar borrador de liquidación", "Aprobar liquidación", "Aprobar descuento",
+        "Registrar venta (idempotente)", "Consultar mi liquidación y comprobante",
     ]
-    CX = 760
-    ys = []
-    for i, t in enumerate(derecha):
-        cy = 90 + 46 * i
-        ys.append(cy)
-        palabras = t.split(" ")
-        if len(t) > 24:
-            m = len(palabras) // 2 + (1 if len(palabras) % 2 else 0)
-            lineas = [" ".join(palabras[:m]), " ".join(palabras[m:])]
-        else:
-            lineas = [t]
-        s.elipse(CX, cy, RX, RY if len(lineas) == 1 else 20, lineas)
-        s.line([(CX + RX, cy), (895, cy)])  # asociación (ramal del bus)
-    s.line([(895, ys[0]), (895, ys[-1])])
-    s.line([(895, 366), (947, 366)])
-    # asociaciones de actores izquierdos
-    s.line([(114, 96), (330 - 95, 100)])
-    s.line([(114, 262), (330 - 90, 206)])
-    s.line([(114, 262), (330 - 92, 346)])
-    # include / extend
-    s.line([(318, 380), (296, 446)], dash="5,3", end="open")
-    s.text(279, 418, "«include»", 9, "end")
-    s.line([(352, 380), (418, 536)], dash="5,3", end="open")
-    s.text(402, 450, "«include»", 9)
-    s.line([(CX - RX, 366), (330 + 92, 362)], dash="5,3", end="open")
-    s.text(575, 349, "«extend»", 9, "middle")
-    # generalizaciones: la administradora hereda los casos de uso de Especialista y Lector
-    s.line([(945, 414), (945, 748), (52, 748), (52, 262), (87, 262)], end="tri")
-    s.line([(975, 414), (975, 762), (30, 762), (30, 96), (86, 96)], end="tri")
-    s.nota(240, 640, 215, ["La administradora hereda todos los", "casos de uso de Especialista y", "Lector (permisos ⊇ ambos roles)."])
+    ys = [85 + 49 * i + (34 if i >= 15 else 0) for i in range(len(casos))]
+    for t, cy in zip(casos, ys):
+        s.elipse(CX, cy, RX, 19, [t] if len(t) <= 34 else ["Consultar mi liquidación", "y su comprobante"])
+
+    medio = (ys[1] + ys[14]) / 2
+    abajo = (ys[15] + ys[16]) / 2
+    s.actor(90, ys[0] - 22, "Lector")
+    s.actor(90, medio - 22, "Administradora")
+    s.actor(90, abajo - 22, "Especialista")
+    s.line([(104, ys[0]), (CX - RX, ys[0])])
+    for cy in ys[1:15]:
+        s.line([(104, medio), (CX - RX, cy)])
+    for cy in ys[15:]:
+        s.line([(104, abajo), (CX - RX, cy)])
+    # generalizaciones: la administradora hereda de Lector y de Especialista
+    s.line([(90, medio - 22), (90, ys[0] + 50)], end="tri")
+    s.line([(90, medio + 50), (90, abajo - 22)], end="tri")
+
+    s.elipse(720, ys[14], 95, 24, ["Registrar pagos", "por método"])
+    s.elipse(720, ys[16], 95, 24, ["Calcular comisión", "por snapshot"])
+    s.line([(530, ys[15] - 12), (641, ys[14] + 13)], dash="5,3", end="open")
+    s.text(597, ys[14] + 52, "«include»", 9)
+    s.line([(530, ys[15] + 12), (641, ys[16] - 13)], dash="5,3", end="open")
+    s.text(597, ys[15] + 10, "«include»", 9)
+    s.line([(CX, ys[14] + 19), (CX, ys[15] - 19)], dash="5,3", end="open")
+    s.text(CX + 8, (ys[14] + ys[15]) / 2 + 3, "«extend»", 9)
+    s.nota(595, 80, 220, ["La administradora hereda todos los", "casos de uso de Especialista y", "Lector (permisos ⊇ ambos roles)."])
     return s
 
 
@@ -72,12 +52,12 @@ def clases() -> Svg:
     XC = 830  # columna de commissions / cashier
 
     # --- paquete sales ---
-    s.paquete(24, 44, 690, 500, "«module» sales")
+    s.paquete(24, 44, 690, 515, "«module» sales")
     vx, vy, vw, vh = s.clase(44, 84, 250, "Venta", [
         "+ id : UUID", "+ cliente_id : UUID [0..1]", "+ registrado_por : UUID", "+ uuid_cliente : UUID {unique}",
         "+ fecha_servicio : DateTime", "+ registrada_en : DateTime", "+ estado : EstadoVenta",
         "+ origen : Origen", "+ motivo_anulacion : String [0..1]"],
-        ["+ anular(motivo : String) : Venta"])
+        [])
     lx, ly, lw, lh = s.clase(364, 84, 330, "LineaVenta", [
         "+ id : UUID", "+ servicio_id : UUID", "+ especialista_id : UUID", "+ liquidacion_id : UUID [0..1]",
         "+ cantidad : Integer = 1", "+ precio_lista : Decimal", "+ descuento : Decimal = 0",
@@ -102,7 +82,7 @@ def clases() -> Svg:
     s.clase(XC, 84, 276, "ReglaComision", [
         "+ id : UUID", "+ especialista_id : UUID [0..1]", "+ porcentaje : Decimal", "+ base : Base",
         "+ vigente_desde : Date", "+ vigente_hasta : Date [0..1]", "+ motivo : String", "+ creada_por : UUID [0..1]"],
-        ["+ comision_de_linea(...) : Comision"])
+        [])
     s.clase(XC, 270, 150, "Base", ["PRECIO_LISTA", "PRECIO_COBRADO"], estereo="enumeration")
     s.line([(lx + lw, 150), (XC, 150)], dash="5,3", end="open")
     s.text(lx + lw + 20, 144, "«ref»", 9)
@@ -121,7 +101,7 @@ def clases() -> Svg:
         "+ total_propina : Decimal", "+ total_movimientos : Decimal", "+ neto : Decimal",
         "+ excedente : Decimal", "+ aprobada_por : UUID [0..1]", "+ aprobada_en : DateTime [0..1]",
         "+ comprobante_url : String [0..1]"],
-        ["+ generar_borrador() : Detalle", "+ aprobar(usuario) : Detalle", "+ marcar_pagada() : Liquidacion"])
+        [])
     s.clase(44, PY + 230, 170, "TipoMovimiento", ["ADELANTO", "FALTA", "MATERIAL", "EXCEDENTE", "AJUSTE"], estereo="enumeration")
     s.clase(232, PY + 230, 140, "EstadoLiquidacion", ["BORRADOR", "APROBADA", "PAGADA"], estereo="enumeration")
     s.line([(314, PY + 130), (384, PY + 130)])
@@ -137,12 +117,13 @@ def clases() -> Svg:
         "+ id : UUID", "+ fecha : Date", "+ metodo : Metodo", "+ esperado : Decimal", "+ declarado : Decimal",
         "+ justificacion : String [0..1]", "+ registrado_por : UUID [0..1]", "+ aprobado_por : UUID [0..1]",
         "+ aprobado_en : DateTime [0..1]"],
-        ["+ registrar_cierre(fecha, declaraciones)", "+ aprobar_cierre(cierre_id)"])
-    s.line([(XC - 20, PY + 100), (760, PY + 100), (760, 566), (520, 566), (520, 544)], dash="5,3", end="open")
+        [])
+    s.line([(XC - 20, PY + 100), (760, PY + 100), (760, 575), (520, 575), (520, 559)], dash="5,3", end="open")
     s.text(766, 586, "«use»", 9)
 
     s.nota(XC - 20, 910, 330, [
         "Convenciones: se omite salon_id (aislamiento por salón).",
         "Entre módulos no hay claves foráneas: se referencia por id.",
+        "Las operaciones están en services de cada módulo.",
         "Metodo = EFECTIVO | QR | TRANSFERENCIA | TARJETA."])
     return s

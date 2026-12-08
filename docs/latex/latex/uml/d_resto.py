@@ -38,12 +38,11 @@ def componentes() -> Svg:
     d([(415, 95), (380, 95), (380, 255), (440, 255), (440, 300)])       # insight → cashier
     d([(415, 71), (30, 71), (30, 473), (310, 473)])                     # insight → sales
     d([(520, 226), (520, 300)])                                         # guard → cashier
-    s.line([(565, 212), (575, 212), (575, 388)], dash=DEP)                          # guard → sales (por el bus)
-    d([(565, 198), (790, 198), (790, 450)])                             # guard → notifications
-    for x in (150, 320, 470, 640):                                      # bus hacia sales
-        s.line([(x, 346), (x, 388)], dash=DEP)
-    s.line([(150, 388), (640, 388)], dash=DEP)
-    d([(385, 388), (385, 450)])
+    d([(565, 212), (578, 212), (578, 473), (460, 473)])                 # guard → sales
+    d([(150, 346), (150, 430), (325, 430), (325, 450)])                 # imports → sales
+    d([(320, 346), (320, 405), (350, 405), (350, 450)])                 # analytics → sales
+    d([(455, 346), (455, 405), (410, 405), (410, 450)])                 # cashier → sales
+    d([(630, 346), (630, 430), (435, 430), (435, 450)])                 # payroll → sales
     d([(545, 346), (545, 420), (830, 420), (830, 450)])                 # cashier → notifications
     d([(735, 323), (870, 323), (870, 450)])                             # payroll → notifications
     d([(385, 496), (385, 570)])                                         # sales → commissions
@@ -86,7 +85,7 @@ class Seq:
                 continue
             w = max(84, tw(label, 10, True) + 14)
             s.rect(x - w / 2, self.top, w, 28, fill=FILL)
-            s.text(x, self.top + 18, label, 10, "middle", bold=True, under=True)
+            s.text(x, self.top + 18, label, 10, "middle", bold=True)
         if self.actor:
             x = self.x[self.actor]
             lab = [l for k, l, _ in self.names if k == self.actor][0]
@@ -160,7 +159,7 @@ class Seq:
 # Secuencia 1: registrar venta idempotente
 # ======================================================================
 def sec_venta() -> Svg:
-    L = [("esp", "Especialista", 62), ("pwa", ":PWA", 175), ("api", ":VentaView", 290), ("srv", ":registrar_venta", 430),
+    L = [("esp", "Especialista", 62), ("pwa", ":PWA", 175), ("api", ":VentaView", 290), ("srv", ":ServicioVentas", 430),
          ("idn", ":identity", 570), ("cat", ":catalog", 680), ("com", ":commissions", 795), ("aud", ":audit", 905),
          ("bd", ":PostgreSQL", 1020)]
     q = Seq(1100, 1000, "Registrar una venta idempotente", L, actor="esp")
@@ -206,7 +205,7 @@ def sec_venta() -> Svg:
     q.y += 8
     q.msg("srv", "api", "(venta, creada = True)", "ret")
     q.msg("api", "pwa", "201 Created", "ret")
-    q.frag_close("api", "bd", y_alt, "alt", "uuid_cliente ya registrado", sep=(ysep, "uuid_cliente nuevo"), pad=18)
+    q.frag_close("pwa", "bd", y_alt, "alt", "uuid_cliente ya registrado", sep=(ysep, "uuid_cliente nuevo"), pad=18)
     q.msg("pwa", "esp", "venta confirmada", "ret")
     q.act("api", ya - 8, q.y - 40)
     q.act("srv", ys - 8, q.y - 50)
@@ -221,9 +220,9 @@ def sec_venta() -> Svg:
 # Secuencia 2: aprobar liquidación
 # ======================================================================
 def sec_liquidacion() -> Svg:
-    L = [("adm", "Administradora", 62), ("pwa", ":PWA", 160), ("api", ":LiquidacionView", 262), ("nom", ":nomina", 385),
+    L = [("adm", "Administradora", 62), ("pwa", ":PWA", 160), ("api", ":LiquidacionView", 262), ("nom", ":ServicioNomina", 385),
          ("idn", ":identity", 490), ("bd", ":PostgreSQL", 595), ("ven", ":sales", 700), ("aud", ":audit", 795),
-         ("ntf", ":notifications", 905), ("pub", ":publicar_outbox", 1030), ("n8n", ":n8n", 1140)]
+         ("ntf", ":notifications", 905), ("pub", ":PublicadorOutbox", 1030), ("n8n", ":n8n", 1140)]
     q = Seq(1210, 1000, "Aprobar una liquidación semanal", L, actor="adm")
     q.msg("adm", "pwa", "pulsa «Aprobar»")
     q.msg("pwa", "api", "POST /api/liquidaciones/{id}/aprobar")
@@ -259,15 +258,15 @@ def sec_liquidacion() -> Svg:
     q.msg("api", "pwa", "200 OK", "ret")
     q.msg("pwa", "adm", "liquidación aprobada", "ret")
     q.y += 8
-    ys = q.y
+    y3 = q.frag_open()
     q.msg("pub", "ntf", "eventos pendientes()", "async")
-    q.msg("pub", "n8n", "POST webhook (firmado con secreto)", "async")
+    q.msg("pub", "n8n", "POST webhook (firmado)", "async")
     q.msg("n8n", "pub", "2xx", "ret")
     q.msg("pub", "ntf", "marcar publicado", "async")
-    q.s.line([(30, ys - 16), (1180, ys - 16)], dash="2,4")
-    q.s.text(36, ys - 20, "Proceso aparte (servicio «avisos», asíncrono):", 9.5, italic=True)
-    q.act("api", ya - 8, q.y - 130)
-    q.act("nom", yn - 8, q.y - 140)
+    q.frag_close("ntf", "n8n", y3, "loop", "proceso aparte «avisos»", pad=14)
+    q.y += 8
+    q.act("api", ya - 8, y3 - 8)
+    q.act("nom", yn - 8, y3 - 18)
     q.s.h = int(q.y + 30)
     return q.render()
 
@@ -380,7 +379,6 @@ def estado_venta() -> Svg:
     s.text(425, 195, "/ liquidacion_id := id", 9, "middle")
     s.text(214, 262, "entry / estado := CONFIRMADA", 9.5)
     s.text(214, 278, "registrar_venta(mismo uuid_cliente) / devolver la venta existente", 9.5)
-    s.text(214, 294, "do / la línea conserva precio_lista, comisión y tasa (snapshot)", 9.5)
     # anulación
     s.line([(600, 205), (730, 205)], end="open")
     s.text(606, 176, "anular(motivo)", 9.5)
@@ -392,7 +390,8 @@ def estado_venta() -> Svg:
     s.circle(900, 205, 6)
     s.nota(200, 345, 560, ["Una venta ya liquidada también se anula: la línea conserva su liquidacion_id y payroll",
                            "descuenta el importe como AJUSTE en la siguiente liquidación abierta (RN-05).",
-                           "Nada se borra: la anulación guarda el motivo y queda auditada."])
+                           "Nada se borra: la anulación guarda el motivo y queda auditada.",
+                           "Cada línea conserva precio de lista, comisión y tasa (snapshot)."])
     return s
 
 
@@ -444,7 +443,9 @@ def nodo(s, x, y, w, h, estereo, nombre, fill=FILL, d=12):
 def artefacto(s, x, y, w, nombre, extra=None, fill="#FFFFFF"):
     h = 26 + (13 if extra else 0)
     s.rect(x, y, w, h, fill=fill)
-    s.rect(x + w - 16, y + 4, 10, 13, fill=fill)
+    ix, iy = x + w - 16, y + 4
+    s.poly([(ix, iy), (ix + 6, iy), (ix + 10, iy + 4), (ix + 10, iy + 13), (ix, iy + 13)], fill=fill)
+    s.line([(ix + 6, iy), (ix + 6, iy + 4), (ix + 10, iy + 4)])
     s.text(x + 8, y + 12, "«artifact»", 8.5)
     s.text(x + 8, y + 23, nombre, 9.5, bold=True)
     if extra:
@@ -454,7 +455,7 @@ def artefacto(s, x, y, w, nombre, extra=None, fill="#FFFFFF"):
 
 def despliegue() -> Svg:
     s = Svg(1120, 720)
-    s.frame("deployment", "Despliegue de producción (Docker Compose)")
+    s.frame("dep", "Despliegue de producción (Docker Compose)")
     # dispositivo
     nodo(s, 30, 230, 200, 200, "device", "Teléfono o computador de la usuaria")
     artefacto(s, 44, 275, 170, "PWA (React + TypeScript)", "Service Worker · IndexedDB")
@@ -482,7 +483,7 @@ def despliegue() -> Svg:
     s.line([(582, 230), (625, 230)])
     s.text(597, 222, "«HTTP»", 9, "middle")
     s.text(597, 246, "/api/*", 9, "middle")
-    s.line([(722, 310), (722, 390)])
+    s.line([(722, 310), (722, 378)])
     s.text(730, 345, "«TCP» :5432", 9)
     s.line([(582, 455), (625, 455)])
     s.text(597, 447, "«TCP»", 9, "middle")
@@ -496,7 +497,50 @@ def despliegue() -> Svg:
     return s
 
 
+# ======================================================================
+# Actividad: ciclo de decisión
+# ======================================================================
+def actividad_decision() -> Svg:
+    s = Svg(720, 640)
+    s.frame("act", "Ciclo de una decisión")
+    for x1, x2, nombre in [(20, 380, "Sistema (DSS)"), (380, 700, "Administradora")]:
+        s.rect(x1, 44, x2 - x1, 576, fill="#FFFFFF")
+        s.rect(x1, 44, x2 - x1, 24, fill=LANE)
+        s.text((x1 + x2) / 2, 61, nombre, 11, "middle", bold=True)
+    A, B = 200, 540
+    arrow = lambda pts: s.line(pts, end="open")
+    s.circle(A, 90, 8)
+    arrow([(A, 98), (A, 112)])
+    s.decision(A, 122, 14, 10)                                                  # merge
+    arrow([(A, 132), (A, 150)])
+    s.accion(80, 150, 240, 42, ["Reunir datos verificados", "(caja, nómina, costos)"])
+    arrow([(A, 192), (A, 212)])
+    s.accion(80, 212, 240, 42, ["Simular y comparar alternativas", "(What-If, matriz, sensibilidad)"])
+    arrow([(A, 254), (A, 274)])
+    s.accion(80, 274, 240, 42, ["Generar la recomendación", "(fundamento y riesgos)"])
+    arrow([(320, 295), (440, 295)])
+    s.accion(440, 274, 200, 42, ["Decidir y aprobar"])
+    arrow([(B, 316), (B, 365), (320, 365)])
+    s.accion(80, 344, 240, 42, ["Registrar la decisión", "y su responsable"])
+    arrow([(A, 386), (A, 435), (440, 435)])
+    s.accion(440, 414, 200, 42, ["Revisar el resultado", "observado"])
+    arrow([(B, 456), (B, 488)])
+    s.decision(B, 510, 30, 22)
+    s.text(B + 36, 506, "¿Ajustar", 9.5)
+    s.text(B + 36, 518, "supuestos?", 9.5)
+    arrow([(B - 30, 510), (320, 510)])
+    s.text(B - 62, 503, "[sí]", 9.5)
+    s.accion(80, 490, 240, 40, ["Ajustar los supuestos"])
+    arrow([(80, 510), (50, 510), (50, 122), (A - 14, 122)])
+    arrow([(B, 532), (B, 570)])
+    s.text(B + 6, 554, "[no]", 9.5)
+    s.circle(B, 580, 10, fill="#FFFFFF")
+    s.circle(B, 580, 6)
+    return s
+
+
 DIAGRAMAS = {
+    "uml_10_actividad_decision": actividad_decision,
     "uml_03_componentes": componentes,
     "uml_04_secuencia_registrar_venta": sec_venta,
     "uml_05_secuencia_aprobar_liquidacion": sec_liquidacion,

@@ -3,17 +3,16 @@
 \babel@toc {spanish}{}\relax 
 \contentsline {figure}{\numberline {1}{\ignorespaces Servicios y monto bruto por especialista en la planilla de ejemplo, agosto de 2026}}{4}{figure.caption.1}%
 \contentsline {figure}{\numberline {2}{\ignorespaces Diagrama de casos de uso de Lush Beauty Smart}}{24}{figure.caption.2}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Contribución hipotética por alternativa}}{30}{figure.caption.3}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Ciclo propuesto para transformar datos financieros en decisiones humanas revisables}}{33}{figure.caption.4}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Arquitectura conceptual de Lush Beauty Smart}}{35}{figure.caption.5}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Diagrama de componentes del monolito modular}}{37}{figure.caption.6}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Diagrama de clases de ventas, comisiones, nómina y caja}}{39}{figure.caption.7}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Diagrama de estados de una venta}}{40}{figure.caption.8}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Diagrama de estados de una liquidación}}{41}{figure.caption.9}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Diagrama de secuencia: registrar una venta idempotente}}{42}{figure.caption.10}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Diagrama de actividad: liquidación semanal de una especialista}}{43}{figure.caption.11}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Diagrama de secuencia: aprobar una liquidación semanal}}{44}{figure.caption.12}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Diagrama de despliegue de producción (Docker Compose)}}{45}{figure.caption.13}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Panel financiero de la administradora}}{59}{figure.caption.14}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Decision Studio: escenarios What-If y matriz con sensibilidad}}{60}{figure.caption.15}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Registro rápido de un servicio en la PWA (vista de especialista)}}{61}{figure.caption.16}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Contribución hipotética por alternativa}}{31}{figure.caption.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Diagrama de actividad: ciclo para transformar datos financieros en decisiones revisables}}{34}{figure.caption.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Diagrama de componentes del monolito modular}}{38}{figure.caption.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Diagrama de clases de ventas, comisiones, nómina y caja}}{40}{figure.caption.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Diagrama de estados de una venta}}{41}{figure.caption.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Diagrama de estados de una liquidación}}{42}{figure.caption.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Diagrama de secuencia: registrar una venta idempotente}}{43}{figure.caption.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Diagrama de actividad: liquidación semanal de una especialista}}{44}{figure.caption.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Diagrama de secuencia: aprobar una liquidación semanal}}{45}{figure.caption.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Diagrama de despliegue de producción (Docker Compose)}}{46}{figure.caption.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Panel financiero de la administradora}}{60}{figure.caption.13}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Decision Studio: escenarios What-If y matriz con sensibilidad}}{61}{figure.caption.14}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Registro rápido de un servicio en la PWA (vista de especialista)}}{62}{figure.caption.15}%
