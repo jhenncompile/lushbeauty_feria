@@ -7,15 +7,15 @@
 \contentsline {figure}{\numberline {4}{\ignorespaces Contribución hipotética por alternativa}}{40}{figure.caption.4}%
 \contentsline {figure}{\numberline {5}{\ignorespaces Ciclo propuesto para transformar datos financieros en decisiones humanas revisables}}{43}{figure.caption.5}%
 \contentsline {figure}{\numberline {6}{\ignorespaces Arquitectura conceptual de Lush Beauty Smart}}{45}{figure.caption.6}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Diagrama de componentes del monolito modular}}{47}{figure.caption.7}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Diagrama de clases de ventas, comisiones, nómina y caja}}{49}{figure.caption.8}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Diagrama de estados de una venta}}{50}{figure.caption.9}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Diagrama de estados de una liquidación}}{51}{figure.caption.10}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Diagrama de secuencia: registrar una venta idempotente}}{52}{figure.caption.11}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Diagrama de actividad: liquidación semanal de una especialista}}{54}{figure.caption.12}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Diagrama de secuencia: aprobar una liquidación semanal}}{55}{figure.caption.13}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Diagrama de despliegue de producción (Docker Compose)}}{56}{figure.caption.14}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Panel financiero de la administradora}}{71}{figure.caption.15}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Decision Studio: escenarios What-If y matriz con sensibilidad}}{72}{figure.caption.16}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Registro rápido de un servicio en la PWA (vista de especialista)}}{73}{figure.caption.17}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Cronograma técnico relativo de ocho semanas para el MVP DSS. S = semana; fechas exactas y disponibilidad por confirmar}}{78}{figure.caption.18}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Diagrama de componentes del monolito modular}}{48}{figure.caption.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Diagrama de clases de ventas, comisiones, nómina y caja}}{50}{figure.caption.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Diagrama de estados de una venta}}{51}{figure.caption.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Diagrama de estados de una liquidación}}{52}{figure.caption.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Diagrama de secuencia: registrar una venta idempotente}}{53}{figure.caption.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Diagrama de actividad: liquidación semanal de una especialista}}{55}{figure.caption.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Diagrama de secuencia: aprobar una liquidación semanal}}{56}{figure.caption.13}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Diagrama de despliegue de producción (Docker Compose)}}{57}{figure.caption.14}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Panel financiero de la administradora}}{72}{figure.caption.15}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Decision Studio: escenarios What-If y matriz con sensibilidad}}{73}{figure.caption.16}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Registro rápido de un servicio en la PWA (vista de especialista)}}{74}{figure.caption.17}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Cronograma técnico de ocho semanas para el MVP DSS}}{79}{figure.caption.18}%
