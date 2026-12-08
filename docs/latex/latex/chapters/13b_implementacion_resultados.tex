@@ -136,13 +136,3 @@ Aplicación móvil Flutter & Sin llamadas al API & Vistas completas con datos si
 
 Algunas reglas se aplicaron con un valor inicial a la espera de validación con la administradora: el redondeo de la comisión (mitad hacia arriba, a dos decimales), el umbral de descuento sin aprobación (10\,\%), los métodos de pago (efectivo, QR, transferencia y tarjeta), la semana de liquidación (lunes a domingo, configurable por salón) y los pesos por defecto de la matriz de decisión (40/25/20/15, de ejemplo). Los resultados que dependen de ellos deben leerse como condicionados a esa validación.
 
-\subsection{Limitaciones del avance}
-
-\begin{vinetas}
-\item No hay datos reales del salón: todo el sistema se probó con datos sintéticos, y el costo directo por servicio que alimenta la contribución aún no está validado (decisión 3).
-\item El despliegue de producción (certificado, reinicio, instalación de la PWA desde el dominio), el envío de correo con SMTP real y la restauración de respaldos en otro equipo no se han probado fuera del entorno local.
-\item Lush Insight funciona con reglas, sin proveedor de IA; el aprendizaje automático y la optimización quedaron fuera del alcance.
-\item No se han hecho pruebas de carga ni de concurrencia real, y no se midió cobertura de código. La prueba de campo sin conexión se hizo con un teléfono por USB, no en uso real.
-\item Faltan el ensayo de la demostración y las firmas de la definición de terminado (F14-T5 y T6), que requieren personas.
-\item No hay mediciones de tiempo de liquidación, tasa de errores ni usabilidad (SUS): el piloto no se ha realizado y las hipótesis siguen sin contrastarse.
-\end{vinetas}

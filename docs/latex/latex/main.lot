@@ -1,32 +1,31 @@
 \babel@toc {spanish}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Actividad de la planilla de ejemplo por especialista, agosto de 2026}}{4}{table.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Inconsistencias detectadas en la planilla de ejemplo de agosto de 2026}}{5}{table.2}%
-\contentsline {table}{\numberline {3}{\ignorespaces Comparación de sistemas de gestión para salones de belleza}}{26}{table.3}%
-\contentsline {table}{\numberline {4}{\ignorespaces Comparación por problema y enfoque}}{29}{table.4}%
-\contentsline {table}{\numberline {5}{\ignorespaces Alcance recomendado para un MVP demostrable}}{35}{table.5}%
-\contentsline {table}{\numberline {6}{\ignorespaces Matriz de decisiones que puede apoyar el sistema y responsabilidad de aprobación}}{36}{table.6}%
-\contentsline {table}{\numberline {7}{\ignorespaces Variables y fórmulas de simulación}}{38}{table.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Simulación ilustrativa de tres decisiones comerciales}}{39}{table.8}%
-\contentsline {table}{\numberline {9}{\ignorespaces Matriz ponderada de ejemplo}}{40}{table.9}%
-\contentsline {table}{\numberline {10}{\ignorespaces Trazabilidad de una recomendación}}{41}{table.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces Modelo mínimo de auditoría de decisiones}}{43}{table.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces Requisitos del módulo de soporte para decisiones}}{44}{table.12}%
-\contentsline {table}{\numberline {13}{\ignorespaces Paquetes adicionales del monolito para implementar el DSS}}{46}{table.13}%
-\contentsline {table}{\numberline {14}{\ignorespaces Selección tecnológica propuesta}}{46}{table.14}%
-\contentsline {table}{\numberline {15}{\ignorespaces Modelo conceptual inicial}}{48}{table.15}%
-\contentsline {table}{\numberline {16}{\ignorespaces Operacionalización de las variables}}{60}{table.16}%
-\contentsline {table}{\numberline {17}{\ignorespaces Operacionalización ampliada del soporte para decisiones}}{61}{table.17}%
-\contentsline {table}{\numberline {18}{\ignorespaces Características metodológicas de la investigación}}{62}{table.18}%
-\contentsline {table}{\numberline {19}{\ignorespaces Objetivos de prueba y criterios de seguimiento}}{66}{table.19}%
-\contentsline {table}{\numberline {20}{\ignorespaces Módulos de backend implementados}}{69}{table.20}%
-\contentsline {table}{\numberline {21}{\ignorespaces Pruebas automatizadas ejecutadas}}{70}{table.21}%
-\contentsline {table}{\numberline {22}{\ignorespaces Estado de las funcionalidades al 6 de diciembre de 2026}}{74}{table.22}%
-\contentsline {table}{\numberline {23}{\ignorespaces Cronograma de actividades (18 semanas)}}{78}{table.23}%
-\contentsline {table}{\numberline {24}{\ignorespaces Riesgos principales de la ampliación y acciones preventivas}}{80}{table.24}%
-\contentsline {table}{\numberline {25}{\ignorespaces Estado de los objetivos específicos}}{82}{table.25}%
-\contentsline {table}{\numberline {A1}{\ignorespaces Priorización de necesidades del salón}}{93}{table.A1}%
-\contentsline {table}{\numberline {C1}{\ignorespaces Registro de tiempos de los procesos observados}}{97}{table.C1}%
-\contentsline {table}{\numberline {C2}{\ignorespaces Comparación de comisiones calculadas por el sistema y por el cálculo de referencia}}{97}{table.C2}%
-\contentsline {table}{\numberline {F1}{\ignorespaces Casos de prueba de aceptación}}{100}{table.F1}%
+\contentsline {table}{\numberline {1}{\ignorespaces Actividad de la planilla de ejemplo por especialista, agosto de 2026}}{3}{table.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Inconsistencias detectadas en la planilla de ejemplo de agosto de 2026}}{4}{table.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Comparación de sistemas de gestión para salones de belleza}}{20}{table.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Alcance recomendado para un MVP demostrable}}{26}{table.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Matriz de decisiones que puede apoyar el sistema y responsabilidad de aprobación}}{27}{table.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Variables y fórmulas de simulación}}{28}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Simulación ilustrativa de tres decisiones comerciales}}{29}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Matriz ponderada de ejemplo}}{30}{table.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Trazabilidad de una recomendación}}{31}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Modelo mínimo de auditoría de decisiones}}{32}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Requisitos del módulo de soporte para decisiones}}{33}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Paquetes adicionales del monolito para implementar el DSS}}{36}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Componentes y tecnologías}}{36}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Modelo conceptual de datos}}{38}{table.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Operacionalización de las variables}}{48}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Operacionalización ampliada del soporte para decisiones}}{49}{table.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Características metodológicas de la investigación}}{50}{table.17}%
+\contentsline {table}{\numberline {18}{\ignorespaces Objetivos de prueba y criterios de seguimiento}}{53}{table.18}%
+\contentsline {table}{\numberline {19}{\ignorespaces Módulos de backend implementados}}{56}{table.19}%
+\contentsline {table}{\numberline {20}{\ignorespaces Pruebas automatizadas ejecutadas}}{57}{table.20}%
+\contentsline {table}{\numberline {21}{\ignorespaces Estado de las funcionalidades al 6 de diciembre de 2026}}{61}{table.21}%
+\contentsline {table}{\numberline {22}{\ignorespaces Cronograma de actividades (18 semanas)}}{64}{table.22}%
+\contentsline {table}{\numberline {23}{\ignorespaces Riesgos principales de la ampliación y acciones preventivas}}{65}{table.23}%
+\contentsline {table}{\numberline {24}{\ignorespaces Estado de los objetivos específicos}}{66}{table.24}%
+\contentsline {table}{\numberline {A1}{\ignorespaces Priorización de necesidades del salón}}{75}{table.A1}%
+\contentsline {table}{\numberline {C1}{\ignorespaces Registro de tiempos de los procesos observados}}{77}{table.C1}%
+\contentsline {table}{\numberline {C2}{\ignorespaces Comparación de comisiones calculadas por el sistema y por el cálculo de referencia}}{77}{table.C2}%
+\contentsline {table}{\numberline {F1}{\ignorespaces Casos de prueba de aceptación}}{80}{table.F1}%

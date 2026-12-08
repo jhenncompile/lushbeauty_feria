@@ -1,21 +1,21 @@
 \section{Diseño y Arquitectura de Software}\label{cap:arquitectura}
 
-La arquitectura original del sistema (Figura~\ref{fig:v4_2}) se mantiene como monolito modular y se amplía con los componentes de la propuesta Lush Beauty Smart. Este capítulo detalla sus principios, paquetes, modelo de datos, reglas de negocio, mecanismos de sincronización, seguridad y despliegue.
+El sistema es un monolito modular (Figura~\ref{fig:dss_2}). Este capítulo detalla sus principios, paquetes, modelo de datos, reglas de negocio, mecanismos de sincronización, seguridad y despliegue.
 
 \subsection{Principios de arquitectura}
 
-La solución adopta un monolito modular con capas de presentación, aplicación, dominio y persistencia. Los módulos se comunican mediante interfaces de servicio declaradas y no acceden directamente a tablas ajenas. La API constituye la autoridad sobre autenticación, validación, cálculos, auditoría y permisos. La IA consulta datos a través de servicios explícitos, y n8n recibe eventos derivados de operaciones confirmadas. La separación permite sustituir proveedores de IA o canales de notificación sin alterar la lógica contable.
+La solución adopta un monolito modular con capas de presentación, aplicación, dominio y persistencia. Los módulos se comunican mediante interfaces de servicio declaradas y no acceden directamente a tablas ajenas. La API constituye la autoridad sobre autenticación, validación, cálculos, auditoría y permisos. La IA consulta datos a través de servicios explícitos, y n8n recibe eventos derivados de operaciones confirmadas. La separación permite incorporar un proveedor de IA o cambiar canales de notificación sin alterar la lógica contable.
 
 
 \begin{figure}[H]
 \caption{Arquitectura conceptual de Lush Beauty Smart}\label{fig:dss_2}
 \centering\includegraphics[width=0.9\linewidth]{img/fig_arquitectura_smart.png}
 \end{figure}
-\nota{Elaboración propia; no representa componentes desplegados en producción.}
+\nota{Elaboración propia. Vista conceptual.}
 
 \subsubsection{Incorporación de la capa de modelos DSS}
 
-La arquitectura existente se mantiene como monolito modular. Se agregan paquetes independientes: decision\_scenarios para escenarios y sus parámetros, financial\_models para cálculo de contribución y proyección de caja, criteria\_evaluation para matriz y sensibilidad, recommendations para ensamblar explicaciones y decision\_outcomes para seguimiento. El API permite consultas de resultados, pero impide a un LLM invocar escrituras financieras directas. Los servicios DSS consumen datos agregados y snapshots versionados desde PostgreSQL; n8n solo reacciona a decisiones aprobadas.
+El soporte para decisiones se organiza en paquetes independientes: decision\_scenarios para escenarios y sus parámetros, financial\_models para cálculo de contribución y proyección de caja, criteria\_evaluation para matriz y sensibilidad, recommendations para ensamblar explicaciones y decision\_outcomes para seguimiento. El API permite consultas de resultados, pero impide que el asistente ejecute escrituras financieras. Los servicios DSS consumen datos agregados y snapshots versionados desde PostgreSQL; n8n solo reacciona a decisiones aprobadas.
 
 
 \vspace{8pt}{\small\setstretch{1.0}
@@ -41,7 +41,7 @@ decision\_outcomes & Aprobaciones y revisión posterior & Historial auditable y 
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
-\caption{Selección tecnológica propuesta}\label{tab:dss_5}\\
+\caption{Componentes y tecnologías}\label{tab:dss_5}\\
 \toprule
 \textbf{Componente} & \textbf{Tecnología recomendada} & \textbf{Responsabilidad} \\
 \midrule\endfirsthead
@@ -56,12 +56,12 @@ API REST & Django, DRF & Identidad, permisos, validaciones, consultas \\
 Dominio financiero & Python Decimal, servicios Django & Caja, comisiones, nómina, cierres \\
 Base de datos & PostgreSQL & Entidades, constraints, snapshots, auditoría \\
 Importador & openpyxl, RapidFuzz & Lectura XLSX, normalización y revisión \\
-Lush Insight & LLM + herramientas de lectura & Explicaciones ancladas en consultas \\
-Lush Guard & Reglas; scikit-learn opcional & Detección y clasificación de incidencias \\
+Lush Insight & Reglas y consultas de lectura & Respuestas con cifras y fuente \\
+Lush Guard & Reglas fijas & Alertas para revisión humana \\
 Automatización & n8n, webhooks, eventos & Notificaciones y distribución controlada \\
 Despliegue & Docker Compose, HTTPS & Reproducibilidad y entorno de feria \\
 \end{longtable}}
-\nota{Elaboración propia. Las versiones concretas deben fijarse al iniciar el repositorio.}
+\nota{Elaboración propia.}
 
 La Figura~\ref{fig:uml_cmp} muestra los módulos del backend y sus dependencias. Cada flecha es una llamada a través de \texttt{contracts.py}; ningún módulo accede a tablas ajenas. El grupo de soporte para decisiones no escribe en ventas, caja ni nómina.
 
@@ -73,12 +73,12 @@ La Figura~\ref{fig:uml_cmp} muestra los módulos del backend y sus dependencias.
 
 \subsection{Modelo conceptual de datos}
 
-Para mantener la trazabilidad se propone modelar cada transacción y cada regla en entidades explícitas. Las relaciones entre servicios, líneas de venta y pagos permitirán representar combos y pagos divididos sin fórmulas incrustadas en el frontend. Una liquidación aprobada conservará su versión y un detalle reproducible de cada concepto.
+Para mantener la trazabilidad se modela cada transacción y cada regla en entidades explícitas. Las relaciones entre servicios, líneas de venta y pagos permiten representar combos y pagos divididos sin fórmulas incrustadas en el frontend. Una liquidación aprobada conserva su versión y un detalle reproducible de cada concepto.
 
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
-\caption{Modelo conceptual inicial}\label{tab:dss_6}\\
+\caption{Modelo conceptual de datos}\label{tab:dss_6}\\
 \toprule
 \textbf{Entidad} & \textbf{Campos fundamentales} & \textbf{Relación principal} \\
 \midrule\endfirsthead
@@ -100,7 +100,7 @@ CierreCaja & id, fecha, diferencias, aprobador & Conciliación diaria \\
 Auditoria / EventoOutbox & id, actor, antes/después, evento & Trazabilidad y automatización \\
 Importacion / Incidencia & id, archivo, fila, estado & Correcciones supervisadas \\
 \end{longtable}}
-\nota{Elaboración propia. Los tipos de datos, índices y cardinalidades se especificarán en el diseño físico.}
+\nota{Elaboración propia. Entidades principales; el detalle físico está en el esquema de la base de datos.}
 
 La Figura~\ref{fig:uml_cls} presenta el modelo de clases del dominio principal. Entre módulos no hay claves foráneas: la relación se expresa por identificador, y las composiciones (venta con sus líneas y pagos) se mantienen dentro de un mismo módulo.
 
@@ -153,18 +153,9 @@ La Figura~\ref{fig:uml_sv} detalla el registro idempotente de una venta: si el i
 \end{figure}
 \nota{Elaboración propia, notación UML 2.5.1.}
 
-\subsection{Diseño de Lush Insight}
-
-El asistente opera con arquitectura de herramientas (tool calling) controladas. Una primera capa verifica el usuario y su tenant; una segunda clasifica la intención y valida fechas; una tercera invoca consultas de solo lectura definidas por contrato, que calculan métricas desde el dominio financiero; finalmente el modelo genera una redacción comprensible a partir de JSON de resultados. Se registran versión del prompt, herramienta consultada, filtros y referencia al reporte, evitando almacenar conversaciones con información sensible sin necesidad.
-
-
-Ejemplo de contrato: obtener\_impacto\_descuentos(fecha\_inicio, fecha\_fin) devuelve monto\_bruto, descuentos, monto\_neto, comision\_lista, comision\_neto y politica\_vigente. La explicación puede comparar escenarios, pero nunca establecer un cambio de comisión ni ejecutar una transacción. Las respuestas sensibles requieren permisos específicos y se limitan a los períodos autorizados.
-
-
 \subsection{Arquitectura de eventos y n8n}
 
-Un patrón outbox transaccional permite insertar, junto con la operación aprobada, un evento pendiente de entrega. Un proceso posterior publica al webhook de n8n, que valida el mensaje y ejecuta acciones idempotentes. Si se produce un error temporal en el correo, el flujo puede reintentarse sin volver a contabilizar la nómina. El evento no contendrá más información de la necesaria; para documentos individuales se utilizarán enlaces de expiración corta con control de autorización.
-
+Un \textit{outbox} transaccional inserta, junto con la operación aprobada, un evento pendiente de entrega; un proceso posterior lo publica al webhook de n8n con firma y reintentos limitados. Se emiten tres avisos: cierre de caja aprobado, liquidación aprobada y alerta creada. Un fallo del correo no vuelve a contabilizar la nómina, los eventos no incluyen más información de la necesaria y las notificaciones nunca son el registro contable.
 
 La liquidación semanal se resume en la Figura~\ref{fig:uml_act} y su aprobación, con la publicación asíncrona del aviso a n8n, en la Figura~\ref{fig:uml_sl}. El evento viaja por el \textit{outbox} y no incluye importes.
 
@@ -182,15 +173,11 @@ La liquidación semanal se resume en la Figura~\ref{fig:uml_act} y su aprobació
 
 \subsection{Seguridad, privacidad y observabilidad}
 
-El despliegue debe utilizar HTTPS, autenticación robusta, roles, validación de entrada, control de acceso por salón en todas las consultas y registro de eventos críticos. El diseño plantea seguridad a nivel de fila (RLS); su implementación necesita pruebas que demuestren aislamiento efectivo, no solo la presencia de tenant\_id. La copia de seguridad deberá verificarse mediante restauración en un entorno de prueba. Los secretos de n8n y del proveedor de IA no se incluirán en el repositorio.
+El despliegue usa HTTPS, roles, validación de entradas, aislamiento por salón con RLS, auditoría y secretos fuera del repositorio. No se usa información real en demostraciones.
 
+\subsection{Estrategia de despliegue}
 
-Los datos enviados a servicios de IA externos, si se utilizan, deben minimizarse y anonimizarse cuando sea posible. Se requiere autorización para procesar información del salón y evitar exponer nombres, teléfonos, salarios y detalles sensibles de clientes en logs o ejemplos de feria. En el entorno demostrativo se recomiendan registros sintéticos y nombres sustituidos por códigos.
-
-
-\subsection{Estrategia de despliegue y mantenimiento}
-
-Para la feria, Docker Compose puede levantar API, base de datos, frontend y n8n en un entorno reproducible. Se separan ambientes de desarrollo, demostración y piloto; no se reutiliza la base real en una demostración pública. Se documentan variables de entorno, copias de seguridad, migraciones, cuentas de prueba y un plan de funcionamiento sin servicio de IA: la caja, las comisiones y los reportes deben seguir operando cuando no esté disponible el asistente.
+Docker Compose levanta la base de datos, la API, el frontend y n8n en un entorno reproducible, con ambientes separados para desarrollo, demostración y piloto.
 
 La Figura~\ref{fig:uml_dep} muestra el despliegue de producción: solo el contenedor web expone los puertos 80 y 443, y el servicio de avisos se activa únicamente cuando hay un webhook configurado.
 

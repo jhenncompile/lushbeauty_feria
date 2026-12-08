@@ -1,6 +1,6 @@
 \section{Lush Decision Studio: Modelo de Soporte para Decisiones}\label{cap:decision}
 
-Lush Decision Studio constituye el núcleo distintivo para la materia. La gestión transaccional responde cuánto se cobró y cuánto se debe liquidar; el módulo DSS responde qué alternativas son posibles, qué resultado podría generar cada una, bajo qué hipótesis y con qué riesgos. Se organiza en cinco funciones implementables y dos módulos experimentales. Toda cifra derivada de un supuesto se rotulará como simulación y se mantendrá separada de los registros operativos.
+Lush Decision Studio constituye el núcleo distintivo de la propuesta. La gestión transaccional responde cuánto se cobró y cuánto se debe liquidar; el módulo DSS responde qué alternativas son posibles, qué resultado podría generar cada una, bajo qué hipótesis y con qué riesgos. Se organiza en cinco capacidades; la proyección de caja y la optimización de capacidad quedan como extensiones. Toda cifra derivada de un supuesto se rotulará como simulación y se mantendrá separada de los registros operativos.
 
 
 \subsection{Tipos de decisiones y responsables}
@@ -24,35 +24,18 @@ Programar capacidad & Duración del servicio y horas disponibles & Alternativas 
 \end{longtable}}
 \nota{Propuesta de diseño.}
 
-El DSS ofrecerá sugerencias, nunca cambios automáticos en remuneraciones o condiciones laborales. Antes de interpretar como utilidad una diferencia, el motor distinguirá contribución de costos directos, gastos fijos no distribuidos e impuestos. Si falta un costo necesario, mostrará la limitación.
+El DSS ofrece sugerencias, nunca cambios automáticos en remuneraciones o condiciones laborales. Antes de interpretar como utilidad una diferencia, el motor distingue la contribución de costos directos, gastos fijos no distribuidos e impuestos. Si falta un costo necesario, muestra la limitación.
 
 
 \subsection{Lush Decision Studio y sus cinco capacidades principales}
 
-\subsubsection{Análisis de contribución por servicio}
-
-Para cada tipo de servicio se registrará, cuando sea posible, un costo variable estimado de materiales, la comisión vigente y la duración. El indicador principal será contribución por servicio = precio realmente cobrado − comisión reconocida − costos variables directos. El resultado no equivale automáticamente a utilidad neta del negocio. Los costos tendrán fecha de vigencia y fuente documentada.
-
-
-\subsubsection{Simulación What-If}
-
-La administradora creará un escenario base y alternativas cambiando precio de lista, tasa de descuento, comisión, costos directos y cantidad prevista de servicios. Cada escenario almacenará sus parámetros, fecha, responsable y carácter supuesto/observado. El sistema presentará ingresos, comisiones, materiales, contribución agregada y punto de equilibrio de volumen.
-
-
-\subsubsection{Comparación multicriterio}
-
-Las alternativas podrán evaluarse según contribución, liquidez, riesgo y facilidad operativa. Se usarán escalas explícitas; los pesos deberán sumar 100~\%. La puntuación exploratoria se calculará con una suma ponderada de puntuaciones normalizadas y se acompañará de pruebas de sensibilidad y restricciones mínimas.
-
-
-\subsubsection{Recomendaciones explicables}
-
-El motor propondrá cursos de acción a partir de resultados ya calculados, señalará cuáles criterios favorecen cada opción y advertirá sobre incertidumbre, datos incompletos o supuestos sensibles. Lush Insight podrá redactar una explicación en lenguaje natural, pero no recalculará importes con texto generado ni determinará la alternativa ganadora por intuición.
-
-
-\subsubsection{Historial y evaluación de decisiones}
-
-Al aprobarse una alternativa se guardarán motivo, responsable, supuestos, resultados esperados, fecha de revisión y resultado observado. Esta bitácora permitirá diferenciar una recomendación emitida de una decisión efectivamente aplicada y medir la precisión de su hipótesis, sin atribuir automáticamente efectos causales.
-
+\begin{vinetas}
+\item \textbf{Contribución por servicio:} precio cobrado menos comisión y costos variables directos; no equivale a la utilidad neta.
+\item \textbf{Simulación What-If:} escenarios que cambian precio, descuento, comisión, materiales y cantidad, rotulados como simulación.
+\item \textbf{Comparación multicriterio:} contribución, liquidez, riesgo y facilidad, con pesos que suman 100~\% y análisis de sensibilidad.
+\item \textbf{Recomendaciones explicables:} indican qué criterios favorecen cada opción y qué supuestos o datos faltan.
+\item \textbf{Historial de decisiones:} guarda responsable, supuestos, resultado esperado y revisión posterior, sin atribuir causalidad.
+\end{vinetas}
 
 \subsection{Variables de decisión, restricciones y ecuaciones}
 
@@ -115,7 +98,7 @@ La alternativa C arroja la mayor contribución mensual bajo el supuesto de 130 s
 
 \subsection{Matriz de alternativas, criterios y sensibilidad}
 
-Como primer mecanismo de selección, el equipo desarrollará una matriz de puntuación ponderada exploratoria. Se proponen cuatro criterios con puntuaciones del 1 al 5 (5 representa mejor desempeño), normalizadas antes de sumar. Los pesos son una configuración de ejemplo que requiere validación de la propietaria. Los valores cualitativos de riesgo y facilidad deben justificarse con evidencia o juicio explícito, sin aparecer como resultados objetivos.
+Como primer mecanismo de selección se usa una matriz de puntuación ponderada exploratoria. Se proponen cuatro criterios con puntuaciones del 1 al 5 (5 representa mejor desempeño), normalizadas antes de sumar. Los pesos son una configuración de ejemplo que requiere validación de la propietaria. Los valores cualitativos de riesgo y facilidad deben justificarse con evidencia o juicio explícito, sin aparecer como resultados objetivos.
 
 
 \vspace{8pt}{\small\setstretch{1.0}
@@ -137,16 +120,14 @@ Puntaje ponderado & 100~\% & 4,60 & 3,60 & 3,60 \\
 \end{longtable}}
 \nota{Elaboración propia. La puntuación es ilustrativa y depende de los criterios y pesos definidos.}
 
-Con la ponderación del ejemplo, A ocupa el primer lugar por su menor incertidumbre, aunque C genere más contribución bajo el escenario de volumen asumido. Si el peso de la contribución pasa del 40~\% al 75~\% y se reducen proporcionalmente los demás criterios, C podría pasar a ser preferida. Esta sensibilidad deberá calcularse automáticamente y visualizarse, no ocultarse. Cuando existan criterios de exclusión (por ejemplo, incumplimiento de límites aprobados de descuentos), las alternativas no elegibles se descartan antes del ranking.
+Con la ponderación del ejemplo, A ocupa el primer lugar por su menor incertidumbre y B y C empatan en 3,60, aunque C genere más contribución bajo el escenario de volumen asumido. Si el peso de la contribución pasa del 40~\% al 75~\% y se reducen proporcionalmente los demás criterios, C podría pasar a ser preferida. El sistema calcula y muestra esta sensibilidad. Cuando existan criterios de exclusión (por ejemplo, incumplimiento de límites aprobados de descuentos), las alternativas no elegibles se descartan antes del ranking.
 
 
-La matriz de pesos constituye una herramienta didáctica de análisis multicriterio; no debe presentarse como aplicación exhaustiva de MCDA. La evaluación posterior puede incorporar valoración de rangos, compensaciones, incertidumbre y revisión de escalas conforme a guías especializadas.
-
+La matriz es una herramienta didáctica; no equivale a un análisis multicriterio exhaustivo.
 
 \subsection{Motor prescriptivo y protocolo de explicación}
 
-Cada recomendación expondrá seis elementos obligatorios: problema de decisión; alternativas y criterios; datos de procedencia; operaciones realizadas; supuestos y límites; y alternativa sugerida con necesidad de aprobación. Si faltan precios vigentes, costos directos o cantidades confiables, el motor mostrará “evidencia insuficiente” y propondrá obtener la información, no inventar una conclusión. La capa generativa solo podrá traducir una estructura de resultados ya calculados por el backend.
-
+Cada recomendación expone el problema, las alternativas y criterios, el origen de los datos, las operaciones realizadas, los supuestos y la alternativa sugerida, que requiere aprobación. Si faltan precios, costos o cantidades confiables, indica «evidencia insuficiente» en lugar de inventar una conclusión.
 
 \vspace{8pt}{\small\setstretch{1.0}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
@@ -162,26 +143,14 @@ Cada recomendación expondrá seis elementos obligatorios: problema de decisión
 Movimientos y catálogo & Consulta agregada y autorizada & Indicadores comprobables \\
 Escenarios y parámetros & Motor Decimal y simulaciones & Tabla comparativa, umbrales \\
 Criterios y pesos & Matriz y sensibilidad & Orden condicional de alternativas \\
-Datos, límites y resultados & Plantilla + explicación LLM opcional & Texto con trazas y advertencias \\
+Datos, límites y resultados & Plantilla de explicación & Texto con trazas y advertencias \\
 Aprobación humana & Bitácora de decisión & Registro y fecha de revisión \\
 \end{longtable}}
 \nota{Elaboración propia. Recorrido desde la información de entrada hasta la aprobación humana.}
 
-\subsection{Proyección de caja y análisis de riesgo}
+\subsection{Extensiones: proyección de caja y optimización}
 
-La proyección de caja será distinta a la rentabilidad: partirá de saldos conciliados, cobros efectivamente disponibles, pagos previstos y fechas de vencimiento. La propuesta inicial admite escenarios bajo, base y alto basados en rangos editables. Los pronósticos estadísticos quedan condicionados a contar con un historial temporal suficiente y a evaluar el error de predicción mediante separación temporal de datos (scikit-learn Developers, s. f.-b). El sistema no afirmará capacidad predictiva hasta superar esa validación.
-
-
-Un tablero de riesgo puede mostrar el efecto de variaciones del volumen de servicios, materiales o descuentos. En esta fase se recomienda análisis de escenarios y sensibilidad determinista antes que simulaciones probabilísticas complejas, porque las distribuciones de probabilidad requerirían justificación adicional.
-
-
-\subsection{Optimización de capacidad como funcionalidad experimental}
-
-Si el salón registra duración promedio y disponibilidad voluntariamente autorizada por cada especialista, un módulo experimental puede plantear una optimización: maximizar contribución esperada sujeta a horas disponibles y restricciones operativas. Se propone explorar programación lineal mediante SciPy (función linprog) o programación entera cuando se necesiten cantidades discretas. El resultado sería una alternativa de planificación, no una agenda automática ni una instrucción rígida para las trabajadoras.
-
-
-Modelo orientativo: maximizar $\sum$ $U_i$ × $x_i$ sujeto a $\sum$ $t_i$ × $x_i$ $\leq$ H, $x_i$ $\geq$ 0 y, cuando corresponda, valores enteros. Esta simplificación no captura preferencias de clientas, diferencias de habilidades ni variaciones reales de demanda; por ello solo se incluirá si los datos permiten explicar sus límites.
-
+Una proyección de caja partiría de saldos conciliados y pagos previstos, con escenarios bajo, base y alto; cualquier pronóstico estadístico exigiría historial suficiente y validación temporal (scikit-learn Developers, s. f.-b). La asignación de capacidad podría tratarse con programación lineal o entera según horas disponibles. Ambas son extensiones fuera del alcance demostrado.
 
 \subsection{Registro y aprendizaje de las decisiones}
 
@@ -206,8 +175,7 @@ resultado observado / comentario & Evidencia posterior y explicación de diferen
 \end{longtable}}
 \nota{Elaboración propia. Registro propuesto.}
 
-El historial servirá para mejorar la calidad del proceso, no para automatizar atribuciones causales. Por ejemplo, si después de un descuento aumentan las ventas, el sistema registrará la coincidencia temporal pero no concluirá que el descuento causó el cambio sin evidencia apropiada.
-
+El historial sirve para mejorar el proceso, no para atribuir causas: si tras un descuento suben las ventas, se registra la coincidencia sin concluir que el descuento la produjo.
 
 \begin{figure}[H]
 \caption{Ciclo propuesto para transformar datos financieros en decisiones humanas revisables}\label{fig:dss_5}

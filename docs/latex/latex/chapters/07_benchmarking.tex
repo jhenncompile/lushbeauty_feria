@@ -35,45 +35,4 @@ De la comparación se desprenden tres conclusiones. Primero, las plataformas com
 Estas brechas justifican el desarrollo de una solución propia, enfocada en caja y nómina, que incorpore lo que las plataformas comerciales ya resolvieron bien —cobro, comisiones automáticas, aplicación móvil— y cubra lo no documentado en ellas. La agenda de reservas se incorporará en una etapa posterior, aprovechando que el catálogo se expondrá mediante una interfaz de consulta pública.
 
 
-La Figura~\ref{fig:v4_2} muestra la arquitectura propuesta: una aplicación cliente instalable, una interfaz de programación (API) con módulos de dominio y una base de datos relacional con aislamiento por inquilino y bitácora inmutable.
-
-
-\begin{figure}[H]
-\caption{Arquitectura propuesta del sistema Lush Beauty}\label{fig:v4_2}
-\centering\includegraphics[width=0.9\linewidth]{img/fig_arquitectura_v4.png}
-\end{figure}
-\nota{Elaboración propia. PWA: aplicación web progresiva; RLS: seguridad a nivel de fila.}
-
-\subsection{Comparación por problema y enfoque}
-
-Para precisar la diferenciación, la Tabla~\ref{tab:dss_3} contrasta cada necesidad del salón con el enfoque de Lush Beauty Smart. La ausencia de una función en la documentación consultada de las plataformas comerciales no demuestra que el proveedor carezca de ella; el contraste se limita a cómo la propuesta prioriza necesidades específicas del negocio.
-
-\vspace{8pt}{\small\setstretch{1.0}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
-\caption{Comparación por problema y enfoque}\label{tab:dss_3}\\
-\toprule
-\textbf{Criterio} & \textbf{Necesidad de Lush Beauty} & \textbf{Enfoque de la propuesta} \\
-\midrule\endfirsthead
-\toprule
-\textbf{Criterio} & \textbf{Necesidad de Lush Beauty} & \textbf{Enfoque de la propuesta} \\
-\midrule\endhead
-\bottomrule\endfoot
-\bottomrule\endlastfoot
-Liquidación semanal & Comisión, propinas y deducciones & Motor versionado y detalle por línea \\
-Conciliación & Efectivo, QR y transferencias & Cierre diario con conciliación \\
-Migración de Excel & Nombres inconsistentes y columnas dispares & Previsualización y validación asistida \\
-Uso móvil sin conexión & Registro durante la atención & PWA con cola idempotente \\
-Asistencia financiera & Interpretar causas de variaciones & Lush Insight con consultas permitidas \\
-Automatización & Entrega de reportes y alertas & Flujos n8n con eventos aprobados \\
-\end{longtable}}
-\nota{Elaboración propia. No implica ausencia de estas capacidades en productos comerciales.}
-
-\subsection{Propuesta de valor}
-
-Lush Beauty Smart se posiciona como una plataforma especializada en el flujo financiero de pequeñas empresas de belleza. Su diferenciación propuesta se resume en registrar con rapidez, calcular con exactitud, explicar con evidencia y automatizar sin perder control. La posibilidad de operar múltiples salones mediante aislamiento de datos constituye una opción de expansión futura y no una característica que sea necesario comercializar o probar a escala durante la feria.
-
-
-\subsection{Diferenciación como sistema de soporte para decisiones}
-
-La comparación comercial realizada en el benchmarking se centra en agenda, caja, comisiones, propinas y reportes. La ampliación DSS no afirma que los productos comparados carezcan de funciones avanzadas: propone una diferenciación evaluable para el caso de estudio, consistente en simular alternativas económicas con reglas visibles y evaluar después los resultados de las decisiones. El benchmarking de estas nuevas capacidades requerirá una verificación específica si se utiliza para afirmar superioridad de mercado.
-
+La ampliación de soporte para decisiones no afirma que los productos comparados carezcan de funciones avanzadas: propone, para este caso, simular alternativas económicas con reglas visibles y evaluar después las decisiones tomadas.
