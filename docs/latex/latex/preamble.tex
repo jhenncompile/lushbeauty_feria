@@ -12,6 +12,17 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\tikzset{lbox/.style={draw,rounded corners=2pt,fill=black!6,align=center,text width=40mm,minimum height=15mm,inner sep=4pt,font=\small\setstretch{1.0}},
+ lbarra/.style={lbox,text width=144mm,minimum height=9mm},
+ lflecha/.style={-{Stealth[length=2.2mm]},line width=0.7pt}}
+% Gráfica de un módulo Lush: entrada, proceso y salida
+\newcommand{\flujolush}[3]{\begin{tikzpicture}[node distance=9mm]
+\node[lbox,minimum height=22mm] (e) {\textbf{Entrada}\\#1};
+\node[lbox,minimum height=22mm,right=of e,fill=black!14] (p) {\textbf{Proceso}\\#2};
+\node[lbox,minimum height=22mm,right=of p] (s) {\textbf{Salida}\\#3};
+\draw[lflecha] (e)--(p); \draw[lflecha] (p)--(s);
+\end{tikzpicture}}
 \usepackage{float}
 \usepackage{xcolor}
 \usepackage{array}

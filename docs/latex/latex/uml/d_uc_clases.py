@@ -3,7 +3,7 @@ from ea import Svg, FILL, tw
 
 def casos_de_uso() -> Svg:
     s = Svg(855, 960)
-    s.frame("uc", "Casos de uso — Lush Beauty Smart")
+    s.frame("uc", "Casos de uso: Lush Beauty Smart")
     s.rect(305, 44, 525, 892, fill="#FFFFFF")
     s.text(315, 60, "Lush Beauty Smart", 11, bold=True)
     CX, RX = 440, 115

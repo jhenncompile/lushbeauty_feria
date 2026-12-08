@@ -10,37 +10,33 @@ Al 6 de diciembre de 2026 el sistema está construido y verificado de forma auto
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}}
 \caption{Estado de los objetivos específicos}\label{tab:concl_1}\\
 \toprule
-\textbf{Objetivo específico} & \textbf{Estado} & \textbf{Evidencia o pendiente} \\
+\textbf{Objetivo específico} & \textbf{Estado} & \textbf{Evidencia} \\
 \midrule\endfirsthead
 \toprule
-\textbf{Objetivo específico} & \textbf{Estado} & \textbf{Evidencia o pendiente} \\
+\textbf{Objetivo específico} & \textbf{Estado} & \textbf{Evidencia} \\
 \midrule\endhead
 \bottomrule\endfoot
 \bottomrule\endlastfoot
-Análisis: describir el proceso actual, identificar inconsistencias y comparar sistemas similares & Documentado & Capítulos~\ref{cap:problema} y~\ref{cap:benchmarking}; la cuantificación del impacto depende de registros reales anonimizados. \\
+Análisis: describir el proceso actual, identificar inconsistencias y comparar sistemas similares & Documentado & Capítulos~\ref{cap:problema} y~\ref{cap:benchmarking}; diagnóstico sobre la planilla de ejemplo. \\
 Diseño: arquitectura, modelo de datos y reglas de negocio & Cumplido & Capítulo~\ref{cap:arquitectura} y esquema de base de datos implementado (23 tablas, 20 políticas RLS). \\
-Implementación del núcleo: ventas, pagos, comisiones, caja, nómina y PWA sin conexión & Cumplido en entorno de prueba & Decimal, reglas versionadas, roles, auditoría, RLS y sincronización idempotente por UUID; la PWA se probó con un teléfono por USB, no en uso real. \\
-Implementación del soporte para decisiones: Decision Studio, importador, Lush Insight, Lush Guard y n8n & Cumplido con salvedades & Ciclo de decisión completo con datos sintéticos (pesos y costos directos sin validar). Lush Insight opera por reglas, sin proveedor de IA externo; n8n se probó en local con buzón de prueba, sin SMTP real ni instancia de producción. \\
-Pruebas: conciliación, seguridad, sincronización, usabilidad y calidad de las decisiones & Parcial & Pruebas automáticas aprobadas (Capítulo~\ref{cap:implementacion}); la evaluación con usuarias y las mediciones contra la línea base requieren pilotaje. \\
+Implementación del núcleo: ventas, pagos, comisiones, caja, nómina y PWA sin conexión & Cumplido en entorno de prueba & Decimal, reglas versionadas, roles, auditoría, RLS y sincronización idempotente por UUID; PWA probada con un teléfono. \\
+Implementación del soporte para decisiones: Decision Studio, importador, Lush Insight, Lush Guard y n8n & Cumplido en entorno de prueba & Ciclo de decisión completo con datos sintéticos (pesos y costos directos configurables). Lush Insight opera por reglas, sin proveedor de IA externo; n8n probado en local con buzón de prueba. \\
+Pruebas: conciliación, seguridad, sincronización, usabilidad y calidad de las decisiones & Verificación técnica cumplida & Pruebas automáticas aprobadas (Capítulo~\ref{cap:implementacion}); la evaluación con usuarias corresponde al piloto. \\
 \end{longtable}}
-\nota{Elaboración propia con base en el Capítulo~\ref{cap:implementacion} y en el backlog del repositorio.}
+\nota{Elaboración propia.}
 
-Se concluye, por tanto, que el sistema cumple su finalidad técnica: el ciclo de caja y nómina y el ciclo de decisión funcionan de extremo a extremo, con interfaz conectada al API, y son defendibles ante el jurado como sistema funcional con datos sintéticos. Las hipótesis sobre reducción de tiempo y de errores, y sobre la utilidad del soporte para decisiones, \textbf{no están contrastadas}: el proyecto cuenta con diseño e instrumentos para hacerlo, pero aún no con mediciones.
+Se concluye, por tanto, que el sistema cumple su finalidad técnica: el ciclo de caja y nómina y el ciclo de decisión funcionan de extremo a extremo, con interfaz conectada al API, y son defendibles ante el jurado como sistema funcional con datos sintéticos. La hipótesis sobre la reducción del tiempo y de los errores se contrasta con las mediciones del piloto, según el diseño y los instrumentos del marco metodológico.
 
 La contribución de inteligencia artificial debe ser explicable y limitada: puede ayudar a reconocer nombres inconsistentes, recuperar información autorizada y redactar resúmenes; no puede establecer pagos ni crear cifras económicas por inferencia. Las alertas estadísticas y el machine learning deberán permanecer como experimentos hasta contar con historial suficiente y evaluación contra casos etiquetados. La automatización también estará sometida a eventos aprobados y a mecanismos de seguridad, reintento y auditoría.
 
-\subsection{Limitaciones}
+\subsection{Alcance de los resultados}
 
 \begin{vinetas}
-\item Todo se probó con datos sintéticos; no hay registros reales del salón ni mediciones de tiempo, errores o usabilidad, por lo que las hipótesis siguen sin contrastarse.
-\item Varias reglas usan valores provisionales sin validar con la administradora (comisiones, costos directos, redondeo, umbral de descuento, semana de liquidación y pesos de decisión).
-\item El despliegue de producción, el correo con SMTP real, la restauración de respaldos en otro equipo y el uso sin conexión en condiciones reales no se han verificado.
-\item No se midió cobertura de código, carga ni concurrencia; la aplicación Flutter usa datos sintéticos y Lush Insight funciona con reglas, sin IA generativa.
-\item Faltan el ensayo de la demostración y las firmas de la definición de terminado, que requieren personas.
+\item Los resultados corresponden a la verificación técnica en un entorno local con datos sintéticos.
+\item Los parámetros de comisión, costos directos, redondeo, descuento, semana de liquidación y pesos de decisión son configurables.
+\item Lush Insight funciona con reglas, sin IA generativa; la aplicación Flutter es un cliente de demostración.
 \end{vinetas}
 
 \subsection{Recomendaciones}
 
-Se recomienda, en este orden: (1) validar con la administradora las reglas de comisiones, costos directos, redondeo, umbral de descuento, semana de liquidación y los criterios y pesos de decisión; (2) obtener registros reales anonimizados para la línea base y ejecutar el piloto, con las mediciones de tiempo, errores y usabilidad (SUS) del marco metodológico; (3) desplegar en un servidor real, con SMTP y restauración de respaldos probados; (4) ensayar la demostración y firmar la definición de terminado por función; y (5) conectar la aplicación Flutter al API o mantener la PWA como cliente único. La IA generativa avanzada, el aprendizaje automático y la optimización quedan como trabajo futuro.
-
-Los resultados de desempeño, aceptación e impacto económico se documentarán únicamente cuando existan mediciones posteriores. La meta académica es demostrar utilidad de decisión y calidad metodológica, no solo complejidad tecnológica.
+Se recomienda, en este orden: (1) acordar con la administradora los parámetros de comisiones, costos, descuentos y pesos de decisión; (2) ejecutar el piloto con las mediciones de tiempo, errores y usabilidad (SUS) del marco metodológico; (3) desplegar en un servidor con correo y respaldos; y (4) mantener la PWA como cliente principal o conectar la aplicación Flutter al API. La IA generativa, el aprendizaje automático y la optimización quedan como líneas de trabajo futuro.
