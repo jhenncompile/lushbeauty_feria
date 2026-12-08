@@ -9,7 +9,7 @@ La solución adopta un monolito modular con capas de presentación, aplicación,
 
 \subsubsection{Incorporación de la capa de modelos DSS}
 
-El soporte para decisiones se organiza en paquetes independientes: decision\_scenarios para escenarios y sus parámetros, financial\_models para cálculo de contribución y proyección de caja, criteria\_evaluation para matriz y sensibilidad, recommendations para ensamblar explicaciones y decision\_outcomes para seguimiento. El API permite consultas de resultados, pero impide que el asistente ejecute escrituras financieras. Los servicios DSS consumen datos agregados y snapshots versionados desde PostgreSQL; n8n solo reacciona a decisiones aprobadas.
+El soporte para decisiones se organiza en paquetes independientes: decision\_scenarios para escenarios y sus parámetros, financial\_models para cálculo de contribución y proyección de caja, criteria\_evaluation para matriz y sensibilidad, recommendations para ensamblar explicaciones y decision\_outcomes para seguimiento. El API permite consultas de resultados, pero impide que el asistente ejecute escrituras financieras. Los servicios DSS consumen datos agregados y snapshots versionados desde PostgreSQL; n8n solo recibe tres avisos: cierre de caja aprobado, liquidación aprobada y alerta creada.
 
 
 \vspace{8pt}{\small\setstretch{1.0}
