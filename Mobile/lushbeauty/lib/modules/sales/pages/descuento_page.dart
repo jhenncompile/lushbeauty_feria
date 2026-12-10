@@ -50,8 +50,7 @@ class _DescuentoPageState extends State<DescuentoPage> {
   @override
   Widget build(BuildContext context) {
     final sales = ControllerScope.of<SalesController>(context);
-    final list = sales.service.listPriceCents;
-    final policy = SalePolicy(commissionBps: sales.policy.commissionBps, maxDiscountBps: sales.policy.maxDiscountBps);
+    final list = sales.service?.listPriceCents ?? 0;
     final cents = parseAmountToCents(_amount.text);
     final amountError = cents == null
         ? 'Escriba un importe válido, por ejemplo 8, 8,5 u 8,50.'
@@ -62,9 +61,9 @@ class _DescuentoPageState extends State<DescuentoPage> {
                 : null;
     final reasonError = _reason == null ? 'Elija un motivo.' : null;
     final preview = (cents != null && cents > 0 && cents <= list)
-        ? calculateSale(listCents: list, discountCents: cents, policy: policy)
+        ? calculateSale(listCents: list, discountCents: cents, maxDiscountBps: discountLimitBps)
         : null;
-    final maxPct = formatPercent(policy.maxDiscountBps);
+    final maxPct = formatPercent(discountLimitBps);
 
     void apply() {
       setState(() => _showErrors = true);
@@ -77,7 +76,7 @@ class _DescuentoPageState extends State<DescuentoPage> {
       title: 'Descuento',
       backRoute: Routes.register,
       footer: [
-        LushButton(label: preview?.exceedsLimit == true ? 'Solicitar aprobación' : 'Aplicar descuento', onPressed: apply),
+        LushButton(label: 'Aplicar descuento', onPressed: apply),
         if (sales.discount != null)
           Center(
             child: LushButton(
@@ -95,7 +94,7 @@ class _DescuentoPageState extends State<DescuentoPage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Eyebrow('${sales.service.name} · ${sales.specialist.name}'),
+            Eyebrow('${sales.service?.name ?? ''} · ${sales.specialist?.name ?? ''}'),
             const SizedBox(height: LushSpace.s3),
             LushLine(label: 'Precio de lista', topRule: true, big: true, value: formatBs(list)),
           ],
@@ -143,10 +142,6 @@ class _DescuentoPageState extends State<DescuentoPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 LushLine(label: 'Cobrado', value: formatBs(preview.chargedCents)),
-                LushLine(
-                  label: 'Comisión ${formatPercent(policy.commissionBps)} sobre lista',
-                  value: formatBs(preview.commissionCents),
-                ),
                 const SizedBox(height: LushSpace.s3),
                 Text(
                   preview.exceedsLimit
@@ -158,7 +153,7 @@ class _DescuentoPageState extends State<DescuentoPage> {
             ),
           ),
         Text(
-          'Los descuentos superiores a $maxPct requieren la aprobación de la administradora. Límite ilustrativo.',
+          'Los descuentos superiores a $maxPct requieren la aprobación de la administradora.',
           style: LushText.caption,
         ),
       ],
