@@ -41,5 +41,7 @@ Despliegue (`feat/f14-t9-despliegue`): RED observado; 437 pruebas de backend OK;
 
 Detalles de demo (`feat/f14-t10-detalles-demo`, 2026-12-05): RED observado; `pnpm test` 190, lint y build OK; Ventas y recarga vistas en Brave. La sesión se guarda en `sessionStorage` (solo la pestaña), no en disco. El botón «Simular sin conexión» solo existe en desarrollo (`import.meta.env.DEV`), no en el build de producción. Sin probar: recarga sin conexión en el celular.
 
+**Historial de muestra** (`feat/f14-seed-muestra`, 2026-12-09): `seed_muestra` carga 14 semanas inventadas en un salón aparte. `manage.py test apps.demo`: 13 pruebas OK. Cargado en la base de desarrollo (705 ventas, 233 cierres, 30 liquidaciones, 3 decisiones, 37 alertas); la segunda corrida creó 0. No verificado: las pantallas en el navegador con estos datos.
+
 ## Siguiente paso
 Ensayar el guion, grabar el video, probar el teléfono y firmar el checklist.
