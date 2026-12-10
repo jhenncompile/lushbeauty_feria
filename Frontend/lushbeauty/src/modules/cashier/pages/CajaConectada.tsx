@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { useConnection } from '../../../shared/connection'
 import { ADMIN_TABS, MobileScreen, ROUTES, WebScreen } from '../../../shared/layout'
 import { formatBs, parseAmountToCents, toCents } from '../../../shared/money'
-import { Button, Dialog, Field, Panel } from '../../../shared/ui'
+import { Button, Dialog, Field, Panel, Segmentos } from '../../../shared/ui'
 import { aprobarCierre, CajaError, expectedFor, fechaCierre, isoDay, LABEL, listCierres, postCierre } from '../api/caja'
 import type { CierreApi } from '../api/caja'
 import { HistorialCierres } from '../components/HistorialCierres'
@@ -147,7 +147,9 @@ export function CajaConectada({ token, mobile }: { token: string; mobile?: boole
       {loadError && <p role="alert">No se pudo consultar el esperado del día.</p>}
       {historyError && <p role="alert">No se pudo consultar el historial de cierres.</p>}
       {(loadError || historyError) && <Button variant="link" disabled={blocked} onClick={retry}>Reintentar consulta</Button>}
-      <div className={mobile ? 'stack' : 'cols'}>
+      {(() => {
+        const conteo = (
+          <>
         {ready && (
           <form className="stack" onSubmit={requestSave} aria-labelledby="conteo-caja">
             <h2 className="t-headline" id="conteo-caja">Conteo del día</h2>
@@ -178,9 +180,21 @@ export function CajaConectada({ token, mobile }: { token: string; mobile?: boole
             {toRegister.length > 0 && <Button type="submit" disabled={blocked}>Guardar conteo</Button>}
           </form>
         )}
+          </>
+        )
+        const cierres = (
+          <>
         {history && <HistorialCierres rows={history} day={day} disabled={blocked}
           onApprove={(row) => setConfirmation({ kind: 'approve', row })} />}
-      </div>
+          </>
+        )
+        return mobile
+          ? <Segmentos label="Secciones de caja" items={[
+              { id: 'conteo', label: 'Conteo', content: conteo },
+              { id: 'historial', label: 'Historial', content: cierres },
+            ]} />
+          : <div className="cols">{conteo}{cierres}</div>
+      })()}
       <Dialog open={Boolean(confirmation)} onClose={() => setConfirmation(undefined)}
         title={confirmation?.kind === 'approve' ? `¿Aprobar el cierre de ${LABEL[confirmation.row.metodo]}?` : '¿Guardar el conteo?'}
         actions={

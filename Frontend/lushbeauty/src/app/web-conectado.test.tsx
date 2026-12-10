@@ -40,6 +40,7 @@ describe('web de la administradora con sesión', () => {
     vi.stubGlobal('fetch', vi.fn((url: string) => json(url.endsWith('/servicios/')
       ? [{ id: 's1', nombre: 'Alisado de prueba', categoria: 'Cabello', precio_lista: '321.50', activo: true }] : [])))
     renderApp('/web/catalogo', ADMIN)
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Servicios' }))
     const lista = await screen.findByRole('region', { name: 'Servicios' })
     expect(await within(lista).findByText('Alisado de prueba')).toBeInTheDocument()
     expect(within(lista).getByText('Bs 321,50')).toBeInTheDocument()

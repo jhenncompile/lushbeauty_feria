@@ -121,12 +121,17 @@ export function NominaConectada({ token, mobile, initialId }: { token: string; m
       {rows !== null && (
         <div className={mobile ? 'stack' : 'cols cols--12'}>
           <div className="stack">
-            {!catalogError && <GenerarNomina opciones={people} disabled={disabled || !people.some((p) => p.activo)}
-              onGenerate={(body) => void run(async () => { accept(await api.generar(token, body)) })} />}
+            {!catalogError && (
+              <details>
+                <summary>Generar un borrador</summary>
+                <GenerarNomina opciones={people} disabled={disabled || !people.some((p) => p.activo)}
+                  onGenerate={(body) => void run(async () => { accept(await api.generar(token, body)) })} />
+              </details>
+            )}
             <section className="stack" aria-labelledby="historial-nomina">
               <h2 className="t-headline" id="historial-nomina">Historial</h2>
               {!rows.length && <p>Aún no hay liquidaciones registradas.</p>}
-              <div className="lista lista--corta">
+              <div className="lista">
               {rows.map((row) => (
                 <div className="line" key={row.id}>
                   <Button variant="link" disabled={disabled} onClick={() => void run(async () => {
@@ -137,10 +142,13 @@ export function NominaConectada({ token, mobile, initialId }: { token: string; m
               ))}
               </div>
             </section>
-            <InstrumentacionNomina seleccion={item} />
+            <details>
+              <summary>Medición del piloto</summary>
+              <InstrumentacionNomina seleccion={item} />
+            </details>
           </div>
           {item && (
-            <Panel>
+            <Panel className="lista">
               <div className="row row--between">
                 <h2 className="t-headline">{personName(item.especialista_id)}</h2>
                 <Tag tone={item.estado === 'BORRADOR' ? undefined : 'ok'}>{ESTADOS[item.estado]}</Tag>

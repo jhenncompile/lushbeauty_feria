@@ -20,6 +20,7 @@ it('muestra el historial de costos de un servicio y registra uno nuevo con su fu
   })
   vi.stubGlobal('fetch', fetch)
   renderApp('/web/catalogo', ADMIN)
+  await user.click(await screen.findByRole('button', { name: 'Costos' }))
   const seccion = await screen.findByRole('region', { name: 'Costos de materiales' })
   await within(seccion).findByRole('option', { name: 'Pedicura' })
   await user.selectOptions(within(seccion).getByLabelText('Servicio'), 's1')

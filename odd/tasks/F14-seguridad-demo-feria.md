@@ -45,5 +45,7 @@ Detalles de demo (`feat/f14-t10-detalles-demo`, 2026-12-05): RED observado; `pnp
 
 **Pantallas sin tanto desplazamiento** (`fix/f14-pantallas-en-viewport`, 2026-12-09): listas y tablas largas se desplazan dentro de su caja, panel, caja y catálogo reacomodados y alertas en fichas en celular. `pnpm test` 190 OK, `lint` y `build` sin errores. Medido con Chromium (1366×650, 1920×960 y 390×780) sobre el salón de muestra: ventas pasó de 89,6 a 1,9 alturas de pantalla; ninguna pantalla medida supera 2,3. No verificado: teléfono físico, lector de pantalla ni revisión por otra persona.
 
+**Segunda pasada** (`fix/f14-pantallas-sin-scroll`, 2026-12-09): secciones en ajustes, catálogo, caja (celular) y el detalle de decisiones; ventas con detalle al lado; total y guardar fijos al registrar. `pnpm test` 190 OK (6 pruebas actualizadas para abrir la sección). En 1366×650 las pantallas web medidas quedan entre 1,0 y 1,3 alturas; en celular, registrar sigue en 2,0 con el botón fijo.
+
 ## Siguiente paso
 Ensayar el guion, grabar el video, probar el teléfono y firmar el checklist.

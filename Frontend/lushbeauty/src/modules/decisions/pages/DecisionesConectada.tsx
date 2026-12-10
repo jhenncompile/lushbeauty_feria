@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useConnection } from '../../../shared/connection'
 import { ADMIN_TABS, MobileScreen, ROUTES, WebScreen } from '../../../shared/layout'
-import { Button, Tag } from '../../../shared/ui'
+import { Button, Segmentos, Tag } from '../../../shared/ui'
 import * as api from '../api/decisiones'
 import type { Bitacora, Decision, Demanda, Matriz, Pesos, Recomendacion, Resumen, Servicio } from '../api/decisiones'
 import { Cierre } from '../components/Cierre'
@@ -114,6 +114,7 @@ export function DecisionesConectada({ token, mobile }: { token: string; mobile?:
         </>
       )}
       {lista === null && !loadError && <p role="status">Cargando decisiones…</p>}
+      <div className="stack stack--lg">
       {lista && (
         <section className="stack" aria-labelledby="lista-decisiones">
           <div className="row row--between">
@@ -144,11 +145,15 @@ export function DecisionesConectada({ token, mobile }: { token: string; mobile?:
         <>
           <h2 className={mobile ? 't-headline' : 'display-lg'}>{detalle.decision.titulo}</h2>
           <p className="t-body muted">{detalle.decision.supuestos}</p>
+          <Segmentos key={id} label="Pasos de la decisión" items={[
+            { id: 'escenarios', label: 'Escenarios', content: (
           <Escenarios key={`e-${key}`} decision={detalle.decision} referencia={detalle.referencia} disabled={disabled}
             onReference={(referencia) => void run(() => mostrar(id, referencia))}
             onSave={(body, escenario) => void escribir(id, () => (escenario
               ? api.editarEscenario(token, id, escenario, body)
               : api.agregarEscenario(token, id, body)), 'Escenario guardado.')} />
+            ) },
+            { id: 'matriz', label: 'Matriz', content: (
           <MatrizDecision key={`m-${key}`} decision={detalle.decision} matriz={detalle.matriz} propuesta={propuesta}
             demanda={demanda} disabled={disabled}
             onWeights={(pesos, normalizar) => void run(async () => {
@@ -167,6 +172,8 @@ export function DecisionesConectada({ token, mobile }: { token: string; mobile?:
             onDemand={(escenario, desde, hasta) => void run(async () => {
               setDemanda(await api.demanda(token, id, escenario, desde, hasta))
             })} />
+            ) },
+            { id: 'recomendacion', label: 'Recomendación', content: (
           <Cierre key={`c-${key}`} decision={detalle.decision} matriz={detalle.matriz} recomendacion={detalle.recomendacion}
             registrada={registro?.decisiones.find((d) => d.id === id)} disabled={disabled}
             onRecommend={() => void escribir(id, () => api.recomendar(token, id), 'Recomendación generada.')}
@@ -175,6 +182,8 @@ export function DecisionesConectada({ token, mobile }: { token: string; mobile?:
               else if (accion.tipo === 'rechazar') void escribir(id, () => api.rechazar(token, id, accion.motivo), 'Decisión rechazada.')
               else void escribir(id, () => api.seguimiento(token, id, accion.body), 'Resultado registrado.')
             }} />
+            ) },
+          ]} />
         </>
       )}
       {!!registro?.decisiones.length && (
@@ -214,6 +223,7 @@ export function DecisionesConectada({ token, mobile }: { token: string; mobile?:
           </div>
         </section>
       )}
+      </div>
     </>
   )
   return mobile

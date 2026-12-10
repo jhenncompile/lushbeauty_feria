@@ -146,7 +146,7 @@ export function PoliticasComision({ token }: { token: string }) {
             <h3 className="t-headline" id="nueva-regla">Nueva versión</h3>
             <p className="t-caption">Una regla por especialista tiene prioridad sobre la general. Las ventas registradas conservan su comisión.</p>
             <fieldset className="stack" disabled={loading || saving} style={{ border: 0, margin: 0, padding: 0, minInlineSize: 0 }}>
-              <div className="cols">
+              <div className="grid grid--conteo">
                 <label className="lb-field">
                   <span className="lb-field__label">Ámbito</span>
                   <select name="especialista_id" className="sel" defaultValue="">

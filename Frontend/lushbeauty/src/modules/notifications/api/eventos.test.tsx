@@ -25,6 +25,7 @@ it('muestra los envíos fallidos reales y permite reintentarlos', async () => {
   })
   vi.stubGlobal('fetch', fetch)
   renderApp('/web/ajustes', ADMIN)
+  await user.click(await screen.findByRole('button', { name: 'Avisos' }))
   const seccion = await screen.findByRole('region', { name: 'Avisos con n8n' })
   expect(await within(seccion).findByText('Liquidación aprobada')).toBeInTheDocument()
   expect(within(seccion).getByText('Falló')).toBeInTheDocument()
@@ -37,6 +38,7 @@ it('muestra los envíos fallidos reales y permite reintentarlos', async () => {
 it('sin avisos lo dice y no muestra los ejemplos', async () => {
   vi.stubGlobal('fetch', vi.fn(() => json([])))
   renderApp('/web/ajustes', ADMIN)
+  await userEvent.setup().click(await screen.findByRole('button', { name: 'Avisos' }))
   expect(await screen.findByText('Todavía no hay avisos.')).toBeInTheDocument()
   expect(screen.queryByText(/Katherine sigue sin correo|aviso a Katherine/)).not.toBeInTheDocument()
 })
