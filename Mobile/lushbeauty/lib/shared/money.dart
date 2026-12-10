@@ -30,3 +30,13 @@ int? parseAmountToCents(String input) {
   final fraction = (match.group(2) ?? '').padRight(2, '0');
   return whole * 100 + int.parse(fraction);
 }
+
+/// «-112.00» del API → centavos.
+int centsFromApi(String value) {
+  final negative = value.startsWith('-');
+  final cents = parseAmountToCents(negative ? value.substring(1) : value) ?? 0;
+  return negative ? -cents : cents;
+}
+
+/// Centavos (no negativos) → «112.00» para el API.
+String centsToApi(int cents) => '${cents ~/ 100}.${(cents % 100).toString().padLeft(2, '0')}';
