@@ -1,26 +1,25 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lushbeauty/modules/cashier/domain/reconcile.dart';
-
-const _expected = [('Efectivo', 41200), ('QR', 20000), ('Transferencia', 8000)];
+import 'package:lushbeauty/shared/dates.dart';
+import 'package:lushbeauty/shared/money.dart';
 
 void main() {
-  test('contado 402 contra 412 esperado: falta Bs 10 y total declarado 682', () {
-    final r = reconcile(_expected, 40200);
-    expect(r.cashDiffCents, -1000);
-    expect(r.expectedTotalCents, 69200);
-    expect(r.declaredTotalCents, 68200);
-    expect(r.cashStatus, CashStatus.falta);
-  });
-
-  test('cuadra y sobra', () {
-    expect(reconcile(_expected, 41200).cashStatus, CashStatus.conciliado);
-    final over = reconcile(_expected, 41700);
-    expect(over.cashStatus, CashStatus.sobra);
-    expect(over.cashDiffCents, 500);
-  });
-
-  test('solo hay justificación obligatoria cuando hay diferencia', () {
+  test('estado de la diferencia y justificación obligatoria', () {
+    expect(cashStatus(0), CashStatus.conciliado);
+    expect(cashStatus(-1000), CashStatus.falta);
+    expect(cashStatus(500), CashStatus.sobra);
     expect(requiresJustification(0), isFalse);
     expect(requiresJustification(-1), isTrue);
+  });
+
+  test('importes del API de ida y vuelta', () {
+    expect(centsFromApi('112.00'), 11200);
+    expect(centsFromApi('-10.50'), -1050);
+    expect(centsToApi(805), '8.05');
+  });
+
+  test('el día es el de Bolivia, no el de UTC', () {
+    expect(apiDay(DateTime.utc(2026, 12, 10, 2)), '2026-12-09');
+    expect(showDay('2026-12-09'), '09/12/2026');
   });
 }

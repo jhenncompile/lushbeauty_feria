@@ -1,24 +1,18 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
-import 'modules/identity/identity.dart';
+import 'shared/api/api_client.dart';
+import 'shared/store.dart';
 
-/// Para demos y capturas: `--dart-define=LUSH_DEMO_ROLE=administradora|especialista`
-/// salta el ingreso con un usuario sintético. Sin el valor, la app arranca en el ingreso.
-const _demoRole = String.fromEnvironment('LUSH_DEMO_ROLE');
+/// Por USB: `adb reverse tcp:8010 tcp:8010` hace que 127.0.0.1 del teléfono sea la laptop.
+const _apiUrl = String.fromEnvironment('LUSH_API', defaultValue: 'http://127.0.0.1:8010');
 
 void main() {
-  final session = switch (_demoRole) {
-    'administradora' => const Session('marisol', Role.administradora),
-    'especialista' => const Session('paty', Role.especialista),
-    _ => null,
-  };
-  runApp(
-    LushApp(
-      initialSession: session,
-      // El conmutador de conexión simulada solo aparece en modo debug.
-      showDevToggle: kDebugMode,
-    ),
-  );
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(LushApp(
+    api: ApiClient(baseUrl: _apiUrl),
+    store: PrefsStore(),
+    secureStore: SecureStore(),
+    retryEvery: const Duration(seconds: 10),
+  ));
 }
