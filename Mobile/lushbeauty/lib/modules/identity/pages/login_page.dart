@@ -15,25 +15,38 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final _user = TextEditingController();
-  final _pin = TextEditingController();
+  final _password = TextEditingController();
   String? _userError;
-  String? _pinError;
+  String? _passwordError;
+  String? _formError;
+  bool _busy = false;
 
   @override
   void dispose() {
     _user.dispose();
-    _pin.dispose();
+    _password.dispose();
     super.dispose();
   }
 
-  void _enter(Role role) {
+  Future<void> _enter() async {
     setState(() {
       _userError = _user.text.trim().isEmpty ? 'Ingrese su usuario.' : null;
-      _pinError = _pin.text.isEmpty ? 'Ingrese su PIN.' : null;
+      _passwordError = _password.text.isEmpty ? 'Ingrese su contraseña.' : null;
+      _formError = null;
     });
-    if (_userError != null || _pinError != null) return;
-    ControllerScope.of<SessionController>(context).signIn(Session(_user.text.trim(), role));
-    Navigator.of(context).pushReplacementNamed(homeRouteFor(role));
+    if (_userError != null || _passwordError != null) return;
+    setState(() => _busy = true);
+    final session = ControllerScope.read<SessionController>(context);
+    final error = await session.signIn(_user.text.trim(), _password.text);
+    if (!mounted) return;
+    if (error != null) {
+      setState(() {
+        _busy = false;
+        _formError = error;
+      });
+      return;
+    }
+    Navigator.of(context).pushReplacementNamed(homeRouteFor(session.session!.role));
   }
 
   @override
@@ -49,54 +62,31 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   Container(
                     color: LushColors.inverse,
-                    padding: const EdgeInsets.symmetric(vertical: LushSpace.s7 * 1.5, horizontal: LushSpace.s5),
+                    padding: const EdgeInsets.symmetric(vertical: LushSpace.s7, horizontal: LushSpace.s5),
                     child: Column(
                       children: [
                         Text('LUSH BEAUTY', style: jost(28, 400, letterSpacing: 4.5, color: LushColors.inkInverse)),
-                        const SizedBox(height: LushSpace.s5),
+                        const SizedBox(height: LushSpace.s3),
                         Text('SALÓN DE BELLEZA', style: LushText.eyebrow.copyWith(color: LushColors.inkInverse)),
-                        const SizedBox(height: LushSpace.s5),
-                        Text(
-                          'El arte del detalle, con las cuentas claras.',
-                          style: LushText.caption.copyWith(color: LushColors.inkInverse),
-                        ),
                       ],
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: LushSpace.s5, vertical: LushSpace.s6),
+                    padding: const EdgeInsets.all(LushSpace.s5),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text('LUSH BEAUTY SMART', style: LushText.eyebrow),
-                        const SizedBox(height: LushSpace.s2),
                         Semantics(header: true, child: Text('Ingresar', style: LushText.headline)),
                         const SizedBox(height: LushSpace.s5),
-                        LushField(label: 'Usuario', controller: _user, hint: 'Su correo o nombre de usuario.', error: _userError),
+                        LushField(label: 'Usuario', controller: _user, hint: 'Su correo.', error: _userError, keyboardType: TextInputType.emailAddress),
                         const SizedBox(height: LushSpace.s5),
-                        LushField(
-                          label: 'PIN',
-                          controller: _pin,
-                          obscureText: true,
-                          keyboardType: TextInputType.number,
-                          hint: '6 dígitos.',
-                          error: _pinError,
-                        ),
+                        LushField(label: 'Contraseña', controller: _password, obscureText: true, error: _passwordError),
                         const SizedBox(height: LushSpace.s5),
-                        LushButton(label: 'Ingresar', onPressed: () => _enter(Role.administradora)),
-                        const SizedBox(height: LushSpace.s3),
-                        Center(
-                          child: LushButton(
-                            label: 'Ingresar como especialista',
-                            variant: LushButtonVariant.link,
-                            onPressed: () => _enter(Role.especialista),
-                          ),
-                        ),
-                        const SizedBox(height: LushSpace.s5),
-                        Text(
-                          'Si ingresa como especialista, solo verá sus propios servicios y su liquidación. Pantalla con datos ilustrativos: aún no hay conexión con el servidor.',
-                          style: LushText.caption,
-                        ),
+                        if (_formError != null) ...[
+                          Text('Error: $_formError', style: LushText.captionRouge),
+                          const SizedBox(height: LushSpace.s3),
+                        ],
+                        LushButton(label: _busy ? 'Ingresando…' : 'Ingresar', onPressed: _busy ? null : _enter),
                       ],
                     ),
                   ),
