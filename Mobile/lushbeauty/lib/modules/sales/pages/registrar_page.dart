@@ -6,6 +6,7 @@ import '../../../shared/state/controller_scope.dart';
 import '../../../shared/theme/tokens.dart';
 import '../../../shared/ui/lush_button.dart';
 import '../../../shared/ui/lush_choice.dart';
+import '../../../shared/ui/lush_field.dart';
 import '../../../shared/ui/lush_parts.dart';
 import '../../../shared/ui/lush_screen.dart';
 import '../../catalog/catalog.dart';
@@ -129,6 +130,31 @@ class _RegistrarPageState extends State<RegistrarPage> {
             ]),
           ],
         ),
+        if (sales.catalog.clients.isNotEmpty)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (sales.client != null) Text('Clienta: ${sales.client!.name}', style: LushText.body),
+              Wrap(
+                spacing: LushSpace.s4,
+                children: [
+                  LushButton(
+                    label: sales.client == null ? 'Agregar clienta (opcional)' : 'Cambiar clienta',
+                    variant: LushButtonVariant.link,
+                    block: false,
+                    onPressed: () => showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      shape: const RoundedRectangleBorder(),
+                      builder: (_) => _ClientSheet(clients: sales.catalog.clients, onPick: sales.pickClient),
+                    ),
+                  ),
+                  if (sales.client != null)
+                    LushButton(label: 'Quitar', variant: LushButtonVariant.link, block: false, onPressed: () => sales.pickClient(null)),
+                ],
+              ),
+            ],
+          ),
         if (r != null)
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,6 +173,63 @@ class _RegistrarPageState extends State<RegistrarPage> {
             ],
           ),
       ],
+    );
+  }
+}
+
+class _ClientSheet extends StatefulWidget {
+  const _ClientSheet({required this.clients, required this.onPick});
+  final List<Client> clients;
+  final ValueChanged<String> onPick;
+
+  @override
+  State<_ClientSheet> createState() => _ClientSheetState();
+}
+
+class _ClientSheetState extends State<_ClientSheet> {
+  final _query = TextEditingController();
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _query.text.trim().toLowerCase();
+    final matches = widget.clients.where((c) => c.name.toLowerCase().contains(query)).toList();
+    return Padding(
+      // Deja el buscador por encima del teclado.
+      padding: EdgeInsets.fromLTRB(LushSpace.s5, LushSpace.s5, LushSpace.s5, MediaQuery.viewInsetsOf(context).bottom),
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.5,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            LushField(label: 'Buscar clienta', controller: _query, onChanged: (_) => setState(() {})),
+            Expanded(
+              child: matches.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: LushSpace.s4),
+                      child: Text('No hay coincidencias. Las clientas nuevas se cargan desde la web.', style: LushText.caption),
+                    )
+                  : ListView(
+                      children: [
+                        for (final c in matches)
+                          LushLine(
+                            label: c.name,
+                            onTap: () {
+                              widget.onPick(c.id);
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                      ],
+                    ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

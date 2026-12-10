@@ -70,6 +70,7 @@ class SalesController extends ChangeNotifier {
 
   String? _serviceId;
   String? _specialistId;
+  String? _clientId;
   String? method;
   Discount? discount;
   SavedSale? saved;
@@ -79,6 +80,8 @@ class SalesController extends ChangeNotifier {
       catalog.services.where((s) => s.id == _serviceId).firstOrNull ?? catalog.services.firstOrNull;
   Specialist? get specialist =>
       catalog.specialists.where((s) => s.id == _specialistId).firstOrNull ?? catalog.specialists.firstOrNull;
+
+  Client? get client => catalog.clients.where((c) => c.id == _clientId).firstOrNull;
 
   SaleResult? get result => service == null
       ? null
@@ -99,6 +102,11 @@ class SalesController extends ChangeNotifier {
 
   void pickSpecialist(String id) {
     _specialistId = id;
+    notifyListeners();
+  }
+
+  void pickClient(String? id) {
+    _clientId = id;
     notifyListeners();
   }
 
@@ -135,6 +143,7 @@ class SalesController extends ChangeNotifier {
         'uuid_cliente': id,
         // El API solo anota los rechazos de envíos diferidos con este origen.
         'origen': 'PWA_OFFLINE',
+        'cliente_id': ?client?.id,
         'fecha_servicio': now.toUtc().toIso8601String(),
         'lineas': [
           {
@@ -164,6 +173,7 @@ class SalesController extends ChangeNotifier {
     method = null;
     discount = null;
     _serviceId = null;
+    _clientId = null;
     saving = false;
     notifyListeners();
     offline.flush();

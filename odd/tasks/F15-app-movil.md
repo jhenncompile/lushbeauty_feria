@@ -10,13 +10,17 @@
 - [x] T5 Hoy según `caja/resumen`
 - [x] T6 Mi liquidación
 - [x] T7 Cierre de caja con los 4 métodos y aprobación
+- [x] T9 Clienta opcional al registrar (decidido el 2026-12-09)
 - [ ] T8 Prueba en un teléfono real (modo avión, cerrar la app, reconectar: una sola venta)
 
 ## Fuera de alcance
-iOS, nómina de administradora, decisiones, PDF del comprobante y selector de clienta.
+iOS, nómina de administradora, decisiones, PDF del comprobante, alta de clientas y aprobación remota de descuentos.
+
+## Decisiones (2026-12-09)
+Clienta opcional; descuentos sobre 10 % los registra la administradora; en la feria, cable USB.
 
 ## Evidencia
-`flutter analyze` sin avisos y `flutter test` 22/22 con un servidor falso. Contra el API real con el salón de muestra: ingreso, venta con tarjeta confirmada (comisión devuelta por el servidor), liquidaciones y resumen de caja. Las pruebas se escribieron después del código, no antes.
+`flutter analyze` sin avisos y `flutter test` 23/23 con un servidor falso. Contra el API real con el salón de muestra: ingreso, venta con tarjeta confirmada (comisión devuelta por el servidor), liquidaciones y resumen de caja. Las pruebas se escribieron después del código, no antes.
 
 ## Siguiente paso
 `./scripts/instalar_app.sh` con el teléfono conectado y hacer T8.
