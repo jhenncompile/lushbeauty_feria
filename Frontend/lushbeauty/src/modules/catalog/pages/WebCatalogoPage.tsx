@@ -25,8 +25,8 @@ export function WebCatalogoPage() {
       </div>
       {token ? (
         <Segmentos key={token} label="Secciones del catálogo" items={[
-          { id: 'comisiones', label: 'Comisiones', content: <PoliticasComision token={token} /> },
-          { id: 'costos', label: 'Costos', content: <CostosMateriales token={token} /> },
+          { id: 'comisiones', label: 'Comisiones', content: <div className="lista"><PoliticasComision token={token} /></div> },
+          { id: 'costos', label: 'Costos', content: <div className="lista"><CostosMateriales token={token} /></div> },
           { id: 'servicios', label: 'Servicios', content: <ServiciosReales token={token} /> },
         ]} />
       ) : (

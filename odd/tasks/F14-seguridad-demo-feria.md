@@ -47,5 +47,7 @@ Detalles de demo (`feat/f14-t10-detalles-demo`, 2026-12-05): RED observado; `pnp
 
 **Segunda pasada** (`fix/f14-pantallas-sin-scroll`, 2026-12-09): secciones en ajustes, catálogo, caja (celular) y el detalle de decisiones; ventas con detalle al lado; total y guardar fijos al registrar. `pnpm test` 190 OK (6 pruebas actualizadas para abrir la sección). En 1366×650 las pantallas web medidas quedan entre 1,0 y 1,3 alturas; en celular, registrar sigue en 2,0 con el botón fijo.
 
+**Tercera pasada** (`fix/f14-alto-segun-ventana`, 2026-12-09): las listas y tablas miden el espacio real de la ventana (`useAltoDisponible`). Web de escritorio sin bajar la página en 1920×960, 1536×730 y 1366×650; en 1280×600 Decisiones excede 23 px. `pnpm test` 190 OK. El celular sigue desplazándose.
+
 ## Siguiente paso
 Ensayar el guion, grabar el video, probar el teléfono y firmar el checklist.

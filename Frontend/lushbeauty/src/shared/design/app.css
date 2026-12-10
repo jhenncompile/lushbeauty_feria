@@ -165,7 +165,7 @@ section[aria-label="Servicios"] > .lista { --reserva: 220px; }
 .grid--conteo { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-4); }
 .grid--stats { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
 /* Pantallas de portátil: menos aire vertical */
-@media (max-height: 820px) {
+@media (max-height: 1000px) {
   .web .web__main { padding-block: var(--space-5); gap: var(--space-5); }
   .web .web__main .display-lg { font-size: 34px; }
   .web .tbl--web td { padding-block: var(--space-3); }
@@ -191,7 +191,7 @@ section[aria-label="Servicios"] > .lista { --reserva: 220px; }
 .rejilla-servicios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); column-gap: var(--space-7); }
 /* Total y botón de guardar siempre a la vista */
 .registro-pie { position: sticky; bottom: 0; background: var(--surface); padding-block: var(--space-3); border-top: var(--rule) solid var(--ink); }
-@media (max-height: 820px) {
+@media (max-height: 1000px) {
   .web .web__main { gap: var(--space-4); padding-block: var(--space-4); }
   .web .web__main .stack--lg { gap: var(--space-4); }
   .web .web__main .eyebrow + .display-lg + .t-body { display: none; }
@@ -202,4 +202,5 @@ section[aria-label="Servicios"] > .lista { --reserva: 220px; }
   .web .web__main .scroll, .web .web__main .lista { --reserva: 360px; }
   .web .web__main .cols--ventas > .scroll, .web .web__main .cols--ventas > aside { --reserva: 270px; }
   .web .web__main .panel { padding: var(--space-4); }
+  .web .web__main .lista .line { padding-block: var(--space-2); }
 }
