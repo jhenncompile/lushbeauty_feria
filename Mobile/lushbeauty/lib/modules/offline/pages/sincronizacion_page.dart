@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/dates.dart';
 import '../../../shared/money.dart';
 import '../../../shared/routes.dart';
 import '../../../shared/state/controller_scope.dart';
@@ -20,6 +21,16 @@ class SincronizacionPage extends StatefulWidget {
 class _SincronizacionPageState extends State<SincronizacionPage> {
   String? _message;
 
+  Future<void> _retry(OfflineController offline) async {
+    await offline.flush();
+    if (!mounted) return;
+    setState(() => _message = !offline.online
+        ? 'Sigue sin conexión. Sus registros están a salvo en este teléfono.'
+        : offline.pending == 0
+            ? 'Registros enviados.'
+            : 'No se pudo enviar todo. Si la sesión venció, vuelva a ingresar.');
+  }
+
   @override
   Widget build(BuildContext context) {
     final offline = ControllerScope.of<OfflineController>(context);
@@ -29,16 +40,7 @@ class _SincronizacionPageState extends State<SincronizacionPage> {
       title: 'Sincronización',
       backRoute: back,
       footer: [
-        LushButton(
-          label: 'Reintentar envío',
-          onPressed: offline.pending == 0
-              ? null
-              : () => setState(() {
-                    _message = offline.retry() == RetryResult.offline
-                        ? 'Sigue sin conexión. Sus registros están a salvo en este teléfono.'
-                        : 'Registros enviados.';
-                  }),
-        ),
+        LushButton(label: 'Reintentar envío', onPressed: offline.pending == 0 ? null : () => _retry(offline)),
         if (_message != null) Text(_message!, style: LushText.caption, textAlign: TextAlign.center),
       ],
       children: [
@@ -72,14 +74,14 @@ class _SincronizacionPageState extends State<SincronizacionPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(item.label, style: LushText.body),
-                            Text(item.timeLabel, style: LushText.caption),
+                            Text(showTime(item.createdAt), style: LushText.caption),
                             if (item.error != null) Text('Error: ${item.error}', style: LushText.captionRouge),
                             if (item.status == QueueStatus.revision)
                               LushButton(
-                                label: 'Confirmar importe de ${formatBs(item.amountCents)}',
+                                label: 'Reenviar ${formatBs(item.amountCents)}',
                                 variant: LushButtonVariant.link,
                                 block: false,
-                                onPressed: () => offline.confirmReview(item.id),
+                                onPressed: () => offline.resend(item.id),
                               ),
                           ],
                         ),

@@ -1,6 +1,5 @@
 # offline (Flutter)
 
-**Responsabilidad:** cola de envío y estado de conexión; pantalla «Sincronización».
-**Contrato público (`offline.dart`):** `OfflineController`, `QueueItem`, `QueueStatus`, `sampleQueue`, `SincronizacionPage`.
-**Reglas:** mismo id no se encola dos veces; sin conexión queda «pendiente», con conexión «confirmada»; un registro en revisión espera la confirmación del importe.
-**Estado:** simulación en memoria; falta persistencia local, sincronizador real y detección de red real (F05).
+**Responsabilidad:** cola persistente por usuaria y pantalla «Sincronización».
+**Contrato público (`offline.dart`):** `OfflineController`, `QueueItem`, `QueueStatus`, `SincronizacionPage`.
+**Reglas:** se guarda antes de enviar; sin red, 401 o 5xx queda «pendiente»; un rechazo queda en «revisión» con su motivo.
