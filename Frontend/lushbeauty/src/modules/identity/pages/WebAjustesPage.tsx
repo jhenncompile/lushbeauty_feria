@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ROUTES, WebScreen } from '../../../shared/layout'
-import { Button } from '../../../shared/ui'
+import { Button, Segmentos } from '../../../shared/ui'
 import { AutomationsSection } from '../../notifications'
 import { UsuariasConectadas } from '../components/UsuariasConectadas'
 import { UsuariasTabla } from '../components/UsuariasTabla'
@@ -17,6 +17,8 @@ export function WebAjustesPage() {
           <h1 className="display-lg">Ajustes</h1>
         </div>
 
+        <Segmentos label="Secciones de ajustes" items={[
+          { id: 'usuarias', label: 'Usuarias', content: (
         <section className="stack--lg stack" aria-label="Usuarias y roles">
           <div className="row row--between">
             <div className="stack" style={{ gap: 'var(--space-2)' }}>
@@ -27,9 +29,9 @@ export function WebAjustesPage() {
           </div>
           {token ? <UsuariasConectadas key={token} token={token} /> : <UsuariasTabla users={USERS} />}
         </section>
-
-        <AutomationsSection token={token} />
-
+          ) },
+          { id: 'avisos', label: 'Avisos', content: <AutomationsSection token={token} /> },
+          { id: 'seguridad', label: 'Seguridad', content: (
         <section className="stack--lg stack" aria-label="Seguridad y datos">
           <div className="stack" style={{ gap: 'var(--space-2)' }}>
             <p className="eyebrow">Seguridad y datos</p>
@@ -54,6 +56,8 @@ export function WebAjustesPage() {
             )}
           </div>
         </section>
+          ) },
+        ]} />
       </div>
     </WebScreen>
   )

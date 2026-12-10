@@ -1,6 +1,6 @@
 import { formatBs } from '../../../shared/money'
 import { ROUTES, WebScreen } from '../../../shared/layout'
-import { Button, Panel, ServiceRow, Tag } from '../../../shared/ui'
+import { Button, Panel, Segmentos, ServiceRow, Tag } from '../../../shared/ui'
 import { PoliticasComision } from '../../commissions'
 import { useSession } from '../../identity'
 import { CostosMateriales } from '../components/CostosMateriales'
@@ -23,12 +23,13 @@ export function WebCatalogoPage() {
         <p className="eyebrow">Configuración del salón</p>
         <h1 className="display-lg">Catálogo y reglas</h1>
       </div>
-      <div className={token ? 'cols cols--21' : 'stack'}>
-      <div className="stack stack--lg">
-      {token && <PoliticasComision key={token} token={token} />}
-      {token && <CostosMateriales key={`costos-${token}`} token={token} />}
-      </div>
-      {token ? <ServiciosReales key={`servicios-${token}`} token={token} /> : (
+      {token ? (
+        <Segmentos key={token} label="Secciones del catálogo" items={[
+          { id: 'comisiones', label: 'Comisiones', content: <PoliticasComision token={token} /> },
+          { id: 'costos', label: 'Costos', content: <CostosMateriales token={token} /> },
+          { id: 'servicios', label: 'Servicios', content: <ServiciosReales token={token} /> },
+        ]} />
+      ) : (
         <div className="cols cols--21">
           <section aria-label="Servicios">
             <div style={{ borderTop: '1px solid var(--ink)' }}>
@@ -83,7 +84,6 @@ export function WebCatalogoPage() {
           </aside>
         </div>
       )}
-      </div>
     </WebScreen>
   )
 }

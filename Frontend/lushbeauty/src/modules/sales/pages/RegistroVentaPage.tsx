@@ -259,12 +259,15 @@ function SaleForm({ catalog, token, own }: { catalog: Catalogo; token?: string; 
           </div>
           {split && <p className="t-caption">Pagos ingresados {formatBs(paid)}. La suma debe igualar el total de la venta.</p>}
         </fieldset>
+        <div className="registro-pie stack">
+        <p className="t-label num" aria-hidden="true">{validLines ? formatBs(total) : '—'}</p>
         {!validLines && <p className="t-caption">Revise las cantidades, el motivo del descuento y el método de la propina.</p>}
         {!online && <p role="status">{offline.durable ? 'La venta se guardará en este dispositivo.' : 'Conéctese a internet para enviar la venta.'}</p>}
         {error && <p role="alert" className="rouge">{error}</p>}
         <Button type="submit" block={own} disabled={(!offline.durable && !online) || saving || (!pending && (!validLines || !balanced))}>
           {saving ? 'Enviando…' : pending ? 'Reintentar envío' : own ? 'Guardar servicio' : 'Guardar venta'}
         </Button>
+        </div>
       </div>
     </form>
   )

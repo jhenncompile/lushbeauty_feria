@@ -112,7 +112,7 @@ export function WebVentasPage() {
           </select>
         </div>
       </div>
-      <div className="cols cols--pila">
+      <div className="cols cols--pila cols--ventas">
         <div className="scroll">
           <table className="tbl tbl--web">
             <thead>
@@ -121,10 +121,10 @@ export function WebVentasPage() {
                 <th className="l" scope="col">Servicio</th>
                 <th className="l" scope="col">Especialista</th>
                 <th className="l" scope="col">Método</th>
-                <th scope="col">Lista</th>
-                <th scope="col">Descuento</th>
+                <th className="col-extra" scope="col">Lista</th>
+                <th className="col-extra" scope="col">Descuento</th>
                 <th scope="col">Cobrado</th>
-                <th scope="col">Comisión</th>
+                <th className="col-extra" scope="col">Comisión</th>
                 <th className="l" scope="col">Estado</th>
               </tr>
             </thead>
@@ -148,10 +148,10 @@ export function WebVentasPage() {
                     </td>
                     <td className="l">{row.specialistName}</td>
                     <td className={method ? 'l' : 'l rouge'}>{method ?? 'Sin confirmar'}</td>
-                    <td>{formatBs(row.listCents, { decimals: 0 })}</td>
-                    <td>{formatBs(row.discountCents, { decimals: 0 })}</td>
+                    <td className="col-extra">{formatBs(row.listCents, { decimals: 0 })}</td>
+                    <td className="col-extra">{formatBs(row.discountCents, { decimals: 0 })}</td>
                     <td>{formatBs(result.chargedCents, { decimals: 0 })}</td>
-                    <td>{result.commissionCents === null ? 'Sin registro' : formatBs(result.commissionCents)}</td>
+                    <td className="col-extra">{result.commissionCents === null ? 'Sin registro' : formatBs(result.commissionCents)}</td>
                     <td className="l">
                       <Tag tone={status.tone}>{status.text}</Tag>
                     </td>
