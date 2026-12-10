@@ -177,7 +177,9 @@ export function CajaConectada({ token, mobile }: { token: string; mobile?: boole
               </Panel>
             ))}
             </div>
-            {toRegister.length > 0 && <Button type="submit" disabled={blocked}>Guardar conteo</Button>}
+            {toRegister.length > 0 && (
+              <div className="registro-pie"><Button type="submit" disabled={blocked}>Guardar conteo</Button></div>
+            )}
           </form>
         )}
           </>
@@ -193,7 +195,7 @@ export function CajaConectada({ token, mobile }: { token: string; mobile?: boole
               { id: 'conteo', label: 'Conteo', content: conteo },
               { id: 'historial', label: 'Historial', content: cierres },
             ]} />
-          : <div className="cols">{conteo}{cierres}</div>
+          : <div className="cols"><div className="lista">{conteo}</div>{cierres}</div>
       })()}
       <Dialog open={Boolean(confirmation)} onClose={() => setConfirmation(undefined)}
         title={confirmation?.kind === 'approve' ? `¿Aprobar el cierre de ${LABEL[confirmation.row.metodo]}?` : '¿Guardar el conteo?'}

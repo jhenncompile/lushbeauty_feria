@@ -98,7 +98,7 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
         <p role="status">No hay ventas confirmadas en este período. Cambie las fechas o registre una venta.</p>
       )}
       {datos?.hay_datos && (
-        <>
+        <div className="lista stack stack--lg">
           <section className="stack" aria-label="Resumen">
             <div className="grid grid--stats">
               <Stat label="Ventas brutas" value={bs(datos.bruto)} delta={`${datos.servicios} servicios en ${datos.ventas} ventas`} />
@@ -166,7 +166,7 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
             </div>
           </section>
           </div>
-        </>
+        </div>
       )}
     </WebScreen>
   )

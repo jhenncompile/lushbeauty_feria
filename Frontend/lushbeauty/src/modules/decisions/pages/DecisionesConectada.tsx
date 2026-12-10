@@ -124,12 +124,14 @@ export function DecisionesConectada({ token, mobile }: { token: string; mobile?:
             </Button>
           </div>
           {!lista.length && <p>Aún no hay decisiones. Cree la primera con tres escenarios.</p>}
+          <div className="lista">
           {lista.map((fila) => (
             <div className="line" key={fila.id}>
               <Button variant="link" disabled={disabled} onClick={() => void run(() => mostrar(fila.id))}>{fila.titulo}</Button>
               <Tag tone={fila.estado === 'APROBADA' || fila.estado === 'REVISADA' ? 'ok' : undefined}>{ESTADOS[fila.estado]}</Tag>
             </div>
           ))}
+          </div>
         </section>
       )}
       {creando && (

@@ -4,6 +4,7 @@ import { useConnection } from '../connection'
 import { useEnter } from '../motion'
 import { StatusBar, Wordmark, cx } from '../ui'
 import { ROUTES, WEB_LINKS } from './navigation'
+import { useAltoDisponible } from './useAltoDisponible'
 
 interface WebScreenProps {
   children: ReactNode
@@ -13,6 +14,7 @@ interface WebScreenProps {
 export function WebScreen({ children }: WebScreenProps) {
   const { online, pending } = useConnection()
   const main = useEnter<HTMLElement>()
+  useAltoDisponible(main)
   const link = ({ isActive }: { isActive: boolean }) => cx('lb-nav__link', isActive && 'is-current')
   return (
     <div className="lx web">
