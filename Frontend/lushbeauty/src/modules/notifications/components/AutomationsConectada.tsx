@@ -63,7 +63,7 @@ export function AutomationsConectada({ token }: { token: string }) {
       {eventos === null && !error && <p role="status">Cargando avisos…</p>}
       {eventos?.length === 0 && <p className="t-body">Todavía no hay avisos.</p>}
       {eventos && eventos.length > 0 && (
-        <div>
+        <div className="lista lista--corta" tabIndex={0}>
           {eventos.map((evento, index) => (
             <div className={index === 0 ? 'line line--top' : 'line'} key={evento.id}>
               <div>

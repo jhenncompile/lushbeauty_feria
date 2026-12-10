@@ -27,7 +27,7 @@ export function ServiciosReales({ token }: { token: string }) {
       {!error && !servicios && <p role="status">Cargando servicios…</p>}
       {servicios?.length === 0 && <p>Todavía no hay servicios.</p>}
       {!!servicios?.length && (
-        <div style={{ borderTop: '1px solid var(--ink)' }}>
+        <div className="lista" tabIndex={0} style={{ borderTop: '1px solid var(--ink)' }}>
           {servicios.map((service, index) => (
             <ServiceRow
               key={service.id}

@@ -152,3 +152,30 @@ body { background: var(--surface); }
 
 /* Ventas: la tabla ocupa todo el ancho para que se vea la columna Estado; el detalle va debajo. */
 .cols--pila { grid-template-columns: minmax(0, 1fr); }
+
+/* Listas y tablas largas: se desplazan dentro de su caja para que la página entre en la pantalla */
+.web .scroll, .mscreen .scroll, .lista { max-height: max(320px, calc(100dvh - var(--reserva, 300px))); overflow: auto; }
+.lista { padding-right: var(--space-3); }
+.lista--corta { max-height: max(220px, 40dvh); }
+.web .scroll .tbl th, .mscreen .scroll .tbl th { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+/* En web ancha la tabla de ventas deja a la vista el comienzo del detalle */
+section[aria-label="Servicios"] > .lista { --reserva: 220px; }
+.celda-larga { max-width: 320px; max-height: 60px; overflow: auto; white-space: normal; overflow-wrap: anywhere; }
+.web__main { padding-block: var(--space-7) var(--space-9); }
+.grid--conteo { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-4); }
+.grid--stats { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+/* Pantallas de portátil: menos aire vertical */
+@media (max-height: 820px) {
+  .web .web__main { padding-block: var(--space-5); gap: var(--space-5); }
+  .web .web__main .display-lg { font-size: 34px; }
+  .web .tbl--web td { padding-block: var(--space-3); }
+}
+/* Tabla que en celular se lee como fichas: así la acción no queda fuera de la pantalla */
+.mscreen .tbl--apilada thead { display: none; }
+.mscreen .tbl--apilada tr { display: block; padding: var(--space-3) 0; border-bottom: var(--rule) solid var(--hairline); }
+.mscreen .tbl--apilada td { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: 2px 0 !important; border: 0; text-align: right; white-space: normal; }
+.mscreen .tbl--apilada td:first-child { display: block; text-align: left; }
+.mscreen .tbl--apilada td[data-label]::before { content: attr(data-label); color: var(--ink-muted); }
+.grid--stats .lb-stat__value { font-size: clamp(30px, 3vw, 40px); white-space: nowrap; }
+.mnav { flex-wrap: nowrap !important; overflow-x: auto; }
+.mnav a { flex: none; }

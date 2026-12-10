@@ -114,7 +114,7 @@ export function GuardConectado({ token, mobile }: { token: string; mobile?: bool
             ))}
           </div>
           <div className="scroll">
-            <table className="tbl tbl--web">
+            <table className="tbl tbl--web tbl--apilada">
               <thead>
                 <tr>
                   <th className="l" scope="col">Regla</th>
@@ -133,9 +133,9 @@ export function GuardConectado({ token, mobile }: { token: string; mobile?: bool
                       {a.detalle.regla}
                       <p className="t-caption">{a.detalle.descripcion}</p>
                     </td>
-                    <td>{dato(a.tipo, a.detalle.valor)}</td>
-                    <td>{dato(a.tipo, a.detalle.umbral)}</td>
-                    <td className="l" style={{ paddingLeft: 'var(--space-5)' }}>
+                    <td data-label="Dato observado">{dato(a.tipo, a.detalle.valor)}</td>
+                    <td data-label="Umbral">{dato(a.tipo, a.detalle.umbral)}</td>
+                    <td className="l" data-label="Origen" style={{ paddingLeft: 'var(--space-5)' }}>
                       {ORIGEN[a.entidad] ?? a.entidad} · {fechaLocal(new Date(a.creada_en)).split('-').reverse().join('/')}
                     </td>
                     <td className="l">

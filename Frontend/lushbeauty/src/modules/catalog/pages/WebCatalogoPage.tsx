@@ -23,8 +23,11 @@ export function WebCatalogoPage() {
         <p className="eyebrow">Configuración del salón</p>
         <h1 className="display-lg">Catálogo y reglas</h1>
       </div>
+      <div className={token ? 'cols cols--21' : 'stack'}>
+      <div className="stack stack--lg">
       {token && <PoliticasComision key={token} token={token} />}
       {token && <CostosMateriales key={`costos-${token}`} token={token} />}
+      </div>
       {token ? <ServiciosReales key={`servicios-${token}`} token={token} /> : (
         <div className="cols cols--21">
           <section aria-label="Servicios">
@@ -80,6 +83,7 @@ export function WebCatalogoPage() {
           </aside>
         </div>
       )}
+      </div>
     </WebScreen>
   )
 }

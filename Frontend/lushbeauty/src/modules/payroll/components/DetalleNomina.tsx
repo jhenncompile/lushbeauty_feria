@@ -39,7 +39,7 @@ export function DetalleNomina({ item, nombres }: { item: Detalle; nombres: Reado
         <>
           <h3 className="t-headline">Servicios de semanas anteriores</h3>
           <p className="t-caption">Llegaron después de aprobar su semana; se pagan en esta liquidación.</p>
-          {atrasadas.map(fila)}
+          <div className="lista lista--corta" tabIndex={0}>{atrasadas.map(fila)}</div>
         </>
       )}
       <h3 className="t-headline">Servicios</h3>
@@ -47,7 +47,7 @@ export function DetalleNomina({ item, nombres }: { item: Detalle; nombres: Reado
         <p className="t-caption">{item.lineas_sin_comision} líneas carecen de comisión guardada. Revise esas ventas.</p>
       )}
       {delPeriodo.length === 0 && <p className="t-caption">Sin servicios en el período.</p>}
-      {delPeriodo.map(fila)}
+      {delPeriodo.length > 0 && <div className="lista lista--corta" tabIndex={0}>{delPeriodo.map(fila)}</div>}
       <h3 className="t-headline">Movimientos</h3>
       {item.movimientos.length === 0 && <p className="t-caption">Sin movimientos en el período.</p>}
       {item.movimientos.map((movement) => (

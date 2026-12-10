@@ -55,7 +55,7 @@ function RegistrarDemo() {
         <p className="eyebrow" id="sec-servicio">
           Servicio
         </p>
-        <div className="choice-stack" style={{ marginTop: 'var(--space-3)' }}>
+        <div className="choice-stack lista lista--corta" style={{ marginTop: 'var(--space-3)' }}>
           {api.services.map((item) => (
             <Choice key={item.id} pressed={item.id === draft.serviceId} onSelect={() => api.pickService(item.id)}>
               <span>{item.name}</span>

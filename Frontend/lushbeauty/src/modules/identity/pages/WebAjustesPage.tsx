@@ -11,7 +11,7 @@ export function WebAjustesPage() {
   const token = useSession().session?.token
   return (
     <WebScreen>
-      <div className="stack" style={{ gap: 'var(--space-9)' }}>
+      <div className="stack" style={{ gap: 'var(--space-7)' }}>
         <div className="stack" style={{ gap: 'var(--space-2)' }}>
           <p className="eyebrow">Salón Lush Beauty</p>
           <h1 className="display-lg">Ajustes</h1>

@@ -44,7 +44,7 @@ export function WebScreen({ children }: WebScreenProps) {
         ))}
       </nav>
       <StatusBar online={online} pending={pending} />
-      <main className="wrap stack--lg stack" ref={main} style={{ paddingBlock: 'var(--space-7) var(--space-9)' }}>
+      <main className="wrap stack--lg stack web__main" ref={main}>
         {children}
       </main>
     </div>

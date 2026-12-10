@@ -43,5 +43,7 @@ Detalles de demo (`feat/f14-t10-detalles-demo`, 2026-12-05): RED observado; `pnp
 
 **Historial de muestra** (`feat/f14-seed-muestra`, 2026-12-09): `seed_muestra` carga 14 semanas inventadas en un salón aparte. `manage.py test apps.demo`: 13 pruebas OK. Cargado en la base de desarrollo (705 ventas, 233 cierres, 30 liquidaciones, 3 decisiones, 37 alertas); la segunda corrida creó 0. No verificado: las pantallas en el navegador con estos datos.
 
+**Pantallas sin tanto desplazamiento** (`fix/f14-pantallas-en-viewport`, 2026-12-09): listas y tablas largas se desplazan dentro de su caja, panel, caja y catálogo reacomodados y alertas en fichas en celular. `pnpm test` 190 OK, `lint` y `build` sin errores. Medido con Chromium (1366×650, 1920×960 y 390×780) sobre el salón de muestra: ventas pasó de 89,6 a 1,9 alturas de pantalla; ninguna pantalla medida supera 2,3. No verificado: teléfono físico, lector de pantalla ni revisión por otra persona.
+
 ## Siguiente paso
 Ensayar el guion, grabar el video, probar el teléfono y firmar el checklist.
