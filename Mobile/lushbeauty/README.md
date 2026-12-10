@@ -1,17 +1,10 @@
-# lushbeauty
+# Lush Beauty · app móvil
 
-A new Flutter project.
+Cliente Flutter para especialista y administradora. Ver `DESIGN.md`.
 
-## Getting Started
+```
+docker compose up -d          # API en el puerto 8010
+./scripts/instalar_app.sh     # teléfono Android por USB
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Cuentas de ejemplo: `python manage.py seed_muestra` (ver `Backend/lushbeauty/apps/demo`).

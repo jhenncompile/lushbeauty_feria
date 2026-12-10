@@ -23,6 +23,7 @@ Etiquetas: `[BE]` backend Django/DRF · `[WEB]` vista de administradora · `[MOB
 | 7 | [F12 lush-guard](F12-lush-guard.md) | T1–T4 implementadas (reglas, estados y web); T5 opcional pendiente | Recortable |
 | 7 | [F13 n8n-outbox](F13-n8n-outbox.md) | T1–T6 hechas; flujo n8n probado en local con buzón de prueba (falta SMTP real) | Recortable (un flujo mínimo) |
 | 7-8 | [F14 seguridad-demo-feria](F14-seguridad-demo-feria.md) | T1–T4 hechas; ensayo y firmas pendientes | Protegida |
+| 8 | [F15 app-movil](F15-app-movil.md) | T1–T7 implementadas y probadas contra el API; falta probar en teléfono | Alta |
 
 Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10 y un flujo de F13; se aplazan IA generativa avanzada, ML y optimización.
 
@@ -32,14 +33,14 @@ Si falta tiempo (cap. 14): se protege el ciclo completo de F00–F04 + F08–F10
 
 **Web (administradora)**: F00-T5 shell y login · F01-T5 venta · F02-T4 políticas · F03-T5 liquidación · F04-T4 cierre · F06-T6 vista previa de importación · F07-T3/T4 dashboard · F08-T5/T6 escenarios · F09-T4 matriz · F10-T5/T6 recomendación y seguimiento · F11-T5 chat · F12-T4 alertas · F13-T6 eventos.
 
-**Mobile Flutter (réplica de las vistas de especialista, decisión «ambas»)**: implementadas con datos sintéticos en `Mobile/lushbeauty`: ingreso, Hoy, registrar/descuento/guardado, sincronización, Mi liquidación y cierre de caja. Ver `Mobile/lushbeauty/DESIGN.md`.
+**Mobile Flutter (réplica de las vistas de especialista, decisión «ambas»)**: conectadas al API en `Mobile/lushbeauty` (F15): ingreso, Hoy, registrar/descuento/guardado, sincronización, Mi liquidación y cierre de caja. Ver `Mobile/lushbeauty/DESIGN.md`.
 
 **Backend hecho**: F00-T2/T3/T4/T7 · F01-T1..T4, T7 · F02-T1..T3 · F04-T1..T3 · F03-T1..T4, T6 · F05-T1, T2 · F06-T1..T6 · F07-T1/T2 · F08-T1..T4 · F09-T1..T3 · F10-T1..T4 · F11-T1..T4 · F12-T1..T3 · F13-T1, T2, T5.
 **Backend pendiente**: F12-T5.
 
 **Transversal**: hecho F00-T1/T6, F13-T4 (n8n probado en local), F14-T1..T4 (seguridad, demo, restauración e informe de casos), instrumentación F03-T7 y planilla sintética F06-T7 y casos de decisión F10-T7. Pendiente F14-T5/T6 (requieren personas).
 
-**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres, ciclo de decisiones (escenarios, matriz, recomendación, aprobación y seguimiento), importación de planillas, panel financiero, alertas y consultas de Insight y estado de los avisos. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter sigue con datos sintéticos.
+**Endpoints consumidos por la web:** `POST /api/auth/login`, alta, listado y anulación de ventas, catálogo de servicios, especialistas y clientas para el registro, historial y publicación de políticas de comisión, administración de nómina y «Mi liquidación», resumen e historial de caja, registro y aprobación de cierres, ciclo de decisiones (escenarios, matriz, recomendación, aprobación y seguimiento), importación de planillas, panel financiero, alertas y consultas de Insight y estado de los avisos. La PWA consulta la ficha activa de la especialista para registrar la venta. Flutter usa ingreso, catálogo, ventas, caja y «Mi liquidación».
 
 **Integraciones web pendientes:** `/api/auth/me` (restaurar sesión) y edición del catálogo.
 

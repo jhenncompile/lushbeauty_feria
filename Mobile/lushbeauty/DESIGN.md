@@ -6,11 +6,11 @@ Este cliente replica **solo las vistas de especialista y administradora en telé
 
 El README del repo define una sola PWA y excluye una app nativa. El equipo decidió mantener **ambas**. Consecuencias: dos clientes que deben mostrar el mismo contenido y los mismos importes; cualquier cambio de copy, token o regla de UI se aplica en los dos. Si el costo resulta alto, este cliente es el primero en recortarse.
 
-## Pantallas incluidas (datos sintéticos, sin backend)
+## Pantallas incluidas (conectadas al API, F15)
 
 | Feature | Pantalla | Módulo | Ruta |
 |---|---|---|---|
-| F00 | Ingreso con PIN de 6 dígitos | `identity` | `/ingresar` |
+| F00 | Ingreso con correo y contraseña | `identity` | `/ingresar` |
 | F01 | Hoy | `sales` | `/hoy` |
 | F01 | Registrar servicio | `sales` | `/registrar` |
 | F01 | Descuento con motivo | `sales` | `/registrar/descuento` |
@@ -19,7 +19,7 @@ El README del repo define una sola PWA y excluye una app nativa. El equipo decid
 | F04 | Cierre de caja | `cashier` | `/caja` |
 | F05 | Sin conexión · cola de envío | `offline` | `/sincronizacion` |
 
-Estado: **implementadas** con datos sintéticos y sin backend. La administradora ve 2 pestañas en el teléfono (Hoy, Caja); Nómina y Decisiones se usan desde la PWA. La especialista ve Registrar y Mi liquidación.
+Estado: **conectadas**; el rol lo decide el servidor. La administradora ve 2 pestañas en el teléfono (Hoy, Caja); Nómina y Decisiones se usan desde la PWA. La especialista ve Registrar y Mi liquidación.
 
 No incluidas (se usan desde la PWA): nómina de administradora, ventas web, catálogo, panel, importar, Guard, Insight, Decision Studio, ajustes, auditoría.
 
@@ -43,9 +43,10 @@ lib/
 
 ## Cómo ejecutar
 
-- `flutter test` y `flutter analyze` (sin dispositivo).
-- `flutter run -d chrome` para ver la app; en debug aparece un botón «Simular sin conexión» para probar la cola.
-- `--dart-define=LUSH_DEMO_ROLE=administradora|especialista` salta el ingreso con un usuario sintético (demos y capturas).
+- `flutter test` y `flutter analyze` (sin dispositivo, con un servidor falso).
+- `./scripts/instalar_app.sh`: instala en un Android por USB y abre el túnel al API.
+- Otro servidor: `--dart-define=LUSH_API=https://…` (sin cifrar solo se permite `127.0.0.1`).
+
 Misma regla de fronteras que el resto del repo: un módulo no importa archivos internos de otro.
 
 ## Equivalencias de diseño en Flutter
@@ -67,13 +68,13 @@ Fuente: Jost **empaquetada** como fuente variable en `assets/fonts/Jost-Variable
 
 ## Reglas específicas del móvil
 
-- Las 2 pestañas inferiores (Registrar · Mi liquidación) son la navegación de la especialista; la administradora ve 4.
-- El estado de conexión es una barra bajo la cabecera, igual que en la PWA, y se alimenta de un único servicio de conectividad simulado en esta fase.
+- Las 2 pestañas inferiores (Registrar · Mi liquidación) son la navegación de la especialista; la administradora ve Hoy y Caja.
+- El estado de conexión es una barra bajo la cabecera, igual que en la PWA, y refleja si el servidor respondió la última vez.
 - Dinero siempre en centavos `int`; nunca `double`.
 - Sin datos reales de nómina ni de clientas en tests ni fixtures.
 
 ## Pruebas
 
 - `flutter analyze` sin avisos.
-- Un widget test por pantalla: renderiza, muestra los textos clave del diseño y los estados importantes (Guardar deshabilitado sin método de pago, descuento >límite pide aprobación, cola con estado «Requiere revisión»).
+- Un widget test por pantalla: renderiza, muestra los textos clave del diseño y los estados importantes (Guardar deshabilitado sin método de pago, descuento >límite no deja guardar a la especialista, cola con estado «Requiere revisión»).
 - Prueba unitaria de `money.dart` (formato y lectura de `8`, `8,5`, `8,50`).
