@@ -1,5 +1,13 @@
-/// Contrato público de `catalog`: servicios con precio de lista y política ilustrativa.
+/// Contrato público de `catalog`: servicios y especialistas del servidor, con copia local.
 library;
+
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../shared/api/api_client.dart';
+import '../../shared/money.dart';
+import '../../shared/store.dart';
 
 class CatalogService {
   const CatalogService(this.id, this.name, this.listPriceCents);
@@ -8,23 +16,56 @@ class CatalogService {
   final int listPriceCents;
 }
 
-/// Valores ILUSTRATIVOS del diseño (35 % sobre lista, 10 % de descuento máximo).
-/// No son reglas del negocio: dependen de las decisiones abiertas 2 y 6 del README.
-class IllustrativePolicy {
-  const IllustrativePolicy({required this.commissionBps, required this.maxDiscountBps});
-  final int commissionBps;
-  final int maxDiscountBps;
+class Specialist {
+  const Specialist(this.id, this.name);
+  final String id;
+  final String name;
 }
 
-const _services = [
-  CatalogService('manicura-gel', 'Manicura gel', 12000),
-  CatalogService('pedicura', 'Pedicura', 10000),
-  CatalogService('cejas', 'Cejas', 6000),
-  CatalogService('pestanas', 'Pestañas', 18000),
-  CatalogService('depilacion', 'Depilación', 4000),
-  CatalogService('little-princess', 'Lush Little Princess', 8000),
-];
+class CatalogController extends ChangeNotifier {
+  CatalogController({required this.api, required this.store});
 
-List<CatalogService> listServices() => _services;
+  final ApiClient api;
+  final KeyValueStore store;
+  List<CatalogService> services = const [];
+  List<Specialist> specialists = const [];
+  String? error;
+  String? _owner;
 
-IllustrativePolicy getPolicy() => const IllustrativePolicy(commissionBps: 3500, maxDiscountBps: 1000);
+  /// Primero la copia del teléfono; después, lo que diga el servidor.
+  Future<void> load({required String userId, required bool own}) async {
+    final key = 'catalog:$userId';
+    if (_owner != userId) {
+      _owner = userId;
+      services = const [];
+      specialists = const [];
+      final cached = await store.read(key);
+      if (cached != null) _apply(jsonDecode(cached) as Map<String, dynamic>);
+    }
+    try {
+      final data = {
+        'servicios': await api.get('/api/v1/servicios/'),
+        'especialistas': await api.get('/api/v1/especialistas/${own ? '?propia=true' : ''}'),
+      };
+      await store.write(key, jsonEncode(data));
+      _apply(data);
+    } on ApiError catch (failure) {
+      error = services.isEmpty ? failure.message : null;
+      notifyListeners();
+    }
+  }
+
+  void _apply(Map<String, dynamic> data) {
+    services = [
+      for (final s in data['servicios'] as List)
+        if (s['activo'] == true)
+          CatalogService(s['id'] as String, s['nombre'] as String, centsFromApi(s['precio_lista'] as String)),
+    ];
+    specialists = [
+      for (final e in data['especialistas'] as List)
+        if (e['activo'] == true) Specialist(e['id'] as String, e['nombre'] as String),
+    ];
+    error = null;
+    notifyListeners();
+  }
+}

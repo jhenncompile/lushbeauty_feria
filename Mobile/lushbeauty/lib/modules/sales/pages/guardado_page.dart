@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../shared/connection.dart';
 import '../../../shared/money.dart';
 import '../../../shared/routes.dart';
 import '../../../shared/state/controller_scope.dart';
@@ -8,7 +7,8 @@ import '../../../shared/theme/tokens.dart';
 import '../../../shared/ui/lush_button.dart';
 import '../../../shared/ui/lush_parts.dart';
 import '../../../shared/ui/lush_screen.dart';
-import '../domain/sale.dart';
+import '../../identity/identity.dart';
+import '../../offline/offline.dart';
 import '../sales.dart';
 
 class GuardadoPage extends StatelessWidget {
@@ -25,7 +25,11 @@ class GuardadoPage extends StatelessWidget {
       });
       return const Scaffold(body: SizedBox.shrink());
     }
-    final online = ConnectionScope.of(context).online;
+    final offline = ControllerScope.of<OfflineController>(context);
+    final item = offline.find(saved.id);
+    final line = (item?.response?['lineas'] as List?)?.first as Map?;
+    final commission = line?['comision'] as String?;
+    final isAdmin = ControllerScope.of<SessionController>(context).session?.role == Role.administradora;
     final whole = saved.chargedCents % 100 == 0;
     final amount = formatBs(saved.chargedCents, decimals: whole ? 0 : 2);
     return LushScreen(
@@ -56,9 +60,11 @@ class GuardadoPage extends StatelessWidget {
               style: LushText.body.copyWith(color: LushColors.inkInverse),
             ),
             Text(
-              online
-                  ? 'Enviado (simulado, sin servidor)'
-                  : 'Guardado en este teléfono: se enviará al volver la conexión',
+              switch (item?.status) {
+                QueueStatus.confirmada => 'Enviado y confirmado por el servidor',
+                QueueStatus.revision => 'Requiere revisión: ${item!.error}',
+                _ => 'Guardado en este teléfono: se enviará al volver la conexión',
+              },
               style: LushText.caption.copyWith(color: LushColors.hairline),
             ),
           ],
@@ -67,9 +73,9 @@ class GuardadoPage extends StatelessWidget {
       footer: [
         LushButton(label: 'Registrar otro servicio', onPressed: () => Navigator.of(context).pushReplacementNamed(Routes.register)),
         LushButton(
-          label: 'Volver a Hoy',
+          label: isAdmin ? 'Volver a Hoy' : 'Ver mi liquidación',
           variant: LushButtonVariant.secondary,
-          onPressed: () => Navigator.of(context).pushReplacementNamed(Routes.home),
+          onPressed: () => Navigator.of(context).pushReplacementNamed(isAdmin ? Routes.home : Routes.myPayroll),
         ),
       ],
       children: [
@@ -82,25 +88,7 @@ class GuardadoPage extends StatelessWidget {
                 value: formatBs(-saved.discountCents),
                 valueColor: LushColors.rouge,
               ),
-            LushLine(
-              label: 'Comisión ${formatPercent(saved.commissionBps)} sobre lista',
-              value: formatBs(saved.commissionCents),
-            ),
-          ],
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            LushButton(
-              label: 'Deshacer este registro',
-              variant: LushButtonVariant.link,
-              block: false,
-              onPressed: () {
-                sales.undoSaved();
-                Navigator.of(context).pushReplacementNamed(Routes.home);
-              },
-            ),
-            Text('Deshacer anula 1 servicio de $amount y deja un ajuste.', style: LushText.caption),
+            LushLine(label: 'Comisión', value: commission == null ? 'Se calcula al enviar' : formatBs(centsFromApi(commission))),
           ],
         ),
       ],

@@ -1,5 +1,5 @@
 # cashier (Flutter)
 
-**Responsabilidad:** cierre de caja diario desde el teléfono.
-**Contrato público (`cashier.dart`):** `CashController`, `CierreCajaPage`. **Dominio puro:** `domain/reconcile.dart` (centavos; solo el efectivo se cuenta).
-**Reglas:** diferencia ≠ 0 exige justificación; cerrar requiere conexión; cerrada no se edita. **Estado:** esperado sintético.
+**Responsabilidad:** cobrado del día y cierre por método.
+**Contrato público (`cashier.dart`):** `CierreCajaPage`, `fetchDaySummary()`, `DaySummary`, `cashMethods`.
+**Reglas:** diferencia ≠ 0 exige justificación; cada método se aprueba aparte; requiere conexión.

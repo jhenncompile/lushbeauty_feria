@@ -1,57 +1,28 @@
-/// Contrato público de `cashier`: cierre de caja diario.
+/// Contrato público de `cashier`: cobrado del día y cierre por método.
 library;
 
-import 'package:material_ui/material_ui.dart';
-
+import '../../shared/api/api_client.dart';
 import '../../shared/money.dart';
-import '../offline/offline.dart';
-import 'domain/reconcile.dart';
 
+export 'domain/reconcile.dart';
 export 'pages/cierre_caja_page.dart';
 
-const closeDate = '23 nov 2026';
+/// Código del API → nombre en pantalla.
+const cashMethods = {'EFECTIVO': 'Efectivo', 'QR': 'QR', 'TRANSFERENCIA': 'Transferencia', 'TARJETA': 'Tarjeta'};
 
-/// Esperado sintético del diseño; el real saldrá de las ventas confirmadas del día.
-const expectedByMethod = [('Efectivo', 41200), ('QR', 20000), ('Transferencia', 8000)];
+class DaySummary {
+  const DaySummary(this.totalCents, this.byMethod);
+  final int totalCents;
+  final Map<String, int> byMethod;
+}
 
-/// Cierre del día. Cerrado no se edita; cerrar exige conexión.
-class CashController extends ChangeNotifier {
-  CashController({required this.offline});
-
-  final OfflineController offline;
-  final counted = TextEditingController();
-  final justification = TextEditingController();
-  bool closed = false;
-  bool _attempted = false;
-
-  int? get countedCents => parseAmountToCents(counted.text);
-  Reconciliation? get reconciliation => countedCents == null ? null : reconcile(expectedByMethod, countedCents!);
-  bool get canClose => offline.online && !closed;
-
-  String? get countedError =>
-      _attempted && countedCents == null ? 'Escriba el efectivo contado, por ejemplo 402 o 402,50.' : null;
-  String? get justificationError {
-    final r = reconciliation;
-    if (!_attempted || r == null) return null;
-    return requiresJustification(r.cashDiffCents) && justification.text.trim().isEmpty
-        ? 'Explique la diferencia para cerrar la caja.'
-        : null;
-  }
-
-  void touch() => notifyListeners();
-
-  bool close() {
-    _attempted = true;
-    final ok = canClose && countedCents != null && justificationError == null;
-    if (ok) closed = true;
-    notifyListeners();
-    return ok;
-  }
-
-  @override
-  void dispose() {
-    counted.dispose();
-    justification.dispose();
-    super.dispose();
-  }
+/// Lo cobrado ese día según el servidor (solo ventas confirmadas).
+Future<DaySummary> fetchDaySummary(ApiClient api, String day) async {
+  final rows = await api.get('/api/v1/caja/resumen/?desde=$day&hasta=$day') as List;
+  final row = rows.where((r) => r['dia'] == day).firstOrNull as Map?;
+  final byCode = (row?['por_metodo'] as Map?) ?? const {};
+  return DaySummary(
+    row == null ? 0 : centsFromApi(row['total'] as String),
+    {for (final m in cashMethods.entries) m.value: centsFromApi(byCode[m.key] as String? ?? '0.00')},
+  );
 }
