@@ -68,8 +68,8 @@ export function HistorialConectado({ token }: { token: string }) {
                 <td className="l">{e.usuario}</td>
                 <td className="l">{e.accion}</td>
                 <td className="l">{e.entidad}</td>
-                <td className="l">{campos(e.valor_anterior, e.valor_nuevo)}</td>
-                <td className="l">{campos(e.valor_nuevo, e.valor_anterior)}</td>
+                <td className="l"><div className="celda-larga">{campos(e.valor_anterior, e.valor_nuevo)}</div></td>
+                <td className="l"><div className="celda-larga">{campos(e.valor_nuevo, e.valor_anterior)}</div></td>
               </tr>
             ))}
           </tbody>

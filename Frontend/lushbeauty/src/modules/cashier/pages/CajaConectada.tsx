@@ -151,6 +151,7 @@ export function CajaConectada({ token, mobile }: { token: string; mobile?: boole
         {ready && (
           <form className="stack" onSubmit={requestSave} aria-labelledby="conteo-caja">
             <h2 className="t-headline" id="conteo-caja">Conteo del día</h2>
+            <div className="grid grid--conteo">
             {methods.map((row) => (
               <Panel key={row.method}>
                 <div>
@@ -173,6 +174,7 @@ export function CajaConectada({ token, mobile }: { token: string; mobile?: boole
                 )}
               </Panel>
             ))}
+            </div>
             {toRegister.length > 0 && <Button type="submit" disabled={blocked}>Guardar conteo</Button>}
           </form>
         )}

@@ -100,7 +100,7 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
       {datos?.hay_datos && (
         <>
           <section className="stack" aria-label="Resumen">
-            <div className="grid grid--3">
+            <div className="grid grid--stats">
               <Stat label="Ventas brutas" value={bs(datos.bruto)} delta={`${datos.servicios} servicios en ${datos.ventas} ventas`} />
               <Stat label="Cobrado neto" value={bs(datos.cobrado)} />
               <Stat label="Descuentos" value={bs(datos.descuentos)}
@@ -116,6 +116,7 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
               </div>
             )}
           </section>
+          <div className="cols cols--12">
           {metodos.length > 0 && (
             <section aria-labelledby="sec-metodo">
               <p className="eyebrow" id="sec-metodo">Cobrado por método de pago</p>
@@ -164,6 +165,7 @@ export function PanelConectado({ token, enlaces }: { token: string; enlaces: boo
               </table>
             </div>
           </section>
+          </div>
         </>
       )}
     </WebScreen>

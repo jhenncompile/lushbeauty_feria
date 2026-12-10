@@ -126,6 +126,7 @@ export function NominaConectada({ token, mobile, initialId }: { token: string; m
             <section className="stack" aria-labelledby="historial-nomina">
               <h2 className="t-headline" id="historial-nomina">Historial</h2>
               {!rows.length && <p>Aún no hay liquidaciones registradas.</p>}
+              <div className="lista lista--corta">
               {rows.map((row) => (
                 <div className="line" key={row.id}>
                   <Button variant="link" disabled={disabled} onClick={() => void run(async () => {
@@ -134,6 +135,7 @@ export function NominaConectada({ token, mobile, initialId }: { token: string; m
                   <Tag>{ESTADOS[row.estado]}</Tag>
                 </div>
               ))}
+              </div>
             </section>
             <InstrumentacionNomina seleccion={item} />
           </div>

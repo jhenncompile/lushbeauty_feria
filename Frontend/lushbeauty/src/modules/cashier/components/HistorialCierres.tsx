@@ -24,6 +24,7 @@ export function HistorialCierres({ rows, day, disabled, onApprove }: {
     <section className="stack" aria-labelledby="historial-caja">
       <h2 className="t-headline" id="historial-caja">Historial de cierres</h2>
       {rows.length === 0 && <p>Aún no hay cierres registrados.</p>}
+      <div className="stack lista">
       {porFecha(rows).map(([date, items]) => {
         const approved = items.filter((item) => item.aprobado).length
         return (
@@ -58,6 +59,7 @@ export function HistorialCierres({ rows, day, disabled, onApprove }: {
           </details>
         )
       })}
+      </div>
     </section>
   )
 }
