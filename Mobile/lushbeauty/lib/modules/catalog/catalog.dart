@@ -22,6 +22,12 @@ class Specialist {
   final String name;
 }
 
+class Client {
+  const Client(this.id, this.name);
+  final String id;
+  final String name;
+}
+
 class CatalogController extends ChangeNotifier {
   CatalogController({required this.api, required this.store});
 
@@ -29,6 +35,7 @@ class CatalogController extends ChangeNotifier {
   final KeyValueStore store;
   List<CatalogService> services = const [];
   List<Specialist> specialists = const [];
+  List<Client> clients = const [];
   String? error;
   String? _owner;
 
@@ -39,6 +46,7 @@ class CatalogController extends ChangeNotifier {
       _owner = userId;
       services = const [];
       specialists = const [];
+      clients = const [];
       final cached = await store.read(key);
       if (cached != null) _apply(jsonDecode(cached) as Map<String, dynamic>);
     }
@@ -46,6 +54,10 @@ class CatalogController extends ChangeNotifier {
       final data = {
         'servicios': await api.get('/api/v1/servicios/'),
         'especialistas': await api.get('/api/v1/especialistas/${own ? '?propia=true' : ''}'),
+        // Solo id y nombre: teléfono y notas no se copian al teléfono.
+        'clientes': [
+          for (final c in await api.get('/api/v1/clientes/') as List) {'id': c['id'], 'nombre': c['nombre']},
+        ],
       };
       await store.write(key, jsonEncode(data));
       _apply(data);
@@ -64,6 +76,10 @@ class CatalogController extends ChangeNotifier {
     specialists = [
       for (final e in data['especialistas'] as List)
         if (e['activo'] == true) Specialist(e['id'] as String, e['nombre'] as String),
+    ];
+    // Una copia guardada por una versión anterior puede no traer clientas.
+    clients = [
+      for (final c in data['clientes'] as List? ?? const []) Client(c['id'] as String, c['nombre'] as String),
     ];
     error = null;
     notifyListeners();

@@ -83,6 +83,21 @@ void main() {
     expect(find.text('Bs 42,00'), findsOneWidget);
   });
 
+  testWidgets('la clienta es opcional: se busca, se envía y no se arrastra a la siguiente venta', (tester) async {
+    final phone = Phone();
+    await phone.open(tester, as: 'especialista');
+    expect(phone.store.values.values.join(), isNot(contains('60000000')));
+    await tap(tester, up('Agregar clienta (opcional)'));
+    await type(tester, 0, 'bet');
+    expect(find.text('Ana Rojas'), findsNothing);
+    await tap(tester, find.text('Bety Soliz'));
+    expect(find.text('Clienta: Bety Soliz'), findsOneWidget);
+    await registerSale(tester);
+    await tap(tester, up('Registrar otro servicio'));
+    await registerSale(tester);
+    expect(phone.server.sales.map((s) => s['cliente_id']), ['c2', null]);
+  });
+
   testWidgets('una especialista no puede guardar un descuento sobre el límite', (tester) async {
     final phone = Phone();
     await phone.open(tester, as: 'especialista');

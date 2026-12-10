@@ -44,6 +44,11 @@ class FakeApi {
         return _json([
           {'id': 'e1', 'nombre': 'Daniela', 'activo': true},
         ]);
+      case '/api/v1/clientes/':
+        return _json([
+          {'id': 'c1', 'nombre': 'Ana Rojas', 'telefono': '60000000'},
+          {'id': 'c2', 'nombre': 'Bety Soliz'},
+        ]);
       case '/api/v1/ventas/':
         if (rejectSale != null) return _json({'detail': rejectSale, 'codigo': 'PRECIO'}, 409);
         final repeated = sales.any((s) => s['uuid_cliente'] == body!['uuid_cliente']);
